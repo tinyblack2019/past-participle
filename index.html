@@ -1,0 +1,1759 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e0f2fe">
+<title>PU4 过去式 &amp; 过去分词 · 闯关乐园</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Ctext%20y%3D%27.9em%27%20font-size%3D%2790%27%3E%F0%9F%A6%8A%3C%2Ftext%3E%3C%2Fsvg%3E">
+<style>
+  :root{
+    --ink:#1e293b; --ink-soft:#475569; --muted:#64748b; --line:#e2e8f0;
+    --base:#0d9488; --base-dark:#0f766e; --base-bg:#ccfbf1; --base-border:#99f6e4;
+    --past:#ea580c; --past-dark:#c2410c; --past-bg:#ffedd5; --past-border:#fed7aa;
+    --pp:#7c3aed; --pp-dark:#6d28d9; --pp-bg:#ede9fe; --pp-border:#ddd6fe;
+    --ok:#16a34a; --ok-bg:#f0fdf4; --ok-border:#86efac; --ok-dark:#166534;
+    --bad:#dc2626; --bad-bg:#fef2f2; --bad-border:#fca5a5; --bad-dark:#991b1b;
+    --shadow:0 10px 30px rgba(30,41,59,.10), 0 2px 6px rgba(30,41,59,.05);
+    --font:"Nunito","Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; min-height:100vh; font-family:var(--font); color:var(--ink); line-height:1.5;
+    background:linear-gradient(160deg,#e0f2fe 0%,#f0fdfa 35%,#fef9e7 70%,#ede9fe 100%);
+    background-attachment:fixed;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,p{margin:0}
+  button{font-family:inherit}
+  :focus-visible{outline:3px solid #38bdf8;outline-offset:2px}
+
+  /* ---------- 背景装饰 ---------- */
+  .bg-decor{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .blob{position:absolute;border-radius:50%;filter:blur(6px);opacity:.55;animation:blobFloat 14s ease-in-out infinite}
+  .b1{width:320px;height:320px;background:radial-gradient(circle at 30% 30%,#fde68a,#fef3c7 70%);top:-80px;right:-60px}
+  .b2{width:380px;height:380px;background:radial-gradient(circle at 30% 30%,#a7f3d0,#ecfdf5 70%);bottom:-140px;left:-120px;animation-delay:-5s}
+  .b3{width:260px;height:260px;background:radial-gradient(circle at 30% 30%,#ddd6fe,#f5f3ff 70%);top:42%;left:62%;animation-delay:-9s}
+
+  /* ---------- 顶部栏 ---------- */
+  .topbar{position:sticky;top:0;z-index:40;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background:rgba(255,255,255,.8);border-bottom:1px solid rgba(226,232,240,.9)}
+  .topbar-inner{max-width:1080px;margin:0 auto;padding:9px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{display:flex;align-items:center;gap:10px;background:none;border:0;cursor:pointer;padding:4px 6px;border-radius:14px;text-align:left}
+  .brand:hover{background:rgba(241,245,249,.9)}
+  .brand-logo{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:linear-gradient(135deg,#fde68a,#fdba74);box-shadow:0 3px 0 #f59e0b;flex:0 0 42px}
+  .brand-text{display:flex;flex-direction:column;line-height:1.25}
+  .brand-title{font-weight:900;font-size:17px;color:var(--ink);letter-spacing:.2px}
+  .brand-sub{font-size:12px;color:var(--muted);font-weight:800}
+  .sound-toggle{background:#fff;border:2px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:800;color:var(--ink-soft);cursor:pointer;transition:all .15s ease;white-space:nowrap}
+  .sound-toggle:hover{border-color:#94a3b8;transform:translateY(-1px)}
+  .sound-toggle.on{background:#f0fdf4;border-color:var(--ok-border);color:var(--ok-dark)}
+
+  /* ---------- 布局 ---------- */
+  .wrap{max-width:1080px;margin:0 auto;padding:22px 20px 70px;position:relative;z-index:1}
+  .screen{display:none}
+  .screen.active{display:block;animation:screenIn .3s ease both}
+  #screen-quiz,#screen-result{max-width:800px;margin:0 auto}
+
+  /* ---------- 通用按钮 ---------- */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:16px;border:0;border-radius:16px;padding:12px 22px;cursor:pointer;transition:transform .12s ease, box-shadow .12s ease, background .2s ease;user-select:none;-webkit-user-select:none;line-height:1.3}
+  .btn:active{transform:translateY(2px)}
+  .btn-primary{background:linear-gradient(180deg,#fb923c,#f97316);color:#fff;box-shadow:0 4px 0 #c2410c}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 0 #c2410c}
+  .btn-primary:active{transform:translateY(2px);box-shadow:0 2px 0 #c2410c}
+  .btn-violet{background:linear-gradient(180deg,#a78bfa,#8b5cf6);color:#fff;box-shadow:0 4px 0 #6d28d9}
+  .btn-violet:hover{transform:translateY(-2px);box-shadow:0 6px 0 #6d28d9}
+  .btn-violet:active{transform:translateY(2px);box-shadow:0 2px 0 #6d28d9}
+  .btn-ghost{background:#fff;color:var(--ink-soft);border:2px solid var(--line);box-shadow:0 3px 0 #e2e8f0}
+  .btn-ghost:hover{transform:translateY(-2px);border-color:#cbd5e1;box-shadow:0 5px 0 #e2e8f0}
+  .btn-ghost:active{transform:translateY(2px);box-shadow:0 1px 0 #e2e8f0}
+  .btn-danger{color:var(--bad-dark);border-color:#fecaca}
+  .btn-danger.armed{background:var(--bad);border-color:var(--bad);color:#fff;box-shadow:0 3px 0 #991b1b}
+  .btn-back{padding:8px 14px;font-size:14px;border-radius:12px}
+  .btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+
+  /* ---------- 颜色暗号 ---------- */
+  .w-base{color:var(--base)}
+  .w-past{color:var(--past)}
+  .w-pp{color:var(--pp)}
+  .same{color:var(--ink)}
+  .hl-past{color:var(--past)}
+  .hl-pp{color:var(--pp)}
+
+  /* ---------- 首页 Hero ---------- */
+  .hero{position:relative;overflow:hidden;display:grid;grid-template-columns:1.25fr .75fr;gap:20px;align-items:center;padding:32px 38px;border-radius:32px;
+    background:radial-gradient(circle at 100% 0%,rgba(253,186,116,.30),transparent 46%),radial-gradient(circle at 0% 100%,rgba(94,234,212,.28),transparent 46%),#fff;
+    box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.9)}
+  .hero-badge{display:inline-flex;align-items:center;gap:4px;background:#fff7ed;color:#c2410c;border:1.5px solid #fed7aa;font-weight:800;font-size:12.5px;padding:5px 12px;border-radius:999px;letter-spacing:.4px}
+  .hero-title{font-size:clamp(30px,5vw,46px);font-weight:900;line-height:1.2;letter-spacing:.5px;margin-top:12px}
+  .grad-text{background:linear-gradient(90deg,#0d9488 0%,#ea580c 52%,#7c3aed 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+  .hero-desc{margin-top:12px;color:var(--ink-soft);font-size:15.5px;line-height:1.7;max-width:520px;font-weight:600}
+  .hero-stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .stat-chip{display:inline-flex;align-items:center;gap:5px;background:#f8fafc;border:1.5px solid var(--line);border-radius:999px;padding:6px 13px;font-size:13px;font-weight:700;color:var(--ink-soft)}
+  .stat-chip b{color:var(--ink);font-weight:900;font-size:15px}
+  .hero-side{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px}
+  .mascot-bubble{background:#fff;border:2px solid #fed7aa;color:#9a3412;font-weight:800;font-size:14px;padding:7px 14px;border-radius:18px 18px 18px 4px;box-shadow:0 4px 10px rgba(30,41,59,.08);transform:rotate(-2deg)}
+  .mascot{font-size:100px;line-height:1.05;filter:drop-shadow(0 10px 10px rgba(30,41,59,.15));animation:bob 3.2s ease-in-out infinite}
+  .mascot-pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:8px 16px;font-weight:900;font-size:18px;box-shadow:0 5px 14px rgba(30,41,59,.1);white-space:nowrap}
+  .mascot-pill .arr{color:#94a3b8}
+  .legend{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin-top:2px}
+  .legend-item{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:800;color:var(--ink-soft);background:#fff;border-radius:999px;padding:3px 10px;border:1.5px solid var(--line)}
+  .legend-dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+  .d-base{background:var(--base)} .d-past{background:var(--past)} .d-pp{background:var(--pp)}
+
+  /* ---------- 首页 模式卡 ---------- */
+  .section-head{margin:28px 4px 14px}
+  .section-head h2{font-size:22px;font-weight:900;letter-spacing:.3px}
+  .section-head p{color:var(--muted);font-size:14px;margin-top:4px;font-weight:600}
+  .mode-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .mode-card{--accent:#f97316;--tint:#ffedd5;display:flex;align-items:center;gap:15px;text-align:left;background:#fff;border:2px solid transparent;border-radius:24px;padding:18px 20px;cursor:pointer;box-shadow:0 6px 18px rgba(30,41,59,.07);transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease;position:relative;overflow:hidden}
+  .mode-card:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(30,41,59,.13);border-color:var(--accent)}
+  .mode-card:active{transform:translateY(-1px)}
+  .m-learn{--accent:#0d9488;--tint:#ccfbf1}
+  .m-choice{--accent:#ea580c;--tint:#ffedd5}
+  .m-typing{--accent:#7c3aed;--tint:#ede9fe}
+  .m-sentence{--accent:#db2777;--tint:#fce7f3}
+  .m-wrong{--accent:#64748b;--tint:#f1f5f9;grid-column:1/-1}
+  .m-wrong.has-wrong{--accent:#d97706;--tint:#fef3c7}
+  .mode-icon{width:62px;height:62px;flex:0 0 62px;border-radius:20px;display:grid;place-items:center;font-size:32px;background:var(--tint);box-shadow:inset 0 -3px 0 rgba(0,0,0,.05)}
+  .mode-info{display:flex;flex-direction:column;min-width:0;flex:1}
+  .mode-name{font-weight:900;font-size:19px;display:flex;align-items:center;gap:8px;color:var(--ink);line-height:1.3}
+  .mode-desc{font-size:14px;color:var(--muted);margin-top:3px;line-height:1.55;font-weight:600}
+  .mode-tag{background:#f1f5f9;color:var(--muted);font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:999px}
+  .mode-badge{background:#ef4444;color:#fff;font-size:12px;font-weight:900;border-radius:999px;padding:1px 8px;min-width:22px;text-align:center}
+  .mode-card.m-wrong:not(.has-wrong) .mode-badge{display:none}
+  .mode-go{margin-left:auto;flex:0 0 auto;font-weight:900;color:var(--accent);font-size:14px;background:var(--tint);padding:8px 13px;border-radius:999px;white-space:nowrap}
+  .home-tip{margin-top:18px;background:rgba(255,255,255,.75);border:1.5px dashed #cbd5e1;border-radius:18px;padding:12px 16px;font-size:13.5px;color:var(--ink-soft);line-height:1.7;font-weight:600}
+  .tip-base{color:var(--base);font-weight:900} .tip-past{color:var(--past);font-weight:900} .tip-pp{color:var(--pp);font-weight:900}
+
+  /* ---------- 二级页面头部 ---------- */
+  .page-head{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-bottom:18px}
+  .page-head h2{font-size:clamp(24px,4vw,32px);font-weight:900;letter-spacing:.3px;line-height:1.25}
+  .page-head p{color:var(--muted);font-size:14.5px;margin-top:4px;font-weight:600;line-height:1.6}
+
+  /* ---------- 学一学：规则卡 ---------- */
+  .rules-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;margin-bottom:22px}
+  .rule-card{background:#fff;border-radius:22px;padding:18px 18px 16px;box-shadow:0 6px 18px rgba(30,41,59,.07);border:1px solid rgba(255,255,255,.9)}
+  .rule-card h3{font-size:15.5px;font-weight:900;margin-bottom:10px;line-height:1.4}
+  .cmp-row{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--ink-soft);line-height:1.6;margin-top:9px;font-weight:600}
+  .cmp-row p{flex:1}
+  .cmp-row em{font-style:normal;font-weight:800;color:#0369a1}
+  .chip{flex:0 0 auto;font-size:12px;font-weight:900;padding:2px 9px;border-radius:999px;margin-top:1px;white-space:nowrap}
+  .chip-past{background:var(--past-bg);color:var(--past-dark);border:1px solid var(--past-border)}
+  .chip-pp{background:var(--pp-bg);color:var(--pp-dark);border:1px solid var(--pp-border)}
+  .rule-ex{margin:6px 0 2px;background:#f8fafc;border-radius:12px;padding:7px 11px;font-size:14.5px;font-weight:700;color:var(--ink);line-height:1.55}
+  .rule-ex b{font-weight:900}
+  .rule-row{display:flex;justify-content:space-between;align-items:center;gap:4px 10px;flex-wrap:wrap;padding:6px 0;border-bottom:1px dashed #eef2f7}
+  .rule-row:last-of-type{border-bottom:0}
+  .rule-name{font-size:12.5px;font-weight:800;color:var(--ink-soft)}
+  .rule-eg{font-size:15px;font-weight:800;color:var(--ink);white-space:nowrap}
+  .rule-eg b{font-weight:900}
+  .rule-note{margin-top:8px;font-size:12px;color:var(--muted);font-weight:600;line-height:1.6;background:#f8fafc;border-radius:10px;padding:6px 10px}
+  .pat-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:5px 0}
+  .pat-pill{flex:0 0 42px;font-weight:900;font-size:11.5px;color:#fff;background:var(--pc);border-radius:8px;text-align:center;padding:2px 0;letter-spacing:.3px}
+  .pat-desc{color:var(--ink-soft);font-weight:700;font-size:12.5px;flex:1}
+  .pat-eg{font-weight:800;font-size:13.5px;color:var(--ink);white-space:nowrap}
+
+  /* ---------- 学一学：筛选 & 卡片 ---------- */
+  .learn-tools{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;flex:1 1 420px}
+  .chip-btn{display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--line);border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:800;color:var(--ink-soft);cursor:pointer;transition:all .15s ease}
+  .chip-btn:hover{border-color:#94a3b8;transform:translateY(-1px)}
+  .chip-btn.active{background:var(--ink);border-color:var(--ink);color:#fff}
+  .chip-count{font-size:11.5px;font-weight:800;background:#f1f5f9;color:var(--muted);border-radius:999px;padding:0 6px;min-width:20px;text-align:center}
+  .chip-btn.active .chip-count{background:rgba(255,255,255,.22);color:#fff}
+  .search-box{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--line);border-radius:999px;padding:6px 14px;flex:0 1 250px;min-width:200px}
+  .search-box:focus-within{border-color:#38bdf8;box-shadow:0 0 0 4px rgba(56,189,248,.15)}
+  .search-box input{border:0;outline:0;font-family:inherit;font-size:14px;font-weight:600;width:100%;background:transparent;color:var(--ink);padding:4px 0}
+  .learn-count{font-size:13px;color:var(--muted);font-weight:700;margin:2px 4px 12px}
+  .learn-count b{color:var(--ink)}
+
+  .verb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+  .verb-card{position:relative;overflow:hidden;background:#fff;border-radius:20px;padding:15px 15px 13px 20px;box-shadow:0 6px 18px rgba(30,41,59,.07);border:2px solid #fff;transition:transform .15s ease, box-shadow .15s ease}
+  .verb-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--accent,#94a3b8)}
+  .verb-card:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(30,41,59,.12)}
+  .verb-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}
+  .verb-head-left{min-width:0}
+  .verb-base{font-size:26px;font-weight:900;line-height:1.2;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .verb-zh{font-size:13.5px;color:var(--muted);font-weight:700;margin-top:3px;line-height:1.5}
+  .pat-tag{flex:0 0 auto;background:#f8fafc;color:var(--accent);border:1.5px solid var(--line);font-weight:800;font-size:11.5px;padding:3px 9px;border-radius:999px;white-space:nowrap}
+  .form-rows{margin-top:10px;background:#f8fafc;border-radius:14px;padding:4px 10px}
+  .form-row{display:grid;grid-template-columns:58px 1fr 34px;align-items:center;gap:9px;padding:7px 0}
+  .form-row + .form-row{border-top:1.5px dashed #e8edf3}
+  .form-label{font-size:12px;font-weight:900;text-align:center;padding:3px 0;border-radius:8px;white-space:nowrap}
+  .lbl-base{background:var(--base-bg);color:var(--base-dark)}
+  .lbl-past{background:var(--past-bg);color:var(--past-dark)}
+  .lbl-pp{background:var(--pp-bg);color:var(--pp-dark)}
+  .form-word{font-size:21px;font-weight:900;letter-spacing:.2px;line-height:1.3;overflow-wrap:anywhere}
+  .verb-note{font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.6;display:flex;gap:6px;align-items:flex-start;flex-wrap:wrap;font-weight:600}
+  .rule-note-card{margin-top:8px}
+  .rule-chip{display:inline-block;background:#f1f5f9;color:#475569;font-weight:800;font-size:12px;padding:3px 10px;border-radius:999px}
+
+  .speak-btn{width:36px;height:36px;flex:0 0 36px;border-radius:50%;border:0;background:#f1f5f9;cursor:pointer;font-size:16px;line-height:1;display:inline-grid;place-items:center;transition:transform .12s ease, background .15s ease;padding:0}
+  .speak-btn:hover{transform:scale(1.1)}
+  .speak-btn:active{transform:scale(.92)}
+  .speak-base{background:var(--base-bg)} .speak-base:hover{background:var(--base-border)}
+  .speak-past{background:var(--past-bg)} .speak-past:hover{background:var(--past-border)}
+  .speak-pp{background:var(--pp-bg)} .speak-pp:hover{background:var(--pp-border)}
+  .form-row .speak-btn{width:32px;height:32px;flex-basis:32px;font-size:14px}
+
+  .verb-grid .empty{grid-column:1/-1}
+  .empty{text-align:center;padding:40px 20px;background:#fff;border-radius:24px;box-shadow:var(--shadow)}
+  .empty-emoji{font-size:56px;line-height:1}
+  .empty h3{font-size:20px;font-weight:900;margin-top:10px}
+  .empty p{color:var(--muted);margin-top:6px;font-size:14.5px;font-weight:600;line-height:1.7}
+  .empty-actions{margin-top:18px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .learn-cta{margin-top:26px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;background:#fff;border-radius:24px;padding:18px 22px;box-shadow:var(--shadow);font-weight:800;color:var(--ink-soft);font-size:15px}
+
+  /* ---------- 练习页 ---------- */
+  .quiz-top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .quiz-mode{font-weight:900;font-size:18px;color:var(--ink);text-align:center;flex:1;min-width:0}
+  .quiz-progress-text{font-weight:900;font-size:14.5px;color:var(--ink-soft);background:#fff;border-radius:999px;padding:6px 13px;border:1.5px solid var(--line);white-space:nowrap}
+  .progress{height:14px;background:rgba(255,255,255,.85);border-radius:999px;overflow:hidden;box-shadow:inset 0 1px 3px rgba(30,41,59,.08);border:1.5px solid #fff}
+  .progress-bar{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#2dd4bf,#fb923c,#a78bfa);transition:width .4s ease}
+  .quiz-meta{display:flex;justify-content:flex-end;gap:8px;margin:10px 0 12px;flex-wrap:wrap}
+  .meta-chip{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:800;color:var(--ink-soft)}
+  .meta-chip.hot{background:var(--past-bg);border-color:var(--past-border);color:var(--past-dark)}
+  .quiz-card{background:#fff;border-radius:28px;padding:clamp(18px,4vw,34px);box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.9);min-height:400px}
+  .quiz-card.q-in{animation:qIn .28s ease both}
+
+  .q-tag{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:900;padding:5px 12px;border-radius:999px;letter-spacing:.3px}
+  .tag-choice{background:var(--past-bg);color:var(--past-dark)}
+  .tag-typing{background:var(--pp-bg);color:var(--pp-dark)}
+  .tag-sentence{background:#fce7f3;color:#9d174d}
+  .q-prompt{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px;margin-top:14px}
+  .q-word{display:inline-flex;align-items:center;gap:8px;font-size:clamp(34px,6vw,46px);font-weight:900;line-height:1.15}
+  .q-word .speak-btn{width:42px;height:42px;flex-basis:42px;font-size:19px}
+  .q-ask{font-size:clamp(21px,3.6vw,28px);font-weight:900;color:var(--ink-soft)}
+  .q-sub{color:var(--muted);font-size:14px;font-weight:600;margin-top:8px;line-height:1.6}
+
+  .hint-box{margin-top:16px;background:#f8fafc;border:1.5px dashed #cbd5e1;border-radius:16px;padding:11px 14px;font-size:14px;color:var(--ink-soft);line-height:1.75;font-weight:600;display:flex;gap:8px;flex-wrap:wrap;align-items:baseline}
+  .hint-label{font-weight:900;color:#0369a1;flex:0 0 auto}
+  .hint-letters{display:inline-block;font-weight:900;letter-spacing:2px;color:var(--pp-dark);background:var(--pp-bg);border-radius:8px;padding:1px 9px;margin-left:2px;white-space:nowrap}
+  .hint-alt{color:var(--muted);font-size:13px}
+
+  .type-form{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+  .type-input{flex:1 1 200px;min-width:0;font-family:inherit;font-size:clamp(22px,4vw,28px);font-weight:900;text-align:center;padding:12px 16px;border:3px solid #cbd5e1;border-radius:18px;background:#f8fafc;color:var(--ink);outline:none;transition:border-color .15s ease, box-shadow .15s ease, background .15s ease;letter-spacing:.5px}
+  .type-input::placeholder{color:#94a3b8;font-weight:700;font-size:16px;letter-spacing:0}
+  .type-input:focus{border-color:#8b5cf6;background:#fff;box-shadow:0 0 0 5px rgba(139,92,246,.15)}
+  .type-input.correct{border-color:var(--ok);background:var(--ok-bg);color:var(--ok-dark);box-shadow:none;opacity:1}
+  .type-input.wrong{border-color:var(--bad);background:var(--bad-bg);color:var(--bad-dark);box-shadow:none;opacity:1}
+  .type-input:disabled{-webkit-text-fill-color:currentColor;opacity:1}
+  .btn-submit{flex:0 0 auto;padding:12px 24px;font-size:17px}
+  .type-input.shake{animation:shake .4s ease}
+
+  .sent-box{margin-top:16px;background:#f8fafc;border:2px solid var(--line);border-radius:20px;padding:17px 19px}
+  .sent-en{font-size:clamp(19px,3.4vw,26px);font-weight:700;line-height:1.85;color:var(--ink);overflow-wrap:anywhere}
+  .blank{display:inline-block;min-width:86px;padding:0 8px;margin:0 2px;border-bottom:3px dashed #94a3b8;text-align:center;font-weight:900;color:#94a3b8;line-height:1.35}
+  .blank.filled{border-bottom-style:solid;border-bottom-color:currentColor}
+  .blank.filled.w-past{color:var(--past);border-bottom-color:var(--past)}
+  .blank.filled.w-pp{color:var(--pp);border-bottom-color:var(--pp)}
+  .sent-base{color:var(--base);font-weight:900;font-size:.85em;white-space:nowrap}
+  .sent-zh{color:var(--muted);font-size:14.5px;font-weight:600;margin-top:8px;line-height:1.6}
+
+  .options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+  .options-sentence{display:flex;flex-wrap:wrap;justify-content:center}
+  .options-sentence .option{flex:1 1 130px;max-width:220px}
+  .option{font-family:inherit;font-size:clamp(19px,3vw,23px);font-weight:900;color:var(--ink);background:#f8fafc;border:2.5px solid #e2e8f0;border-radius:18px;padding:15px 12px;min-height:66px;cursor:pointer;box-shadow:0 4px 0 #e2e8f0;transition:transform .12s ease, border-color .15s ease, background .15s ease, box-shadow .12s ease, opacity .2s ease;line-height:1.25;overflow-wrap:anywhere;letter-spacing:.3px}
+  .option:hover:not(:disabled){transform:translateY(-2px);border-color:#94a3b8;background:#fff;box-shadow:0 6px 0 #cbd5e1}
+  .option:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #cbd5e1}
+  .option:disabled{cursor:default}
+  .option.correct{background:var(--ok-bg);border-color:var(--ok);color:var(--ok-dark);box-shadow:0 4px 0 var(--ok-border)}
+  .option.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad-dark);box-shadow:0 4px 0 var(--bad-border);animation:shake .45s ease}
+  .option.locked:not(.correct):not(.wrong){opacity:.5}
+  .q-foot-hint{margin-top:14px;text-align:center;font-size:13px;color:var(--muted);font-weight:600;line-height:1.6}
+
+  .feedback-slot{margin-top:18px}
+  .feedback{border-radius:20px;padding:15px 17px;animation:fbIn .3s ease both}
+  .feedback.ok{background:var(--ok-bg);border:2px solid var(--ok-border)}
+  .feedback.bad{background:var(--bad-bg);border:2px solid var(--bad-border)}
+  .fb-head{display:flex;align-items:center;gap:8px}
+  .fb-icon{font-size:22px;line-height:1}
+  .fb-title{font-weight:900;font-size:17px;color:var(--ink);flex:1;min-width:0;line-height:1.4}
+  .fb-speak{margin-left:auto}
+  .fb-forms{margin-top:10px}
+  .fb-sentence{margin-top:10px;background:rgba(255,255,255,.82);border-radius:14px;padding:9px 13px;font-size:clamp(17px,2.8vw,20px);font-weight:700;line-height:1.7;overflow-wrap:anywhere}
+  .fb-note{margin-top:9px;font-size:14px;color:var(--ink-soft);line-height:1.65;font-weight:600}
+  .fb-yours{margin-top:7px;font-size:14px;color:var(--ink-soft);font-weight:700;line-height:1.6}
+  .fb-yours b.yours{color:var(--bad-dark);text-decoration:line-through;text-decoration-thickness:2px}
+  .fb-next{margin-top:14px;width:100%}
+
+  .tri{display:inline-flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .tri-item{display:inline-flex;flex-direction:column;line-height:1.25;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:5px 11px;min-width:62px;align-items:center}
+  .tri-item small{font-size:11px;color:var(--muted);font-weight:800}
+  .tri-item b{font-size:19px;font-weight:900}
+  .tri-arrow{color:#94a3b8;font-weight:900;font-size:16px}
+
+  /* ---------- 结果页 ---------- */
+  .result{max-width:760px;margin:0 auto;background:#fff;border-radius:32px;padding:32px 28px;box-shadow:var(--shadow);text-align:center}
+  .result-emoji{font-size:76px;line-height:1;animation:emojiPop .6s cubic-bezier(.2,1.5,.4,1) both}
+  .result-title{font-size:clamp(22px,4vw,30px);font-weight:900;margin-top:10px;line-height:1.35}
+  .stars{margin:8px 0 2px;display:flex;justify-content:center;gap:6px}
+  .star{font-size:46px;color:#e2e8f0;display:inline-block;line-height:1.1}
+  .star.on{color:#fbbf24;text-shadow:0 3px 0 #d97706;animation:starPop .5s cubic-bezier(.2,1.6,.4,1) both}
+  .result-sub{color:var(--ink-soft);font-weight:700;margin-top:8px;font-size:15px}
+  .result-sub b{color:var(--ink);font-weight:900}
+  .graduated{margin-top:16px;background:var(--ok-bg);border:2px solid var(--ok-border);color:var(--ok-dark);border-radius:16px;padding:11px 16px;font-weight:700;font-size:15px;line-height:1.6;text-align:left}
+  .result-wrong{margin-top:20px;text-align:left}
+  .rw-title{font-weight:800;font-size:14.5px;color:var(--ink-soft);margin-bottom:10px;line-height:1.6}
+  .wrong-list{display:flex;flex-direction:column;gap:10px}
+  .wrong-item{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#f8fafc;border:1.5px solid var(--line);border-radius:16px;padding:10px 13px;flex-wrap:wrap}
+  .result-actions{margin-top:24px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .result-actions .btn{flex:1 1 180px;max-width:100%}
+
+  /* ---------- 错题本 ---------- */
+  .wrong-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px;background:#fff;border-radius:20px;padding:14px 18px;box-shadow:0 6px 18px rgba(30,41,59,.06)}
+  .wrong-total{font-weight:800;color:var(--ink-soft);font-size:14.5px}
+  .wrong-total b{color:var(--ink);font-weight:900}
+  .wrong-actions{display:flex;gap:10px;flex-wrap:wrap}
+  .wrong-meta{display:flex;align-items:center;gap:10px}
+  .wrong-times{font-size:12.5px;font-weight:800;color:var(--bad-dark);background:var(--bad-bg);border-radius:999px;padding:3px 10px;white-space:nowrap}
+  #wrongBody > .empty{margin-top:8px}
+
+  /* ---------- 彩带 ---------- */
+  .confetti-layer{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:60}
+  .confetti-piece{position:absolute;top:0;border-radius:3px;animation:confettiFall linear forwards}
+
+  /* ---------- 动画 ---------- */
+  @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+  @keyframes blobFloat{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(18px,-22px) scale(1.06)}}
+  @keyframes screenIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @keyframes qIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @keyframes fbIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+  @keyframes starPop{0%{transform:scale(0) rotate(-40deg)}70%{transform:scale(1.25) rotate(8deg)}100%{transform:scale(1) rotate(0)}}
+  @keyframes emojiPop{0%{transform:scale(.3) rotate(-12deg);opacity:0}70%{transform:scale(1.15) rotate(5deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
+  @keyframes confettiFall{0%{transform:translateY(-8vh) rotate(0);opacity:1}100%{transform:translateY(110vh) rotate(var(--rot));opacity:.85}}
+
+  /* ---------- 响应式 ---------- */
+  @media (max-width:820px){
+    .hero{grid-template-columns:1fr;padding:24px 20px 20px;gap:10px}
+    .hero-side{flex-direction:row;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:10px}
+    .mascot-bubble{display:none}
+    .mascot{font-size:62px}
+    .legend{width:100%;justify-content:flex-start}
+  }
+  @media (max-width:700px){
+    .mode-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:560px){
+    .wrap{padding:14px 12px 56px}
+    .topbar-inner{padding:8px 12px}
+    .brand-title{font-size:15px}
+    .brand-sub{font-size:11px}
+    .brand-logo{width:38px;height:38px;flex-basis:38px;font-size:21px}
+    .sound-toggle{font-size:13px;padding:6px 10px}
+    .mode-card{padding:14px;gap:12px;border-radius:20px}
+    .mode-icon{width:52px;height:52px;flex-basis:52px;font-size:27px;border-radius:16px}
+    .mode-go{display:none}
+    .mode-name{font-size:17px}
+    .mode-desc{font-size:13px}
+    .hero{padding:20px 16px 16px;border-radius:26px}
+    .mascot{font-size:54px}
+    .mascot-pill{font-size:16px;padding:6px 13px}
+    .quiz-card{padding:16px 14px;border-radius:22px;min-height:0}
+    .result{padding:24px 16px;border-radius:26px}
+    .quiz-mode{font-size:16px}
+    .options{gap:10px}
+    .option{min-height:58px;padding:13px 8px;border-radius:16px}
+    .sent-box{padding:14px}
+    .feedback{padding:13px 13px}
+    .tri-item{padding:4px 9px;min-width:54px}
+    .tri-item b{font-size:17px}
+    .wrong-toolbar{padding:12px 14px}
+    .wrong-actions{width:100%}
+    .wrong-actions .btn{flex:1 1 auto}
+    .learn-cta{padding:16px 14px;font-size:14px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  }
+</style>
+</head>
+<body>
+<div class="bg-decor" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <button type="button" class="brand" id="brandBtn" aria-label="回到首页">
+      <span class="brand-logo" aria-hidden="true">🎈</span>
+      <span class="brand-text">
+        <span class="brand-title">过去式 &amp; 过去分词</span>
+        <span class="brand-sub">PU4 · 闯关乐园</span>
+      </span>
+    </button>
+    <button type="button" class="sound-toggle" id="soundToggle" aria-pressed="true">🔊 声音开</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ==================== 首页 ==================== -->
+  <section class="screen active" id="screen-home">
+    <div class="hero">
+      <div class="hero-text">
+        <span class="hero-badge">✨ Power Up 4 · 英语动词变形</span>
+        <h1 class="hero-title">过去式 &amp; 过去分词<br><span class="grad-text">闯关乐园</span></h1>
+        <p class="hero-desc">先看卡片记一记，再来闯关练一练。每天 10 分钟，动词变形记得牢牢的！</p>
+        <div class="hero-stats">
+          <span class="stat-chip">⭐ 累计星星 <b id="statStars">0</b></span>
+          <span class="stat-chip">✅ 答对 <b id="statCorrect">0</b> 题</span>
+          <span class="stat-chip">🔥 最高连对 <b id="statBest">0</b></span>
+        </div>
+      </div>
+      <div class="hero-side">
+        <div class="mascot-bubble">Hi！一起闯关吧！</div>
+        <div class="mascot" aria-hidden="true">🦊</div>
+        <div class="mascot-pill"><span class="w-base">go</span><span class="arr">→</span><span class="w-past">went</span><span class="arr">→</span><span class="w-pp">gone</span></div>
+        <div class="legend">
+          <span class="legend-item"><i class="legend-dot d-base"></i>原形</span>
+          <span class="legend-item"><i class="legend-dot d-past"></i>过去式</span>
+          <span class="legend-item"><i class="legend-dot d-pp"></i>过去分词</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <h2>选择你的任务</h2>
+      <p>不知道从哪里开始？先点【学一学】看看吧～</p>
+    </div>
+
+    <div class="mode-grid">
+      <button type="button" class="mode-card m-learn" data-go="go-learn">
+        <span class="mode-icon" aria-hidden="true">📖</span>
+        <span class="mode-info">
+          <span class="mode-name">学一学</span>
+          <span class="mode-desc">看变化小口诀和动词卡片，还能点 🔊 听发音。</span>
+        </span>
+        <span class="mode-go">去看看</span>
+      </button>
+      <button type="button" class="mode-card m-choice" data-go="start-choice">
+        <span class="mode-icon" aria-hidden="true">🎯</span>
+        <span class="mode-info">
+          <span class="mode-name">选一选 <span class="mode-tag">10 题</span></span>
+          <span class="mode-desc">看原形，从 4 个选项里选出正确的过去式或过去分词。</span>
+        </span>
+        <span class="mode-go">开始</span>
+      </button>
+      <button type="button" class="mode-card m-typing" data-go="start-typing">
+        <span class="mode-icon" aria-hidden="true">✏️</span>
+        <span class="mode-info">
+          <span class="mode-name">写一写 <span class="mode-tag">10 题</span></span>
+          <span class="mode-desc">自己动手写出过去式或过去分词，有首字母小提示哦。</span>
+        </span>
+        <span class="mode-go">开始</span>
+      </button>
+      <button type="button" class="mode-card m-sentence" data-go="start-sentence">
+        <span class="mode-icon" aria-hidden="true">🧩</span>
+        <span class="mode-info">
+          <span class="mode-name">句子填空 <span class="mode-tag">10 题</span></span>
+          <span class="mode-desc">读句子，分清该用过去式还是过去分词，选出正确形式。</span>
+        </span>
+        <span class="mode-go">开始</span>
+      </button>
+      <button type="button" class="mode-card m-wrong" id="wrongCard" data-go="go-wrong">
+        <span class="mode-icon" aria-hidden="true">📕</span>
+        <span class="mode-info">
+          <span class="mode-name">错题本 <span class="mode-badge" id="wrongCount">0</span></span>
+          <span class="mode-desc">做错的动词会自动收进来。复习时答对，它就能“毕业”啦！</span>
+        </span>
+        <span class="mode-go">去复习</span>
+      </button>
+    </div>
+
+    <div class="home-tip">💡 <b>小提示：</b>颜色是小暗号——<span class="tip-base">绿色是原形</span>、<span class="tip-past">橙色是过去式</span>、<span class="tip-pp">紫色是过去分词</span>。</div>
+  </section>
+
+  <!-- ==================== 学一学 ==================== -->
+  <section class="screen" id="screen-learn">
+    <div class="page-head">
+      <button type="button" class="btn btn-ghost btn-back js-home">← 回首页</button>
+      <div>
+        <h2>📖 学一学</h2>
+        <p>先看懂规律，再去闯关更轻松！点卡片上的 🔊 可以听发音。</p>
+      </div>
+    </div>
+
+    <div class="rules-grid">
+      <div class="rule-card">
+        <h3>🔎 过去式 vs 过去分词</h3>
+        <div class="cmp-row"><span class="chip chip-past">过去式</span><p>讲<b>过去</b>发生的事，常和 <em>yesterday、last week、… ago</em> 一起用。</p></div>
+        <div class="rule-ex">I <b class="w-past">went</b> to the park yesterday.</div>
+        <div class="cmp-row"><span class="chip chip-pp">过去分词</span><p>和 <em>have / has / had</em> 一起用，表示“<b>已经</b>做过”的事。</p></div>
+        <div class="rule-ex">I have <b class="w-pp">gone</b> to the park.</div>
+      </div>
+      <div class="rule-card">
+        <h3>📏 规则动词：加 -ed</h3>
+        <div class="rule-row"><span class="rule-name">直接加 -ed</span><span class="rule-eg">play → <b class="hl-past">played</b></span></div>
+        <div class="rule-row"><span class="rule-name">以 e 结尾，加 -d</span><span class="rule-eg">like → <b class="hl-past">liked</b></span></div>
+        <div class="rule-row"><span class="rule-name">辅音字母 + y，变 y 为 i 加 -ed</span><span class="rule-eg">study → <b class="hl-past">studied</b></span></div>
+        <div class="rule-row"><span class="rule-name">重读闭音节，双写末尾字母加 -ed</span><span class="rule-eg">stop → <b class="hl-past">stopped</b></span></div>
+        <div class="rule-note">小提醒：元音字母 + y 不用变，比如 enjoy → enjoyed。</div>
+      </div>
+      <div class="rule-card">
+        <h3>🧩 不规则动词：分分类</h3>
+        <div class="pat-row"><span class="pat-pill" style="--pc:#0d9488">AAA</span><span class="pat-desc">三个一样</span><span class="pat-eg">cut – cut – cut</span></div>
+        <div class="pat-row"><span class="pat-pill" style="--pc:#d97706">ABB</span><span class="pat-desc">后两个一样</span><span class="pat-eg">buy – bought – bought</span></div>
+        <div class="pat-row"><span class="pat-pill" style="--pc:#7c3aed">ABC</span><span class="pat-desc">三个都不同</span><span class="pat-eg">go – went – gone</span></div>
+        <div class="pat-row"><span class="pat-pill" style="--pc:#db2777">ABA</span><span class="pat-desc">首尾一样</span><span class="pat-eg">come – came – come</span></div>
+        <div class="pat-row"><span class="pat-pill" style="--pc:#dc2626">AAB</span><span class="pat-desc">小特别</span><span class="pat-eg">beat – beat – beaten</span></div>
+      </div>
+    </div>
+
+    <div class="learn-tools">
+      <div class="chips" id="filterChips" role="group" aria-label="按变化类型筛选"></div>
+      <label class="search-box">
+        <span aria-hidden="true">🔍</span>
+        <input type="search" id="learnSearch" placeholder="搜索英文或中文意思…" autocomplete="off" aria-label="搜索动词">
+      </label>
+    </div>
+    <div class="learn-count" id="learnCount"></div>
+    <div class="verb-grid" id="verbGrid"></div>
+
+    <div class="learn-cta">
+      <span>看完啦？去闯关试试身手吧！</span>
+      <button type="button" class="btn btn-primary" data-go="start-choice">🎯 选一选</button>
+      <button type="button" class="btn btn-violet" data-go="start-typing">✏️ 写一写</button>
+    </div>
+  </section>
+
+  <!-- ==================== 练习 ==================== -->
+  <section class="screen" id="screen-quiz">
+    <div class="quiz-top">
+      <button type="button" class="btn btn-ghost btn-back" id="quizExit">← 退出</button>
+      <div class="quiz-mode" id="quizModeName">🎯 选一选</div>
+      <div class="quiz-progress-text"><span id="quizIndex">1</span> / <span id="quizTotal">10</span></div>
+    </div>
+    <div class="progress" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
+    <div class="quiz-meta">
+      <span class="meta-chip" id="quizScore">⭐ 答对 0</span>
+      <span class="meta-chip" id="quizStreak">🔥 连对 0</span>
+    </div>
+    <div class="quiz-card" id="quizCard"></div>
+  </section>
+
+  <!-- ==================== 成绩 ==================== -->
+  <section class="screen" id="screen-result">
+    <div class="result" id="resultCard"></div>
+  </section>
+
+  <!-- ==================== 错题本 ==================== -->
+  <section class="screen" id="screen-wrong">
+    <div class="page-head">
+      <button type="button" class="btn btn-ghost btn-back js-home">← 回首页</button>
+      <div>
+        <h2>📕 错题本</h2>
+        <p>做错的动词都在这里。复习时答对，它就能“毕业”啦！</p>
+      </div>
+    </div>
+    <div id="wrongBody"></div>
+  </section>
+
+</main>
+
+<div class="confetti-layer" id="confetti" aria-hidden="true"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ========================================================================
+     数据区：动词表 + 句子题库（想加词、改句子，直接改这里就行，格式保持一样）
+     ======================================================================== */
+  /* ===== DATA_START ===== */
+  const VERBS = [
+    /* ---------- 规则动词：加 -ed（33 个） ---------- */
+    { b:'answer', past:'answered', pp:'answered', zh:'回答', pat:'reg', rule:'直接加 -ed' },
+    { b:'carry',  past:'carried',  pp:'carried',  zh:'搬运；携带', pat:'reg', rule:'辅音字母 + y，变 y 为 i 加 -ed' },
+    { b:'chat',   past:'chatted',  pp:'chatted',  zh:'聊天', pat:'reg', rule:'重读闭音节，双写末尾字母加 -ed' },
+    { b:'clean',  past:'cleaned',  pp:'cleaned',  zh:'打扫', pat:'reg', rule:'直接加 -ed' },
+    { b:'climb',  past:'climbed',  pp:'climbed',  zh:'爬；攀登', pat:'reg', rule:'直接加 -ed' },
+    { b:'close',  past:'closed',   pp:'closed',   zh:'关闭', pat:'reg', rule:'以 e 结尾，直接加 -d' },
+    { b:'cook',   past:'cooked',   pp:'cooked',   zh:'做饭；烹饪', pat:'reg', rule:'直接加 -ed' },
+    { b:'copy',   past:'copied',   pp:'copied',   zh:'抄写；复制', pat:'reg', rule:'辅音字母 + y，变 y 为 i 加 -ed' },
+    { b:'cry',    past:'cried',    pp:'cried',    zh:'哭', pat:'reg', rule:'辅音字母 + y，变 y 为 i 加 -ed' },
+    { b:'dance',  past:'danced',   pp:'danced',   zh:'跳舞', pat:'reg', rule:'以 e 结尾，直接加 -d' },
+    { b:'drop',   past:'dropped',  pp:'dropped',  zh:'掉落；放下', pat:'reg', rule:'重读闭音节，双写末尾字母加 -ed' },
+    { b:'enjoy',  past:'enjoyed',  pp:'enjoyed',  zh:'享受；喜爱', pat:'reg', rule:'元音字母 + y，直接加 -ed' },
+    { b:'finish', past:'finished', pp:'finished', zh:'完成', pat:'reg', rule:'直接加 -ed' },
+    { b:'help',   past:'helped',   pp:'helped',   zh:'帮助', pat:'reg', rule:'直接加 -ed' },
+    { b:'jump',   past:'jumped',   pp:'jumped',   zh:'跳', pat:'reg', rule:'直接加 -ed' },
+    { b:'laugh',  past:'laughed',  pp:'laughed',  zh:'大笑', pat:'reg', rule:'直接加 -ed' },
+    { b:'like',   past:'liked',    pp:'liked',    zh:'喜欢', pat:'reg', rule:'以 e 结尾，直接加 -d' },
+    { b:'listen', past:'listened', pp:'listened', zh:'听', pat:'reg', rule:'直接加 -ed' },
+    { b:'live',   past:'lived',    pp:'lived',    zh:'居住；生活', pat:'reg', rule:'以 e 结尾，直接加 -d' },
+    { b:'love',   past:'loved',    pp:'loved',    zh:'爱', pat:'reg', rule:'以 e 结尾，直接加 -d' },
+    { b:'open',   past:'opened',   pp:'opened',   zh:'打开', pat:'reg', rule:'直接加 -ed' },
+    { b:'paint',  past:'painted',  pp:'painted',  zh:'画画；粉刷', pat:'reg', rule:'直接加 -ed' },
+    { b:'plan',   past:'planned',  pp:'planned',  zh:'计划', pat:'reg', rule:'重读闭音节，双写末尾字母加 -ed' },
+    { b:'play',   past:'played',   pp:'played',   zh:'玩；踢（球）', pat:'reg', rule:'直接加 -ed' },
+    { b:'start',  past:'started',  pp:'started',  zh:'开始', pat:'reg', rule:'直接加 -ed' },
+    { b:'stop',   past:'stopped',  pp:'stopped',  zh:'停止', pat:'reg', rule:'重读闭音节，双写末尾字母加 -ed' },
+    { b:'study',  past:'studied',  pp:'studied',  zh:'学习', pat:'reg', rule:'辅音字母 + y，变 y 为 i 加 -ed' },
+    { b:'talk',   past:'talked',   pp:'talked',   zh:'交谈；说话', pat:'reg', rule:'直接加 -ed' },
+    { b:'tidy',   past:'tidied',   pp:'tidied',   zh:'整理；收拾', pat:'reg', rule:'辅音字母 + y，变 y 为 i 加 -ed' },
+    { b:'try',    past:'tried',    pp:'tried',    zh:'尝试；努力', pat:'reg', rule:'辅音字母 + y，变 y 为 i 加 -ed' },
+    { b:'visit',  past:'visited',  pp:'visited',  zh:'参观；拜访', pat:'reg', rule:'直接加 -ed' },
+    { b:'want',   past:'wanted',   pp:'wanted',   zh:'想要', pat:'reg', rule:'直接加 -ed' },
+    { b:'watch',  past:'watched',  pp:'watched',  zh:'观看；注视', pat:'reg', rule:'直接加 -ed' },
+
+    /* ---------- AAA：三个形式都一样（7 个） ---------- */
+    { b:'cost', past:'cost', pp:'cost', zh:'花费（多少钱）', pat:'AAA' },
+    { b:'cut',  past:'cut',  pp:'cut',  zh:'切；剪', pat:'AAA' },
+    { b:'hit',  past:'hit',  pp:'hit',  zh:'打；击中', pat:'AAA' },
+    { b:'hurt', past:'hurt', pp:'hurt', zh:'受伤；伤害', pat:'AAA' },
+    { b:'let',  past:'let',  pp:'let',  zh:'让', pat:'AAA' },
+    { b:'put',  past:'put',  pp:'put',  zh:'放', pat:'AAA' },
+    { b:'read', past:'read', pp:'read', zh:'读；阅读', pat:'AAA', note:'拼写和原形一样，但读音变成 /red/ 哦！', sayPast:'red', sayPP:'red' },
+
+    /* ---------- ABB：过去式 = 过去分词（33 个） ---------- */
+    { b:'bring',      past:'brought', pp:'brought', zh:'带来', pat:'ABB' },
+    { b:'build',      past:'built',   pp:'built',   zh:'建造', pat:'ABB' },
+    { b:'buy',        past:'bought',  pp:'bought',  zh:'买', pat:'ABB' },
+    { b:'catch',      past:'caught',  pp:'caught',  zh:'抓住；赶上', pat:'ABB' },
+    { b:'feel',       past:'felt',    pp:'felt',    zh:'感觉；觉得', pat:'ABB' },
+    { b:'fight',      past:'fought',  pp:'fought',  zh:'打架；战斗', pat:'ABB' },
+    { b:'find',       past:'found',   pp:'found',   zh:'找到；发现', pat:'ABB' },
+    { b:'get',        past:'got',     pp:'got',     zh:'得到；到达', pat:'ABB', altPP:['gotten'], note:'got 是英式写法；美式英语的过去分词常用 gotten。' },
+    { b:'have',       past:'had',     pp:'had',     zh:'有；吃', pat:'ABB' },
+    { b:'hear',       past:'heard',   pp:'heard',   zh:'听见', pat:'ABB' },
+    { b:'hold',       past:'held',    pp:'held',    zh:'握住；举行', pat:'ABB' },
+    { b:'keep',       past:'kept',    pp:'kept',    zh:'保持；保存', pat:'ABB' },
+    { b:'learn',      past:'learned', pp:'learned', zh:'学习', pat:'ABB', altPast:['learnt'], altPP:['learnt'], note:'learned 和 learnt 都对，英式英语里常用 learnt。' },
+    { b:'leave',      past:'left',    pp:'left',    zh:'离开；留下', pat:'ABB' },
+    { b:'lend',       past:'lent',    pp:'lent',    zh:'借出', pat:'ABB' },
+    { b:'lose',       past:'lost',    pp:'lost',    zh:'丢失；输掉', pat:'ABB' },
+    { b:'make',       past:'made',    pp:'made',    zh:'制作；做', pat:'ABB' },
+    { b:'mean',       past:'meant',   pp:'meant',   zh:'意思是；意味着', pat:'ABB' },
+    { b:'meet',       past:'met',     pp:'met',     zh:'遇见；见面', pat:'ABB' },
+    { b:'pay',        past:'paid',    pp:'paid',    zh:'付钱', pat:'ABB' },
+    { b:'say',        past:'said',    pp:'said',    zh:'说', pat:'ABB' },
+    { b:'sell',       past:'sold',    pp:'sold',    zh:'卖', pat:'ABB' },
+    { b:'send',       past:'sent',    pp:'sent',    zh:'发送；寄', pat:'ABB' },
+    { b:'shine',      past:'shone',   pp:'shone',   zh:'照耀；发光', pat:'ABB' },
+    { b:'sit',        past:'sat',     pp:'sat',     zh:'坐', pat:'ABB' },
+    { b:'sleep',      past:'slept',   pp:'slept',   zh:'睡觉', pat:'ABB' },
+    { b:'spend',      past:'spent',   pp:'spent',   zh:'花费（时间或钱）', pat:'ABB' },
+    { b:'stand',      past:'stood',   pp:'stood',   zh:'站；站立', pat:'ABB' },
+    { b:'teach',      past:'taught',  pp:'taught',  zh:'教', pat:'ABB' },
+    { b:'tell',       past:'told',    pp:'told',    zh:'告诉', pat:'ABB' },
+    { b:'think',      past:'thought', pp:'thought', zh:'想；认为', pat:'ABB' },
+    { b:'understand', past:'understood', pp:'understood', zh:'理解；明白', pat:'ABB' },
+    { b:'win',        past:'won',     pp:'won',     zh:'赢；获胜', pat:'ABB' },
+
+    /* ---------- ABC：三个形式都不同（30 个） ---------- */
+    { b:'begin',   past:'began',   pp:'begun',   zh:'开始', pat:'ABC' },
+    { b:'bite',    past:'bit',     pp:'bitten',  zh:'咬', pat:'ABC' },
+    { b:'blow',    past:'blew',    pp:'blown',   zh:'吹', pat:'ABC' },
+    { b:'break',   past:'broke',   pp:'broken',  zh:'打破；弄坏', pat:'ABC' },
+    { b:'choose',  past:'chose',   pp:'chosen',  zh:'选择', pat:'ABC' },
+    { b:'do',      past:'did',     pp:'done',    zh:'做', pat:'ABC' },
+    { b:'draw',    past:'drew',    pp:'drawn',   zh:'画画', pat:'ABC' },
+    { b:'drink',   past:'drank',   pp:'drunk',   zh:'喝', pat:'ABC' },
+    { b:'drive',   past:'drove',   pp:'driven',  zh:'开车；驾驶', pat:'ABC' },
+    { b:'eat',     past:'ate',     pp:'eaten',   zh:'吃', pat:'ABC' },
+    { b:'fall',    past:'fell',    pp:'fallen',  zh:'掉落；跌倒', pat:'ABC' },
+    { b:'fly',     past:'flew',    pp:'flown',   zh:'飞；放（风筝）', pat:'ABC' },
+    { b:'forget',  past:'forgot',  pp:'forgotten', zh:'忘记', pat:'ABC' },
+    { b:'give',    past:'gave',    pp:'given',   zh:'给', pat:'ABC' },
+    { b:'go',      past:'went',    pp:'gone',    zh:'去', pat:'ABC' },
+    { b:'grow',    past:'grew',    pp:'grown',   zh:'生长；种植', pat:'ABC' },
+    { b:'hide',    past:'hid',     pp:'hidden',  zh:'躲藏；隐藏', pat:'ABC' },
+    { b:'know',    past:'knew',    pp:'known',   zh:'知道；认识', pat:'ABC' },
+    { b:'ride',    past:'rode',    pp:'ridden',  zh:'骑；乘坐', pat:'ABC' },
+    { b:'ring',    past:'rang',    pp:'rung',    zh:'打电话；（铃）响', pat:'ABC' },
+    { b:'see',     past:'saw',     pp:'seen',    zh:'看见', pat:'ABC' },
+    { b:'sing',    past:'sang',    pp:'sung',    zh:'唱歌', pat:'ABC' },
+    { b:'speak',   past:'spoke',   pp:'spoken',  zh:'说（语言）；讲话', pat:'ABC' },
+    { b:'steal',   past:'stole',   pp:'stolen',  zh:'偷', pat:'ABC' },
+    { b:'swim',    past:'swam',    pp:'swum',    zh:'游泳', pat:'ABC' },
+    { b:'take',    past:'took',    pp:'taken',   zh:'拿；带走；乘坐', pat:'ABC' },
+    { b:'throw',   past:'threw',   pp:'thrown',  zh:'扔；投', pat:'ABC' },
+    { b:'wake',    past:'woke',    pp:'woken',   zh:'醒来；叫醒', pat:'ABC' },
+    { b:'wear',    past:'wore',    pp:'worn',    zh:'穿；戴', pat:'ABC' },
+    { b:'write',   past:'wrote',   pp:'written', zh:'写', pat:'ABC' },
+
+    /* ---------- ABA：首尾一样（3 个） ---------- */
+    { b:'become', past:'became', pp:'become', zh:'变成；成为', pat:'ABA' },
+    { b:'come',   past:'came',   pp:'come',   zh:'来', pat:'ABA' },
+    { b:'run',    past:'ran',    pp:'run',    zh:'跑', pat:'ABA' },
+
+    /* ---------- AAB：小特别（1 个） ---------- */
+    { b:'beat', past:'beat', pp:'beaten', zh:'打败；敲打', pat:'AAB' },
+
+    /* ---------- be 动词（特殊） ---------- */
+    { b:'be', disp:'be (am / is / are)', past:'was / were', pp:'been', zh:'是；在', pat:'be', sayPast:'was, were', note:'be 动词的过去式有两个：was 和 were；过去分词是 been。' }
+  ];
+
+  /* 句子填空题库：每个动词都有“过去式”和“过去分词”各一句 */
+  const SENTENCES = [
+    /* begin */
+    { v:'begin', kind:'past', form:'began', en:"The film ___ at seven o'clock last night.", zh:'电影昨晚七点开始的。' },
+    { v:'begin', kind:'pp', form:'begun', en:"Look! The football match has just ___.", zh:'看！足球比赛刚刚开始了。' },
+    /* bite */
+    { v:'bite', kind:'past', form:'bit', en:"The little dog ___ my shoe yesterday.", zh:'那只小狗昨天咬了我的鞋。' },
+    { v:'bite', kind:'pp', form:'bitten', en:"Oh no! A mosquito has ___ my arm.", zh:'哦不！一只蚊子叮了我的胳膊。' },
+    /* blow */
+    { v:'blow', kind:'past', form:'blew', en:"The wind ___ my hat off in the park yesterday.", zh:'昨天在公园里，风把我的帽子吹掉了。' },
+    { v:'blow', kind:'pp', form:'blown', en:"The wind has ___ the leaves off the tree.", zh:'风把树上的叶子吹落了。' },
+    /* break */
+    { v:'break', kind:'past', form:'broke', en:"Jack ___ his toy car yesterday afternoon.", zh:'杰克昨天下午弄坏了他的玩具车。' },
+    { v:'break', kind:'pp', form:'broken', en:"Oh no! I have ___ my favourite cup.", zh:'哎呀！我把最喜欢的杯子打碎了。' },
+    /* choose */
+    { v:'choose', kind:'past', form:'chose', en:"Lily ___ a pink bag for her mum yesterday.", zh:'莉莉昨天给她妈妈挑了一个粉色的包。' },
+    { v:'choose', kind:'pp', form:'chosen', en:"The teacher has ___ the best story.", zh:'老师已经选出了最好的故事。' },
+    /* do */
+    { v:'do', kind:'past', form:'did', en:"She ___ her homework after dinner yesterday.", zh:'她昨天晚饭后做了作业。' },
+    { v:'do', kind:'pp', form:'done', en:"I have already ___ my homework.", zh:'我已经做完作业了。' },
+    /* draw */
+    { v:'draw', kind:'past', form:'drew', en:"He ___ a picture of his cat last weekend.", zh:'上周末他给他的猫画了一幅画。' },
+    { v:'draw', kind:'pp', form:'drawn', en:"The children have ___ some beautiful pictures.", zh:'孩子们已经画了一些漂亮的画。' },
+    /* drink */
+    { v:'drink', kind:'past', form:'drank', en:"I ___ a big glass of orange juice yesterday morning.", zh:'昨天早上我喝了一大杯橙汁。' },
+    { v:'drink', kind:'pp', form:'drunk', en:"The baby has ___ all the milk.", zh:'宝宝已经把牛奶喝光了。' },
+    /* drive */
+    { v:'drive', kind:'past', form:'drove', en:"My father ___ me to school yesterday.", zh:'昨天爸爸开车送我去了学校。' },
+    { v:'drive', kind:'pp', form:'driven', en:"My cousin has never ___ a car before.", zh:'我表哥以前从来没有开过车。' },
+    /* eat */
+    { v:'eat', kind:'past', form:'ate', en:"I ___ a big hamburger for lunch yesterday.", zh:'昨天午饭我吃了一个大汉堡。' },
+    { v:'eat', kind:'pp', form:'eaten', en:"Have you ever ___ Chinese dumplings?", zh:'你吃过中国饺子吗？' },
+    /* fall */
+    { v:'fall', kind:'past', form:'fell', en:"Tom ___ off his bike and hurt his knee yesterday.", zh:'昨天汤姆从自行车上摔了下来，伤了膝盖。' },
+    { v:'fall', kind:'pp', form:'fallen', en:"The leaves have ___ from the trees.", zh:'树叶已经从树上落下来了。' },
+    /* fly */
+    { v:'fly', kind:'past', form:'flew', en:"We ___ to Hainan last winter.", zh:'去年冬天我们坐飞机去了海南。' },
+    { v:'fly', kind:'pp', form:'flown', en:"My aunt has ___ to London many times.", zh:'我姑姑坐飞机去过伦敦很多次。' },
+    /* forget */
+    { v:'forget', kind:'past', form:'forgot', en:"I ___ to bring my English book yesterday.", zh:'昨天我忘记带英语书了。' },
+    { v:'forget', kind:'pp', form:'forgotten', en:"Oh no! I have ___ my keys.", zh:'哎呀！我忘记带钥匙了。' },
+    /* give */
+    { v:'give', kind:'past', form:'gave', en:"My uncle ___ me a new book on my last birthday.", zh:'上个生日，叔叔送给我一本新书。' },
+    { v:'give', kind:'pp', form:'given', en:"The teacher has ___ us a lot of homework today.", zh:'今天老师给我们布置了很多作业。' },
+    /* go */
+    { v:'go', kind:'past', form:'went', en:"Yesterday I ___ to the park with my friends.", zh:'昨天我和朋友们去了公园。' },
+    { v:'go', kind:'pp', form:'gone', en:"Lily isn't here. She has ___ to the library.", zh:'莉莉不在这里，她去图书馆了。' },
+    /* grow */
+    { v:'grow', kind:'past', form:'grew', en:"My grandpa ___ these tomatoes in his garden last year.", zh:'去年爷爷在他的菜园里种了这些西红柿。' },
+    { v:'grow', kind:'pp', form:'grown', en:"The seeds have ___ into big plants.", zh:'种子已经长成了大大的植物。' },
+    /* hide */
+    { v:'hide', kind:'past', form:'hid', en:"The little cat ___ behind the door a moment ago.", zh:'刚才小猫躲到了门后面。' },
+    { v:'hide', kind:'pp', form:'hidden', en:"The sun has ___ behind the clouds.", zh:'太阳躲到云后面去了。' },
+    /* know */
+    { v:'know', kind:'past', form:'knew', en:"I ___ the answer to the question in class yesterday.", zh:'昨天上课时我知道这道题的答案。' },
+    { v:'know', kind:'pp', form:'known', en:"I have ___ Lucy since we were three years old.", zh:'我从三岁起就认识露西了。' },
+    /* ride */
+    { v:'ride', kind:'past', form:'rode', en:"We ___ our bikes to the beach last Sunday.", zh:'上周日我们骑自行车去了海滩。' },
+    { v:'ride', kind:'pp', form:'ridden', en:"Have you ever ___ a horse?", zh:'你骑过马吗？' },
+    /* ring */
+    { v:'ring', kind:'past', form:'rang', en:"The phone ___ five minutes ago.", zh:'五分钟前电话响了。' },
+    { v:'ring', kind:'pp', form:'rung', en:"The bell has already ___.", zh:'铃已经响过了。' },
+    /* see */
+    { v:'see', kind:'past', form:'saw', en:"We ___ a funny film last night.", zh:'昨晚我们看了一部有趣的电影。' },
+    { v:'see', kind:'pp', form:'seen', en:"Have you ___ my glasses? I can't find them.", zh:'你看见我的眼镜了吗？我找不到了。' },
+    /* sing */
+    { v:'sing', kind:'past', form:'sang', en:"She ___ a beautiful song at the party last night.", zh:'昨晚在聚会上她唱了一首动听的歌。' },
+    { v:'sing', kind:'pp', form:'sung', en:"The children have already ___ three songs.", zh:'孩子们已经唱了三首歌了。' },
+    /* speak */
+    { v:'speak', kind:'past', form:'spoke', en:"She ___ to me in English yesterday.", zh:'昨天她用英语和我说话了。' },
+    { v:'speak', kind:'pp', form:'spoken', en:"He has never ___ in front of so many people.", zh:'他从来没有在这么多人面前讲过话。' },
+    /* steal */
+    { v:'steal', kind:'past', form:'stole', en:"Someone ___ my bike last night.", zh:'昨晚有人偷走了我的自行车。' },
+    { v:'steal', kind:'pp', form:'stolen', en:"Someone has ___ my money!", zh:'有人偷了我的钱！' },
+    /* swim */
+    { v:'swim', kind:'past', form:'swam', en:"I ___ in the sea for two hours last summer.", zh:'去年夏天我在海里游了两个小时的泳。' },
+    { v:'swim', kind:'pp', form:'swum', en:"He has never ___ in a river.", zh:'他从来没有在河里游过泳。' },
+    /* take */
+    { v:'take', kind:'past', form:'took', en:"He ___ some beautiful photos in the mountains last summer.", zh:'去年夏天他在山里拍了一些漂亮的照片。' },
+    { v:'take', kind:'pp', form:'taken', en:"Have you ___ your medicine today?", zh:'你今天吃药了吗？' },
+    /* throw */
+    { v:'throw', kind:'past', form:'threw', en:"The boy ___ the ball over the wall just now.", zh:'刚才那个男孩把球扔过了墙。' },
+    { v:'throw', kind:'pp', form:'thrown', en:"Someone has ___ a stone into the river.", zh:'有人往河里扔了一块石头。' },
+    /* wake */
+    { v:'wake', kind:'past', form:'woke', en:"I ___ up at six o'clock yesterday morning.", zh:'昨天早上我六点就醒了。' },
+    { v:'wake', kind:'pp', form:'woken', en:"Sorry, I have just ___.", zh:'抱歉，我刚睡醒。' },
+    /* wear */
+    { v:'wear', kind:'past', form:'wore', en:"She ___ a red dress to the party last night.", zh:'昨晚她穿了一条红裙子去参加聚会。' },
+    { v:'wear', kind:'pp', form:'worn', en:"He has ___ the same pair of shoes for a year.", zh:'这双鞋他已经穿了一年了。' },
+    /* write */
+    { v:'write', kind:'past', form:'wrote', en:"Tom ___ a letter to his grandma last week.", zh:'上周汤姆给他的奶奶写了一封信。' },
+    { v:'write', kind:'pp', form:'written', en:"She has ___ three stories about her cat.", zh:'她已经写了三个关于她的猫的故事。' },
+    /* come */
+    { v:'come', kind:'past', form:'came', en:"My grandparents ___ to visit us last weekend.", zh:'上周末我的爷爷奶奶来看我们了。' },
+    { v:'come', kind:'pp', form:'come', en:"The bus has just ___.", zh:'公交车刚刚来了。' },
+    /* run */
+    { v:'run', kind:'past', form:'ran', en:"The dog ___ after the ball in the park yesterday.", zh:'昨天那只狗在公园里追着球跑。' },
+    { v:'run', kind:'pp', form:'run', en:"He has ___ five kilometres today.", zh:'他今天已经跑了五公里。' }
+  ];
+  /* ===== DATA_END ===== */
+
+  const PAT_INFO = {
+    reg:{ label:'规则 -ed',       color:'#0284c7' },
+    AAA:{ label:'AAA · 三个一样', color:'#0d9488' },
+    ABB:{ label:'ABB · 后两个一样', color:'#d97706' },
+    ABC:{ label:'ABC · 三个都不同', color:'#7c3aed' },
+    ABA:{ label:'ABA · 首尾一样', color:'#db2777' },
+    AAB:{ label:'AAB · 小特别',   color:'#dc2626' },
+    be:{  label:'be 动词 · 特殊', color:'#64748b' }
+  };
+  const PAT_ORDER = ['reg','AAA','ABB','ABC','ABA','AAB','be'];
+  const CHIP_LABEL = { reg:'规则 -ed', AAA:'AAA 全一样', ABB:'ABB 后两个同', ABC:'ABC 全不同', ABA:'ABA 首尾同', AAB:'AAB 特殊', be:'be 动词' };
+  const ROUND_SIZE = 10;
+  const SAVE_KEY = 'pu4-past-tense-v1';
+  const MODE_META = {
+    choice:{ icon:'🎯', name:'选一选' },
+    typing:{ icon:'✏️', name:'写一写' },
+    sentence:{ icon:'🧩', name:'句子填空' },
+    review:{ icon:'📕', name:'错题复习' }
+  };
+
+  /* ========================================================================
+     小工具
+     ======================================================================== */
+  const $  = (sel, root) => (root || document).querySelector(sel);
+  const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+  }
+  function shuffle(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+  function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+  function normalizeAns(s) {
+    return String(s).toLowerCase()
+      .replace(/[,，、;；]/g, '/')
+      .replace(/\s*\/\s*/g, '/')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  /* ========================================================================
+     数据整理
+     ======================================================================== */
+  VERBS.sort((a, b) => PAT_ORDER.indexOf(a.pat) - PAT_ORDER.indexOf(b.pat) || a.b.localeCompare(b.b));
+  const VERB_MAP = {};
+  VERBS.forEach(v => { VERB_MAP[v.b] = v; });
+  const ALL_FORMS = Array.from(new Set(
+    VERBS.reduce((acc, v) => {
+      [v.past, v.pp].forEach(f => { if (f && !/[\s\/]/.test(f)) acc.push(f); });
+      return acc;
+    }, [])
+  ));
+
+  /* ========================================================================
+     存档
+     ======================================================================== */
+  function defaultSaved() {
+    return { soundOn:true, totalStars:0, totalCorrect:0, totalAnswered:0, bestStreak:0, rounds:0, wrong:{} };
+  }
+  function loadSaved() {
+    const def = defaultSaved();
+    try {
+      const raw = localStorage.getItem(SAVE_KEY);
+      if (!raw) return def;
+      const obj = JSON.parse(raw);
+      if (!obj || typeof obj !== 'object') return def;
+      const wrong = {};
+      if (obj.wrong && typeof obj.wrong === 'object') {
+        Object.keys(obj.wrong).forEach(k => {
+          const n = Number(obj.wrong[k]);
+          if (VERB_MAP[k] && n > 0) wrong[k] = Math.min(n, 99);
+        });
+      }
+      return {
+        soundOn: obj.soundOn !== false,
+        totalStars: Number(obj.totalStars) || 0,
+        totalCorrect: Number(obj.totalCorrect) || 0,
+        totalAnswered: Number(obj.totalAnswered) || 0,
+        bestStreak: Number(obj.bestStreak) || 0,
+        rounds: Number(obj.rounds) || 0,
+        wrong: wrong
+      };
+    } catch (e) { return def; }
+  }
+  function saveSaved() {
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify(state.saved)); } catch (e) {}
+  }
+
+  const state = {
+    screen: 'home',
+    saved: loadSaved(),
+    learnFilter: 'all',
+    learnQuery: '',
+    quiz: null,
+    lastResult: null,
+    token: 0,
+    autoTimer: null
+  };
+
+  /* ========================================================================
+     声音：朗读 + 音效
+     ======================================================================== */
+  let voices = [];
+  const canSpeak = ('speechSynthesis' in window) && ('SpeechSynthesisUtterance' in window);
+  function loadVoices() {
+    if (!canSpeak) return;
+    try { voices = window.speechSynthesis.getVoices() || []; } catch (e) { voices = []; }
+  }
+  if (canSpeak) {
+    loadVoices();
+    if (typeof window.speechSynthesis.addEventListener === 'function') {
+      window.speechSynthesis.addEventListener('voiceschanged', loadVoices);
+    } else {
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+  }
+  function pickVoice() {
+    if (!voices.length) loadVoices();
+    if (!voices.length) return null;
+    return voices.find(v => /en[-_]GB/i.test(v.lang) && /female|hazel|sonia|libby|natural/i.test(v.name))
+        || voices.find(v => /en[-_]GB/i.test(v.lang))
+        || voices.find(v => /en[-_]US/i.test(v.lang))
+        || voices.find(v => /^en/i.test(v.lang))
+        || null;
+  }
+  function speak(text) {
+    if (!text || !state.saved.soundOn || !canSpeak) return;
+    try {
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-GB'; u.rate = 0.85; u.pitch = 1.05;
+      const v = pickVoice(); if (v) u.voice = v;
+      window.speechSynthesis.cancel();
+      setTimeout(() => { try { window.speechSynthesis.speak(u); } catch (e) {} }, 40);
+    } catch (e) {}
+  }
+
+  let audioCtx = null;
+  function getAudioCtx() {
+    try {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        audioCtx = new AC();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    } catch (e) { return null; }
+  }
+  function tone(freq, start, dur, type, vol) {
+    const ctx = getAudioCtx(); if (!ctx || !state.saved.soundOn) return;
+    try {
+      const t = ctx.currentTime + start;
+      const osc = ctx.createOscillator(); const g = ctx.createGain();
+      osc.type = type || 'sine';
+      osc.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(vol || 0.1, t + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      osc.connect(g); g.connect(ctx.destination);
+      osc.start(t); osc.stop(t + dur + 0.03);
+    } catch (e) {}
+  }
+  function sfx(kind) {
+    if (!state.saved.soundOn) return;
+    if (kind === 'correct') {
+      tone(659.25, 0, .12, 'sine', .13); tone(783.99, .09, .12, 'sine', .13); tone(1046.5, .18, .22, 'sine', .13);
+    } else if (kind === 'wrong') {
+      tone(246.94, 0, .16, 'triangle', .10); tone(196, .13, .24, 'triangle', .10);
+    } else if (kind === 'click') {
+      tone(880, 0, .05, 'sine', .05);
+    } else if (kind === 'win') {
+      [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => tone(f, i * .11, i === 4 ? .42 : .22, 'sine', .12));
+    } else if (kind === 'pop') {
+      tone(520, 0, .08, 'sine', .08); tone(780, .05, .1, 'sine', .08);
+    }
+  }
+
+  /* ========================================================================
+     页面切换
+     ======================================================================== */
+  function showScreen(name) {
+    if (name !== 'quiz') {
+      clearTimeout(state.autoTimer);
+      if (state.quiz && name !== 'result') state.quiz = null;
+    }
+    $$('.screen').forEach(s => s.classList.toggle('active', s.id === 'screen-' + name));
+    state.screen = name;
+    window.scrollTo(0, 0);
+  }
+
+  function goHome() {
+    const qz = state.quiz;
+    if (qz && state.screen === 'quiz') {
+      const done = qz.index + (qz.answered ? 1 : 0);
+      if (done > 0 && !window.confirm('要退出本轮练习吗？退出后本轮成绩不会保存哦。')) return;
+    }
+    state.quiz = null;
+    clearTimeout(state.autoTimer);
+    showScreen('home');
+    updateHome();
+  }
+
+  function updateHome() {
+    const s = state.saved;
+    $('#statStars').textContent = s.totalStars;
+    $('#statCorrect').textContent = s.totalCorrect;
+    $('#statBest').textContent = s.bestStreak;
+    const n = Object.keys(s.wrong).filter(k => VERB_MAP[k]).length;
+    $('#wrongCount').textContent = n;
+    $('#wrongCard').classList.toggle('has-wrong', n > 0);
+  }
+
+  /* ========================================================================
+     学一学
+     ======================================================================== */
+  function diffWord(base, form, hlClass) {
+    if (base.toLowerCase() === form.toLowerCase()) return '<span class="same">' + esc(form) + '</span>';
+    const a = base.toLowerCase(), b = form.toLowerCase();
+    let i = 0; const max = Math.min(a.length, b.length);
+    while (i < max && a[i] === b[i]) i++;
+    if (i === 0) return '<span class="' + hlClass + '">' + esc(form) + '</span>';
+    return '<span class="same">' + esc(form.slice(0, i)) + '</span><span class="' + hlClass + '">' + esc(form.slice(i)) + '</span>';
+  }
+
+  function verbNotes(v) {
+    const notes = [];
+    if (v.note) notes.push(v.note);
+    if (v.altPast || v.altPP) {
+      const parts = [];
+      if (v.altPast) parts.push('过去式 <b>' + esc(v.altPast.join(' / ')) + '</b>');
+      if (v.altPP) parts.push('过去分词 <b>' + esc(v.altPP.join(' / ')) + '</b>');
+      notes.push('也可以写：' + parts.join('，') + '。');
+    }
+    return notes;
+  }
+
+  function verbCardHTML(v) {
+    const info = PAT_INFO[v.pat];
+    const disp = v.disp || v.b;
+    const sayB = v.sayB || v.b;
+    const pastHtml = diffWord(v.b, v.past, 'hl-past');
+    const ppHtml = diffWord(v.b, v.pp, 'hl-pp');
+    const notes = verbNotes(v);
+    return '<article class="verb-card" style="--accent:' + info.color + '">' +
+      '<div class="verb-top">' +
+        '<div class="verb-head-left">' +
+          '<div class="verb-base"><span class="w-base">' + esc(disp) + '</span>' +
+            '<button type="button" class="speak-btn speak-base" data-say="' + esc(sayB) + '" aria-label="朗读原形 ' + esc(v.b) + '">🔊</button></div>' +
+          '<div class="verb-zh">' + esc(v.zh) + '</div>' +
+        '</div>' +
+        '<span class="pat-tag">' + esc(info.label) + '</span>' +
+      '</div>' +
+      '<div class="form-rows">' +
+        '<div class="form-row"><span class="form-label lbl-base">原形</span><span class="form-word"><span class="w-base">' + esc(v.b) + '</span></span>' +
+          '<button type="button" class="speak-btn speak-base" data-say="' + esc(sayB) + '" aria-label="朗读原形">🔊</button></div>' +
+        '<div class="form-row"><span class="form-label lbl-past">过去式</span><span class="form-word">' + pastHtml + '</span>' +
+          '<button type="button" class="speak-btn speak-past" data-say="' + esc(v.sayPast || v.past) + '" aria-label="朗读过去式">🔊</button></div>' +
+        '<div class="form-row"><span class="form-label lbl-pp">过去分词</span><span class="form-word">' + ppHtml + '</span>' +
+          '<button type="button" class="speak-btn speak-pp" data-say="' + esc(v.sayPP || v.pp) + '" aria-label="朗读过去分词">🔊</button></div>' +
+      '</div>' +
+      (v.rule ? '<div class="verb-note"><span class="rule-chip">' + esc(v.rule) + '</span></div>' : '') +
+      notes.map(n => '<div class="verb-note">💡 ' + esc(n) + '</div>').join('') +
+    '</article>';
+  }
+
+  function getFilteredVerbs() {
+    const q = state.learnQuery.trim().toLowerCase();
+    return VERBS.filter(v => {
+      if (state.learnFilter !== 'all' && v.pat !== state.learnFilter) return false;
+      if (!q) return true;
+      const hay = [v.b, v.disp || '', v.past, v.pp, v.zh, (v.altPast || []).join(' '), (v.altPP || []).join(' ')].join(' ').toLowerCase();
+      return hay.indexOf(q) !== -1;
+    });
+  }
+
+  function renderLearnChips() {
+    const wrap = $('#filterChips');
+    const counts = { all: VERBS.length };
+    VERBS.forEach(v => { counts[v.pat] = (counts[v.pat] || 0) + 1; });
+    const items = [{ key:'all', text:'全部' }].concat(PAT_ORDER.map(p => ({ key:p, text: CHIP_LABEL[p] })));
+    wrap.innerHTML = items.map(it =>
+      '<button type="button" class="chip-btn' + (state.learnFilter === it.key ? ' active' : '') + '" data-filter="' + it.key + '">' +
+        it.text + '<span class="chip-count">' + (counts[it.key] || 0) + '</span></button>'
+    ).join('');
+    $$('.chip-btn', wrap).forEach(btn => btn.addEventListener('click', () => {
+      state.learnFilter = btn.dataset.filter;
+      sfx('click');
+      renderLearnChips();
+      renderLearnGrid();
+    }));
+  }
+
+  function renderLearnGrid() {
+    const list = getFilteredVerbs();
+    const grid = $('#verbGrid');
+    const q = state.learnQuery.trim();
+    $('#learnCount').innerHTML = '共 <b>' + list.length + '</b> 个动词' + (q ? ' · 搜索“' + esc(q) + '”' : '');
+    if (!list.length) {
+      grid.innerHTML = '<div class="empty"><div class="empty-emoji">🔍</div><h3>没有找到这个动词</h3><p>换个关键词试试，比如英文原形或中文意思。</p></div>';
+      return;
+    }
+    grid.innerHTML = list.map(verbCardHTML).join('');
+  }
+
+  function openLearn() {
+    state.quiz = null;
+    clearTimeout(state.autoTimer);
+    renderLearnChips();
+    renderLearnGrid();
+    showScreen('learn');
+  }
+
+  /* ========================================================================
+     出题
+     ======================================================================== */
+  function correctOf(v, ask) { return ask === 'past' ? v.past : v.pp; }
+  function acceptedAnswers(v, ask) {
+    if (v.b === 'be') {
+      return ask === 'past' ? ['was', 'were', 'was / were', 'was were', 'was/were', 'waswere'] : ['been'];
+    }
+    return ask === 'past' ? [v.past].concat(v.altPast || []) : [v.pp].concat(v.altPP || []);
+  }
+  function sayForm(v, ask) {
+    if (ask === 'past') return v.sayPast || v.past;
+    return v.sayPP || v.pp;
+  }
+  function sayTriplet(v) {
+    return [v.sayB || v.b, v.sayPast || v.past, v.sayPP || v.pp].join(', ');
+  }
+
+  function buildChoiceOptions(v, ask) {
+    const correct = correctOf(v, ask);
+    const accepted = new Set(acceptedAnswers(v, ask).map(normalizeAns));
+    const cands = [];
+    if (v.b === 'be') {
+      cands.push('been', 'was / were', 'be', 'being', 'is', 'are');
+    } else {
+      const other = correctOf(v, ask === 'past' ? 'pp' : 'past');
+      if (other !== correct) cands.push(other);
+      cands.push(v.b);
+      const b = v.b;
+      cands.push(b + 'ed');
+      if (v.pat === 'reg') {
+        // 规则动词：专门放一些“按规则乱用”的常见错法，练拼写规律
+        cands.push(b + 'd');                                   // playd / watchd
+        if (b.endsWith('y')) cands.push(b.slice(0, -1) + 'ied'); // plaied / tidiied
+        if (b.endsWith('p')) cands.push(b + 't');              // jumpt / helpt
+      } else if (b.endsWith('e')) {
+        cands.push(b + 'd');
+      }
+      if (b.endsWith('y')) cands.push(b.slice(0, -1) + 'ied');
+      if (b.length <= 4 && /[^aeiou][aeiou][^aeiouwxy]$/.test(b)) cands.push(b + b.slice(-1) + 'ed');
+    }
+    const chosen = [];
+    const tryAdd = (c) => {
+      if (chosen.length >= 3 || !c) return;
+      const n = normalizeAns(c);
+      if (accepted.has(n)) return;
+      if (chosen.some(d => normalizeAns(d) === n)) return;
+      chosen.push(c);
+    };
+    shuffle(cands).forEach(tryAdd);
+    if (chosen.length < 3) shuffle(ALL_FORMS.slice()).forEach(tryAdd);
+    return shuffle([correct].concat(chosen));
+  }
+
+  function makeFormQuestion(v, ask, type) {
+    return {
+      type: type,
+      verb: v,
+      ask: ask,
+      options: type === 'choice' ? buildChoiceOptions(v, ask) : null,
+      correct: correctOf(v, ask)
+    };
+  }
+
+  function makeSentenceQuestion(item) {
+    const v = VERB_MAP[item.v];
+    const options = shuffle(Array.from(new Set([v.b, v.past, v.pp])));
+    return { type:'sentence', verb:v, ask:item.kind, sentence:item, options:options, correct:item.form };
+  }
+
+  function startRound(kind) {
+    clearTimeout(state.autoTimer);
+    let questions = [];
+    if (kind === 'choice' || kind === 'typing') {
+      const pool = shuffle(VERBS.slice()).slice(0, Math.min(ROUND_SIZE, VERBS.length));
+      const kinds = shuffle(pool.map((_, i) => (i % 2 === 0 ? 'past' : 'pp')));
+      questions = pool.map((v, i) => makeFormQuestion(v, kinds[i], kind));
+    } else if (kind === 'sentence') {
+      const byVerb = {};
+      SENTENCES.forEach(s => { (byVerb[s.v] = byVerb[s.v] || []).push(s); });
+      const keys = shuffle(Object.keys(byVerb)).slice(0, ROUND_SIZE);
+      const kinds = shuffle(keys.map((_, i) => (i % 2 === 0 ? 'past' : 'pp')));
+      questions = keys.map((k, i) => {
+        const item = byVerb[k].find(s => s.kind === kinds[i]) || pick(byVerb[k]);
+        return makeSentenceQuestion(item);
+      });
+    } else if (kind === 'review') {
+      const keys = Object.keys(state.saved.wrong).filter(k => VERB_MAP[k]);
+      const pool = shuffle(keys).slice(0, ROUND_SIZE).map(k => VERB_MAP[k]);
+      const kinds = shuffle(pool.map((_, i) => (i % 2 === 0 ? 'past' : 'pp')));
+      const types = shuffle(pool.map((_, i) => (i % 2 === 0 ? 'choice' : 'typing')));
+      questions = pool.map((v, i) => makeFormQuestion(v, kinds[i], types[i]));
+    }
+    if (!questions.length) { updateHome(); return; }
+    state.quiz = {
+      kind: kind,
+      questions: questions,
+      index: 0,
+      correctCount: 0,
+      streak: 0,
+      wrong: [],
+      graduated: [],
+      answered: false,
+      token: (state.token = state.token + 1)
+    };
+    showScreen('quiz');
+    renderQuestion();
+  }
+
+  /* ========================================================================
+     练习页渲染
+     ======================================================================== */
+  function meaningText(v, ask) {
+    if (v.b === 'be') return '意思：是；在（原形还有 am / is / are）';
+    return '意思：' + v.zh + (ask === 'past' ? ' · 常和 yesterday、last… 一起用' : ' · 常和 have / has / had 一起用');
+  }
+
+  function hintHTML(v, ask) {
+    const primary = correctOf(v, ask);
+    const accepted = acceptedAnswers(v, ask);
+    const hasAlt = accepted.some(a => normalizeAns(a) !== normalizeAns(primary));
+    let inner;
+    if (v.b === 'be' && ask === 'past') {
+      inner = 'be 的过去式有两个：<b>was</b> 和 <b>were</b>。写其中一个，或者用 / 隔开都写，都可以。';
+    } else if (primary.indexOf('/') !== -1 || primary.indexOf(' ') !== -1) {
+      inner = '把两个词都写出来，中间用 <b>/</b> 隔开。';
+    } else {
+      const letters = primary.length;
+      const first = primary[0];
+      const mask = [first].concat(new Array(Math.max(letters - 1, 0)).fill('_')).join(' ');
+      inner = '首字母是 <b>' + esc(first) + '</b>，共 <b>' + letters + '</b> 个字母：<span class="hint-letters">' + esc(mask) + '</span>';
+      if (hasAlt) inner += ' <span class="hint-alt">（写另一种正确形式也可以）</span>';
+    }
+    return '<div class="hint-box"><span class="hint-label">💡 小提示</span><span>' + inner + '</span></div>';
+  }
+
+  function formHTML(q) {
+    const v = q.verb, ask = q.ask;
+    const askWord = ask === 'past' ? '过去式' : '过去分词';
+    const askCls = ask === 'past' ? 'w-past' : 'w-pp';
+    const baseSay = v.sayB || v.b;
+    let html = '';
+    if (q.type === 'choice') {
+      html += '<div class="q-head"><span class="q-tag tag-choice">选出正确的形式</span></div>' +
+        '<div class="q-prompt">' +
+          '<div class="q-word"><span class="w-base">' + esc(v.b) + '</span>' +
+            '<button type="button" class="speak-btn speak-base" data-say="' + esc(baseSay) + '" aria-label="听发音">🔊</button></div>' +
+          '<div class="q-ask">的<span class="' + askCls + '">' + askWord + '</span>是？</div>' +
+        '</div>' +
+        '<div class="q-sub">' + esc(meaningText(v, ask)) + '</div>' +
+        '<div class="options" id="options">' +
+          q.options.map((o, i) => '<button type="button" class="option" data-idx="' + i + '">' + esc(o) + '</button>').join('') +
+        '</div>';
+    } else {
+      html += '<div class="q-head"><span class="q-tag tag-typing">写一写</span></div>' +
+        '<div class="q-prompt">' +
+          '<div class="q-word"><span class="w-base">' + esc(v.b) + '</span>' +
+            '<button type="button" class="speak-btn speak-base" data-say="' + esc(baseSay) + '" aria-label="听发音">🔊</button></div>' +
+          '<div class="q-ask">的<span class="' + askCls + '">' + askWord + '</span>是什么？</div>' +
+        '</div>' +
+        '<div class="q-sub">' + esc(meaningText(v, ask)) + '</div>' +
+        hintHTML(v, ask) +
+        '<form class="type-form" id="typeForm" autocomplete="off" novalidate>' +
+          '<input class="type-input" id="typeInput" type="text" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="30" placeholder="在这里写英文…" aria-label="输入答案">' +
+          '<button class="btn btn-primary btn-submit" type="submit">确定</button>' +
+        '</form>';
+    }
+    html += '<div id="feedback" class="feedback-slot"></div>';
+    return html;
+  }
+
+  function sentenceHTML(q) {
+    const it = q.sentence, v = q.verb;
+    const parts = it.en.split('___');
+    return '<div class="q-head"><span class="q-tag tag-sentence">句子填空</span></div>' +
+      '<div class="q-sub">读一读句子，选出最合适的形式，把句子补充完整吧！</div>' +
+      '<div class="sent-box">' +
+        '<p class="sent-en">' + esc(parts[0]) + '<span class="blank" id="blankSpot">___</span>' + esc(parts[1] || '') +
+          ' <span class="sent-base">(' + esc(v.b) + ')</span></p>' +
+        '<p class="sent-zh">' + esc(it.zh) + '</p>' +
+      '</div>' +
+      '<div class="options options-sentence" id="options">' +
+        q.options.map((o, i) => '<button type="button" class="option" data-idx="' + i + '">' + esc(o) + '</button>').join('') +
+      '</div>' +
+      '<div class="q-foot-hint">小提示：看看句子里的时间词，或者有没有 have / has / had 来帮忙～</div>' +
+      '<div id="feedback" class="feedback-slot"></div>';
+  }
+
+  function renderQuestion() {
+    const qz = state.quiz; if (!qz) return;
+    qz.answered = false;
+    const q = qz.questions[qz.index];
+    const meta = MODE_META[qz.kind];
+    $('#quizIndex').textContent = qz.index + 1;
+    $('#quizTotal').textContent = qz.questions.length;
+    $('#quizModeName').textContent = meta.icon + ' ' + meta.name;
+    $('#progressBar').style.width = (qz.index / qz.questions.length * 100) + '%';
+    $('#quizScore').textContent = '⭐ 答对 ' + qz.correctCount;
+    updateStreakChip();
+    const card = $('#quizCard');
+    card.innerHTML = q.type === 'sentence' ? sentenceHTML(q) : formHTML(q);
+    card.classList.remove('q-in'); void card.offsetWidth; card.classList.add('q-in');
+    bindQuestionEvents(q);
+  }
+
+  function updateStreakChip() {
+    const qz = state.quiz; if (!qz) return;
+    const chip = $('#quizStreak');
+    chip.textContent = '🔥 连对 ' + qz.streak;
+    chip.classList.toggle('hot', qz.streak >= 2);
+  }
+
+  function bindQuestionEvents(q) {
+    const card = $('#quizCard');
+    if (q.type === 'choice' || q.type === 'sentence') {
+      $$('.option', card).forEach(btn => btn.addEventListener('click', () => chooseOption(btn, q)));
+    } else {
+      const form = $('#typeForm');
+      const input = $('#typeInput');
+      form.addEventListener('submit', (e) => { e.preventDefault(); submitTyping(q); });
+      setTimeout(() => { if (input && state.quiz && !state.quiz.answered) input.focus(); }, 70);
+    }
+  }
+
+  /* ========================================================================
+     答题判定
+     ======================================================================== */
+  function chooseOption(btn, q) {
+    const qz = state.quiz;
+    if (!qz || qz.answered) return;
+    const opts = $$('#quizCard .option');
+    const chosen = q.options[Number(btn.dataset.idx)];
+    const isCorrect = chosen === q.correct;
+    opts.forEach(o => { o.disabled = true; });
+    if (isCorrect) {
+      btn.classList.add('correct');
+    } else {
+      btn.classList.add('wrong');
+      const correctBtn = opts.find(o => q.options[Number(o.dataset.idx)] === q.correct);
+      if (correctBtn) correctBtn.classList.add('correct');
+      opts.forEach(o => { if (o !== btn && o !== correctBtn) o.classList.add('locked'); });
+    }
+    resolveAnswer(q, isCorrect, chosen);
+  }
+
+  function submitTyping(q) {
+    const qz = state.quiz;
+    if (!qz || qz.answered) return;
+    const input = $('#typeInput');
+    const raw = input.value;
+    if (!raw.trim()) {
+      input.classList.remove('shake'); void input.offsetWidth; input.classList.add('shake');
+      input.focus();
+      return;
+    }
+    const norm = normalizeAns(raw);
+    const accepted = acceptedAnswers(q.verb, q.ask).map(normalizeAns);
+    const isCorrect = accepted.indexOf(norm) !== -1;
+    input.disabled = true;
+    input.classList.add(isCorrect ? 'correct' : 'wrong');
+    const submit = $('.btn-submit');
+    if (submit) submit.disabled = true;
+    resolveAnswer(q, isCorrect, raw.trim());
+  }
+
+  function tripletHTML(v) {
+    return '<span class="tri">' +
+      '<span class="tri-item"><small>原形</small><b class="w-base">' + esc(v.b) + '</b></span>' +
+      '<span class="tri-arrow">→</span>' +
+      '<span class="tri-item"><small>过去式</small><b class="w-past">' + esc(v.past) + '</b></span>' +
+      '<span class="tri-arrow">→</span>' +
+      '<span class="tri-item"><small>过去分词</small><b class="w-pp">' + esc(v.pp) + '</b></span>' +
+    '</span>';
+  }
+
+  function resolveAnswer(q, isCorrect, userAns) {
+    const qz = state.quiz;
+    if (!qz || qz.answered) return;
+    qz.answered = true;
+    const v = q.verb;
+    const s = state.saved;
+    s.totalAnswered++;
+    if (isCorrect) {
+      qz.correctCount++;
+      s.totalCorrect++;
+      qz.streak++;
+      if (qz.streak > s.bestStreak) s.bestStreak = qz.streak;
+      if (qz.kind === 'review') {
+        delete s.wrong[v.b];
+        qz.graduated.push(v);
+      }
+      sfx('correct');
+    } else {
+      qz.streak = 0;
+      s.wrong[v.b] = Math.min((s.wrong[v.b] || 0) + 1, 99);
+      qz.wrong.push({ verb: v, ask: q.ask });
+      sfx('wrong');
+    }
+    saveSaved();
+
+    const total = qz.questions.length;
+    $('#progressBar').style.width = ((qz.index + 1) / total * 100) + '%';
+    $('#quizScore').textContent = '⭐ 答对 ' + qz.correctCount;
+    updateStreakChip();
+
+    const fb = $('#feedback');
+    fb.innerHTML = feedbackHTML(q, isCorrect, userAns);
+    fb.classList.add('show');
+    if (q.type === 'sentence') {
+      const spot = $('#blankSpot');
+      if (spot) {
+        spot.textContent = q.sentence.form;
+        spot.classList.add(q.sentence.kind === 'past' ? 'w-past' : 'w-pp', 'filled');
+      }
+    }
+    const nextBtn = $('.fb-next', fb);
+    if (nextBtn) nextBtn.addEventListener('click', () => { sfx('click'); nextQuestion(); });
+
+    if (isCorrect) {
+      const tok = qz.token;
+      clearTimeout(state.autoTimer);
+      state.autoTimer = setTimeout(() => {
+        if (state.quiz && state.quiz.token === tok && state.quiz.answered) nextQuestion();
+      }, qz.index === total - 1 ? 1300 : 1150);
+    }
+  }
+
+  function feedbackHTML(q, isCorrect, userAns) {
+    const qz = state.quiz, v = q.verb;
+    const cls = isCorrect ? 'ok' : 'bad';
+    const icon = isCorrect ? '✅' : '❌';
+    let title;
+    if (isCorrect) {
+      if (qz.streak >= 5) title = '🔥 ' + qz.streak + ' 连对！你是动词小达人！';
+      else if (qz.streak >= 3) title = '🔥 ' + qz.streak + ' 连对！太厉害了！';
+      else title = pick(['太棒了！', '答对啦！', '真厉害！', '完全正确！', '你真是棒棒哒！']);
+    } else {
+      title = pick(['没关系，记住它就好！', '再记一遍就记住啦！', '差一点点，看看正确答案～']);
+    }
+    const parts = [];
+
+    if (q.type === 'sentence') {
+      const it = q.sentence;
+      const kcls = it.kind === 'past' ? 'w-past' : 'w-pp';
+      const segs = it.en.split('___');
+      const full = esc(segs[0]) + '<b class="' + kcls + '">' + esc(it.form) + '</b>' + esc(segs[1] || '');
+      const say = it.en.replace('___', it.form);
+      let note = it.kind === 'past'
+        ? '句子里有表示过去的时间词（yesterday / last… / …ago），所以要用 <b>过去式</b>。'
+        : '句子里有 <b>have / has / had</b> 帮忙，后面的动词要用 <b>过去分词</b>。';
+      if (isCorrect && qz.kind === 'review') note = '🎓 答对啦！它已经从错题本毕业咯！';
+      parts.push('<div class="fb-head"><span class="fb-icon">' + icon + '</span><span class="fb-title">' + title + '</span>' +
+        '<button type="button" class="speak-btn fb-speak" data-say="' + esc(say) + '" aria-label="听完整句子">🔊</button></div>');
+      parts.push('<div class="fb-sentence">' + full + '</div>');
+      if (!isCorrect) {
+        parts.push('<div class="fb-yours">正确答案：<b class="' + kcls + '">' + esc(it.form) + '</b>（' + (it.kind === 'past' ? '过去式' : '过去分词') + '）</div>');
+      } else {
+        parts.push('<div class="fb-forms">' + tripletHTML(v) + '</div>');
+      }
+      parts.push('<div class="fb-note">' + note + '</div>');
+    } else {
+      const askName = q.ask === 'past' ? '过去式' : '过去分词';
+      const kcls = q.ask === 'past' ? 'w-past' : 'w-pp';
+      const primary = correctOf(v, q.ask);
+      let note = '';
+      if (isCorrect && qz.kind === 'review') note = '🎓 答对啦！它已经从错题本毕业咯！';
+      if (!isCorrect) note = v.b === 'be' ? '' : '记住它：<b>' + esc(v.b) + '</b> 的' + askName + '是 <b class="' + kcls + '">' + esc(primary) + '</b>。';
+      if (isCorrect && q.type === 'typing' && normalizeAns(userAns) !== normalizeAns(primary)) {
+        note = (note ? note + ' ' : '') + '你写的 <b>' + esc(userAns) + '</b> 也是正确的！';
+      }
+      if (v.note) note += (note ? ' ' : '') + '💡 ' + esc(v.note);
+      if (v.altPast || v.altPP) {
+        const alts = [];
+        if (v.altPast) alts.push('过去式 <b>' + esc(v.altPast.join(' / ')) + '</b>');
+        if (v.altPP) alts.push('过去分词 <b>' + esc(v.altPP.join(' / ')) + '</b>');
+        note += (note ? ' ' : '') + '也可以写：' + alts.join('，') + '。';
+      }
+      parts.push('<div class="fb-head"><span class="fb-icon">' + icon + '</span><span class="fb-title">' + title + '</span>' +
+        '<button type="button" class="speak-btn fb-speak" data-say="' + esc(sayForm(v, q.ask)) + '" aria-label="听正确形式">🔊</button></div>');
+      parts.push('<div class="fb-forms">' + tripletHTML(v) + '</div>');
+      if (!isCorrect && q.type === 'typing') {
+        parts.push('<div class="fb-yours">你写的是：<b class="yours">' + esc(userAns) + '</b></div>');
+      }
+      if (note) parts.push('<div class="fb-note">' + note + '</div>');
+    }
+
+    if (!isCorrect) {
+      const last = qz.index === qz.questions.length - 1;
+      parts.push('<button type="button" class="btn btn-primary fb-next">' + (last ? '查看成绩 🎉' : '下一题 →') + '</button>');
+    }
+    return '<div class="feedback ' + cls + '">' + parts.join('') + '</div>';
+  }
+
+  function nextQuestion() {
+    const qz = state.quiz; if (!qz) return;
+    clearTimeout(state.autoTimer);
+    if (qz.index >= qz.questions.length - 1) { finishRound(); return; }
+    qz.index++;
+    renderQuestion();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ========================================================================
+     成绩结算
+     ======================================================================== */
+  function finishRound() {
+    const qz = state.quiz; if (!qz) return;
+    clearTimeout(state.autoTimer);
+    const total = qz.questions.length;
+    const correct = qz.correctCount;
+    const acc = total ? correct / total : 0;
+    const stars = acc >= 0.9 ? 3 : acc >= 0.7 ? 2 : acc >= 0.5 ? 1 : 0;
+    state.saved.totalStars += stars;
+    state.saved.rounds++;
+    saveSaved();
+    state.lastResult = {
+      kind: qz.kind, total: total, correct: correct, stars: stars,
+      wrong: qz.wrong.slice(), graduated: qz.graduated.slice()
+    };
+    state.quiz = null;
+    showScreen('result');
+    renderResult();
+    updateHome();
+    if (stars >= 2) { sfx('win'); launchConfetti(); }
+    else { sfx('pop'); }
+  }
+
+  function wrongItemHTML(v) {
+    return '<div class="wrong-item">' + tripletHTML(v) +
+      '<button type="button" class="speak-btn" data-say="' + esc(sayTriplet(v)) + '" aria-label="朗读 ' + esc(v.b) + ' 的三种形式">🔊</button></div>';
+  }
+
+  function renderResult() {
+    const r = state.lastResult;
+    if (!r) { showScreen('home'); return; }
+    const meta = MODE_META[r.kind];
+    const acc = r.total ? r.correct / r.total : 0;
+    let emoji, title;
+    if (acc === 1) { emoji = '🏆'; title = '太厉害啦！全部答对！'; }
+    else if (acc >= 0.9) { emoji = '🌟'; title = '太棒了！就差一点点！'; }
+    else if (acc >= 0.7) { emoji = '😄'; title = '真不错！继续保持！'; }
+    else if (acc >= 0.5) { emoji = '💪'; title = '加油！再练一次会更棒！'; }
+    else { emoji = '🌱'; title = '别灰心，多看看卡片再来挑战！'; }
+
+    const seen = new Set();
+    const wrongList = [];
+    r.wrong.forEach(w => { if (!seen.has(w.verb.b)) { seen.add(w.verb.b); wrongList.push(w.verb); } });
+    const graduated = r.graduated || [];
+    const remainingWrong = Object.keys(state.saved.wrong).filter(k => VERB_MAP[k]).length;
+
+    let html = '<div class="result-hero">' +
+      '<div class="result-emoji">' + emoji + '</div>' +
+      '<h2 class="result-title">' + title + '</h2>' +
+      '<div class="stars" aria-label="' + r.stars + ' 颗星">' +
+        [0, 1, 2].map(i => '<span class="star' + (i < r.stars ? ' on' : '') + '" style="animation-delay:' + (0.2 + i * 0.2) + 's">★</span>').join('') +
+      '</div>' +
+      '<p class="result-sub">' + meta.icon + ' ' + meta.name + ' · 答对 <b>' + r.correct + '</b> / ' + r.total + ' 题</p>' +
+    '</div>';
+
+    if (graduated.length) {
+      const gnames = Array.from(new Set(graduated.map(v => v.b)));
+      html += '<div class="graduated">🎓 从错题本毕业啦：<b>' + esc(gnames.join('、')) + '</b>。继续保持！</div>';
+    }
+    if (wrongList.length) {
+      html += '<div class="result-wrong">' +
+        '<div class="rw-title">📕 这些动词要再记一记，已经放进错题本啦：</div>' +
+        '<div class="wrong-list">' + wrongList.map(wrongItemHTML).join('') + '</div>' +
+      '</div>';
+    }
+    html += '<div class="result-actions">';
+    if (r.kind === 'review') {
+      if (remainingWrong > 0) {
+        html += '<button type="button" class="btn btn-primary" id="btnRetry">🔁 继续复习（还剩 ' + remainingWrong + ' 个）</button>';
+      } else {
+        html += '<button type="button" class="btn btn-primary" id="btnNew">🎯 去练新的一轮</button>';
+      }
+    } else {
+      html += '<button type="button" class="btn btn-primary" id="btnRetry">🔁 再来一轮</button>';
+      if (wrongList.length) html += '<button type="button" class="btn btn-violet" id="btnReviewWrong">📕 复习错题</button>';
+    }
+    html += '<button type="button" class="btn btn-ghost" id="btnHome">🏠 返回首页</button></div>';
+
+    const card = $('#resultCard');
+    card.innerHTML = html;
+    const retry = $('#btnRetry');
+    if (retry) retry.addEventListener('click', () => { sfx('click'); startRound(r.kind); });
+    const rev = $('#btnReviewWrong');
+    if (rev) rev.addEventListener('click', () => { sfx('click'); startRound('review'); });
+    const fresh = $('#btnNew');
+    if (fresh) fresh.addEventListener('click', () => { sfx('click'); startRound('choice'); });
+    const home = $('#btnHome');
+    if (home) home.addEventListener('click', () => { sfx('click'); goHome(); });
+  }
+
+  function launchConfetti() {
+    const layer = $('#confetti');
+    const colors = ['#fb923c', '#8b5cf6', '#22c55e', '#38bdf8', '#f472b6', '#facc15', '#14b8a6'];
+    for (let i = 0; i < 70; i++) {
+      const el = document.createElement('i');
+      el.className = 'confetti-piece';
+      el.style.left = (Math.random() * 100) + '%';
+      el.style.background = pick(colors);
+      el.style.width = (6 + Math.random() * 8) + 'px';
+      el.style.height = (10 + Math.random() * 10) + 'px';
+      el.style.animationDelay = (Math.random() * 0.45) + 's';
+      el.style.animationDuration = (1.8 + Math.random() * 1.3) + 's';
+      el.style.setProperty('--rot', (Math.random() * 900 - 450) + 'deg');
+      layer.appendChild(el);
+      setTimeout(() => el.remove(), 3800);
+    }
+  }
+
+  /* ========================================================================
+     错题本
+     ======================================================================== */
+  function wrongKeysSorted() {
+    return Object.keys(state.saved.wrong)
+      .filter(k => VERB_MAP[k])
+      .sort((a, b) => state.saved.wrong[b] - state.saved.wrong[a]);
+  }
+
+  function renderWrong() {
+    const keys = wrongKeysSorted();
+    const body = $('#wrongBody');
+    if (!keys.length) {
+      body.innerHTML = '<div class="empty">' +
+        '<div class="empty-emoji">🎉</div>' +
+        '<h3>错题本是空的！</h3>' +
+        '<p>你还没有做错的动词，真棒！去做几道题试试身手吧～</p>' +
+        '<div class="empty-actions">' +
+          '<button type="button" class="btn btn-primary" data-go="start-choice">🎯 去选一选</button>' +
+          '<button type="button" class="btn btn-violet" data-go="start-sentence">🧩 去句子填空</button>' +
+        '</div></div>';
+      return;
+    }
+    body.innerHTML = '<div class="wrong-toolbar">' +
+        '<span class="wrong-total">共 <b>' + keys.length + '</b> 个动词要复习</span>' +
+        '<div class="wrong-actions">' +
+          '<button type="button" class="btn btn-primary" id="btnStartReview">📕 开始复习</button>' +
+          '<button type="button" class="btn btn-ghost btn-danger" id="btnClearWrong">🗑 清空错题本</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="wrong-list">' + keys.map(k => {
+        const v = VERB_MAP[k];
+        return '<div class="wrong-item">' + tripletHTML(v) +
+          '<div class="wrong-meta"><span class="wrong-times">错过 ' + state.saved.wrong[k] + ' 次</span>' +
+          '<button type="button" class="speak-btn" data-say="' + esc(sayTriplet(v)) + '" aria-label="朗读 ' + esc(v.b) + ' 的三种形式">🔊</button></div>' +
+        '</div>';
+      }).join('') + '</div>';
+
+    $('#btnStartReview').addEventListener('click', () => {
+      sfx('click');
+      if (wrongKeysSorted().length) startRound('review');
+    });
+
+    let armed = false, armTimer = null;
+    const clearBtn = $('#btnClearWrong');
+    clearBtn.addEventListener('click', () => {
+      if (!armed) {
+        armed = true;
+        clearBtn.textContent = '再点一次，确认清空';
+        clearBtn.classList.add('armed');
+        clearTimeout(armTimer);
+        armTimer = setTimeout(() => {
+          armed = false;
+          clearBtn.textContent = '🗑 清空错题本';
+          clearBtn.classList.remove('armed');
+        }, 3200);
+        return;
+      }
+      clearTimeout(armTimer);
+      state.saved.wrong = {};
+      saveSaved();
+      sfx('pop');
+      renderWrong();
+      updateHome();
+    });
+  }
+
+  function openWrong() {
+    state.quiz = null;
+    clearTimeout(state.autoTimer);
+    renderWrong();
+    showScreen('wrong');
+  }
+
+  /* ========================================================================
+     顶部栏 & 全局事件
+     ======================================================================== */
+  function updateSoundBtn() {
+    const btn = $('#soundToggle');
+    if (state.saved.soundOn) {
+      btn.textContent = '🔊 声音开';
+      btn.classList.add('on');
+      btn.setAttribute('aria-pressed', 'true');
+    } else {
+      btn.textContent = '🔇 声音关';
+      btn.classList.remove('on');
+      btn.setAttribute('aria-pressed', 'false');
+    }
+  }
+  function toggleSound() {
+    state.saved.soundOn = !state.saved.soundOn;
+    saveSaved();
+    updateSoundBtn();
+    if (state.saved.soundOn) { getAudioCtx(); sfx('pop'); }
+    else if (canSpeak) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+  }
+
+  function init() {
+    $('#brandBtn').addEventListener('click', goHome);
+    $('#soundToggle').addEventListener('click', toggleSound);
+    $$('.js-home').forEach(btn => btn.addEventListener('click', () => { sfx('click'); goHome(); }));
+    $('#quizExit').addEventListener('click', () => { sfx('click'); goHome(); });
+
+    // 全局点击代理：模式卡跳转 + 朗读按钮（动态生成的卡片也能用）
+    document.addEventListener('click', (e) => {
+      const target = e.target instanceof Element ? e.target : null;
+      if (!target) return;
+      const go = target.closest('[data-go]');
+      if (go) {
+        const act = go.dataset.go;
+        if (act === 'go-learn') { sfx('click'); openLearn(); }
+        else if (act === 'go-wrong') { sfx('click'); openWrong(); }
+        else if (act === 'start-choice') { sfx('click'); startRound('choice'); }
+        else if (act === 'start-typing') { sfx('click'); startRound('typing'); }
+        else if (act === 'start-sentence') { sfx('click'); startRound('sentence'); }
+        else if (act === 'start-review') { sfx('click'); startRound('review'); }
+        return;
+      }
+      const sp = target.closest('.speak-btn');
+      if (sp) {
+        e.preventDefault();
+        speak(sp.dataset.say || '');
+      }
+    });
+
+    // 学一学：搜索框
+    const search = $('#learnSearch');
+    search.addEventListener('input', () => {
+      state.learnQuery = search.value || '';
+      renderLearnGrid();
+    });
+
+    updateSoundBtn();
+    updateHome();
+    showScreen('home');
+  }
+
+  init();
+})();
+</script>
+<noscript><p style="text-align:center;padding:24px;font-weight:700">这个页面需要开启 JavaScript 才能使用哦。</p></noscript>
+</body>
+</html>
