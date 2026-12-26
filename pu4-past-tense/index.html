@@ -1,0 +1,3254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e0f2fe">
+<title>Past Tense &amp; Past Participle · Verb Quest</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Ctext%20y%3D%27.9em%27%20font-size%3D%2790%27%3E%F0%9F%A6%8A%3C%2Ftext%3E%3C%2Fsvg%3E">
+<style>
+  :root{
+    --ink:#1e293b; --ink-soft:#475569; --muted:#64748b; --line:#e2e8f0;
+    --base:#0d9488; --base-dark:#0f766e; --base-bg:#ccfbf1; --base-border:#99f6e4;
+    --past:#ea580c; --past-dark:#c2410c; --past-bg:#ffedd5; --past-border:#fed7aa;
+    --pp:#7c3aed; --pp-dark:#6d28d9; --pp-bg:#ede9fe; --pp-border:#ddd6fe;
+    --ok:#16a34a; --ok-bg:#f0fdf4; --ok-border:#86efac; --ok-dark:#166534;
+    --bad:#dc2626; --bad-bg:#fef2f2; --bad-border:#fca5a5; --bad-dark:#991b1b;
+    --shadow:0 10px 30px rgba(30,41,59,.10), 0 2px 6px rgba(30,41,59,.05);
+    --font:"Nunito","Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; min-height:100vh; font-family:var(--font); color:var(--ink); line-height:1.5;
+    background:linear-gradient(160deg,#e0f2fe 0%,#f0fdfa 35%,#fef9e7 70%,#ede9fe 100%);
+    background-attachment:fixed;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,p{margin:0}
+  button{font-family:inherit}
+  :focus-visible{outline:3px solid #38bdf8;outline-offset:2px}
+
+  /* ---------- Background decoration ---------- */
+  .bg-decor{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .blob{position:absolute;border-radius:50%;filter:blur(6px);opacity:.55;animation:blobFloat 14s ease-in-out infinite}
+  .b1{width:320px;height:320px;background:radial-gradient(circle at 30% 30%,#fde68a,#fef3c7 70%);top:-80px;right:-60px}
+  .b2{width:380px;height:380px;background:radial-gradient(circle at 30% 30%,#a7f3d0,#ecfdf5 70%);bottom:-140px;left:-120px;animation-delay:-5s}
+  .b3{width:260px;height:260px;background:radial-gradient(circle at 30% 30%,#ddd6fe,#f5f3ff 70%);top:42%;left:62%;animation-delay:-9s}
+
+  /* ---------- Top bar ---------- */
+  .topbar{position:sticky;top:0;z-index:40;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background:rgba(255,255,255,.8);border-bottom:1px solid rgba(226,232,240,.9)}
+  .topbar-inner{max-width:1080px;margin:0 auto;padding:9px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{display:flex;align-items:center;gap:10px;background:none;border:0;cursor:pointer;padding:4px 6px;border-radius:14px;text-align:left}
+  .brand:hover{background:rgba(241,245,249,.9)}
+  .brand-logo{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:linear-gradient(135deg,#fde68a,#fdba74);box-shadow:0 3px 0 #f59e0b;flex:0 0 42px}
+  .brand-text{display:flex;flex-direction:column;line-height:1.25}
+  .brand-title{font-weight:900;font-size:17px;color:var(--ink);letter-spacing:.2px}
+  .brand-sub{font-size:12px;color:var(--muted);font-weight:800}
+  .sound-toggle{background:#fff;border:2px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:800;color:var(--ink-soft);cursor:pointer;transition:all .15s ease;white-space:nowrap}
+  .sound-toggle:hover{border-color:#94a3b8;transform:translateY(-1px)}
+  .sound-toggle.on{background:#f0fdf4;border-color:var(--ok-border);color:var(--ok-dark)}
+
+  /* ---------- Layout ---------- */
+  .wrap{max-width:1080px;margin:0 auto;padding:22px 20px 70px;position:relative;z-index:1}
+  .screen{display:none}
+  .screen.active{display:block;animation:screenIn .3s ease both}
+  #screen-quiz,#screen-result{max-width:800px;margin:0 auto}
+
+  /* ---------- Buttons ---------- */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:16px;border:0;border-radius:16px;padding:12px 22px;cursor:pointer;transition:transform .12s ease, box-shadow .12s ease, background .2s ease;user-select:none;-webkit-user-select:none;line-height:1.3}
+  .btn:active{transform:translateY(2px)}
+  .btn-primary{background:linear-gradient(180deg,#fb923c,#f97316);color:#fff;box-shadow:0 4px 0 #c2410c}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 0 #c2410c}
+  .btn-primary:active{transform:translateY(2px);box-shadow:0 2px 0 #c2410c}
+  .btn-violet{background:linear-gradient(180deg,#a78bfa,#8b5cf6);color:#fff;box-shadow:0 4px 0 #6d28d9}
+  .btn-violet:hover{transform:translateY(-2px);box-shadow:0 6px 0 #6d28d9}
+  .btn-violet:active{transform:translateY(2px);box-shadow:0 2px 0 #6d28d9}
+  .btn-ghost{background:#fff;color:var(--ink-soft);border:2px solid var(--line);box-shadow:0 3px 0 #e2e8f0}
+  .btn-ghost:hover{transform:translateY(-2px);border-color:#cbd5e1;box-shadow:0 5px 0 #e2e8f0}
+  .btn-ghost:active{transform:translateY(2px);box-shadow:0 1px 0 #e2e8f0}
+  .btn-danger{color:var(--bad-dark);border-color:#fecaca}
+  .btn-danger.armed{background:var(--bad);border-color:var(--bad);color:#fff;box-shadow:0 3px 0 #991b1b}
+  .btn-back{padding:8px 14px;font-size:14px;border-radius:12px}
+  .btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+
+  /* ---------- Color codes ---------- */
+  .w-base{color:var(--base)}
+  .w-past{color:var(--past)}
+  .w-pp{color:var(--pp)}
+  .same{color:var(--ink)}
+  .hl-past{color:var(--past)}
+  .hl-pp{color:var(--pp)}
+
+  /* ---------- Home hero ---------- */
+  .hero{position:relative;overflow:hidden;display:grid;grid-template-columns:1.25fr .75fr;gap:20px;align-items:center;padding:32px 38px;border-radius:32px;
+    background:radial-gradient(circle at 100% 0%,rgba(253,186,116,.30),transparent 46%),radial-gradient(circle at 0% 100%,rgba(94,234,212,.28),transparent 46%),#fff;
+    box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.9)}
+  .hero-badge{display:inline-flex;align-items:center;gap:4px;background:#fff7ed;color:#c2410c;border:1.5px solid #fed7aa;font-weight:800;font-size:12.5px;padding:5px 12px;border-radius:999px;letter-spacing:.4px}
+  .hero-title{font-size:clamp(30px,5vw,46px);font-weight:900;line-height:1.2;letter-spacing:.5px;margin-top:12px}
+  .grad-text{background:linear-gradient(90deg,#0d9488 0%,#ea580c 52%,#7c3aed 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+  .hero-desc{margin-top:12px;color:var(--ink-soft);font-size:15.5px;line-height:1.7;max-width:520px;font-weight:600}
+  .hero-stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .stat-chip{display:inline-flex;align-items:center;gap:5px;background:#f8fafc;border:1.5px solid var(--line);border-radius:999px;padding:6px 13px;font-size:13px;font-weight:700;color:var(--ink-soft)}
+  .stat-chip b{color:var(--ink);font-weight:900;font-size:15px}
+  .hero-side{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px}
+  .mascot-bubble{background:#fff;border:2px solid #fed7aa;color:#9a3412;font-weight:800;font-size:14px;padding:7px 14px;border-radius:18px 18px 18px 4px;box-shadow:0 4px 10px rgba(30,41,59,.08);transform:rotate(-2deg)}
+  .mascot{font-size:100px;line-height:1.05;filter:drop-shadow(0 10px 10px rgba(30,41,59,.15));animation:bob 3.2s ease-in-out infinite}
+  .mascot-pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:8px 16px;font-weight:900;font-size:18px;box-shadow:0 5px 14px rgba(30,41,59,.1);white-space:nowrap}
+  .mascot-pill .arr{color:#94a3b8}
+  .legend{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin-top:2px}
+  .legend-item{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:800;color:var(--ink-soft);background:#fff;border-radius:999px;padding:3px 10px;border:1.5px solid var(--line)}
+  .legend-dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+  .d-base{background:var(--base)} .d-past{background:var(--past)} .d-pp{background:var(--pp)}
+
+  /* ---------- Home mode cards ---------- */
+  .section-head{margin:28px 4px 14px}
+  .section-head h2{font-size:22px;font-weight:900;letter-spacing:.3px}
+  .section-head p{color:var(--muted);font-size:14px;margin-top:4px;font-weight:600}
+  .mode-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .mode-card{--accent:#f97316;--tint:#ffedd5;display:flex;align-items:center;gap:15px;text-align:left;background:#fff;border:2px solid transparent;border-radius:24px;padding:18px 20px;cursor:pointer;box-shadow:0 6px 18px rgba(30,41,59,.07);transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease;position:relative;overflow:hidden}
+  .mode-card:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(30,41,59,.13);border-color:var(--accent)}
+  .mode-card:active{transform:translateY(-1px)}
+  .m-learn{--accent:#0d9488;--tint:#ccfbf1}
+  .m-choice{--accent:#ea580c;--tint:#ffedd5}
+  .m-typing{--accent:#7c3aed;--tint:#ede9fe}
+  .m-sentence{--accent:#db2777;--tint:#fce7f3}
+  .m-wrong{--accent:#64748b;--tint:#f1f5f9;grid-column:1/-1}
+  .m-wrong.has-wrong{--accent:#d97706;--tint:#fef3c7}
+  .mode-icon{width:62px;height:62px;flex:0 0 62px;border-radius:20px;display:grid;place-items:center;font-size:32px;background:var(--tint);box-shadow:inset 0 -3px 0 rgba(0,0,0,.05)}
+  .mode-info{display:flex;flex-direction:column;min-width:0;flex:1}
+  .mode-name{font-weight:900;font-size:19px;display:flex;align-items:center;gap:8px;color:var(--ink);line-height:1.3}
+  .mode-desc{font-size:14px;color:var(--muted);margin-top:3px;line-height:1.55;font-weight:600}
+  .mode-tag{background:#f1f5f9;color:var(--muted);font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:999px}
+  .mode-badge{background:#ef4444;color:#fff;font-size:12px;font-weight:900;border-radius:999px;padding:1px 8px;min-width:22px;text-align:center}
+  .mode-card.m-wrong:not(.has-wrong) .mode-badge{display:none}
+  .mode-go{margin-left:auto;flex:0 0 auto;font-weight:900;color:var(--accent);font-size:14px;background:var(--tint);padding:8px 13px;border-radius:999px;white-space:nowrap}
+  .home-tip{margin-top:18px;background:rgba(255,255,255,.75);border:1.5px dashed #cbd5e1;border-radius:18px;padding:12px 16px;font-size:13.5px;color:var(--ink-soft);line-height:1.7;font-weight:600}
+  .tip-base{color:var(--base);font-weight:900} .tip-past{color:var(--past);font-weight:900} .tip-pp{color:var(--pp);font-weight:900}
+
+  /* ---------- Page header ---------- */
+  .page-head{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-bottom:18px}
+  .page-head h2{font-size:clamp(24px,4vw,32px);font-weight:900;letter-spacing:.3px;line-height:1.25}
+  .page-head p{color:var(--muted);font-size:14.5px;margin-top:4px;font-weight:600;line-height:1.6}
+
+  /* ---------- Learn: rule cards ---------- */
+  .rules-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;margin-bottom:22px}
+  .rule-card{background:#fff;border-radius:22px;padding:18px 18px 16px;box-shadow:0 6px 18px rgba(30,41,59,.07);border:1px solid rgba(255,255,255,.9)}
+  .rule-card h3{font-size:15.5px;font-weight:900;margin-bottom:10px;line-height:1.4}
+  .cmp-row{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--ink-soft);line-height:1.6;margin-top:9px;font-weight:600}
+  .cmp-row p{flex:1}
+  .cmp-row em{font-style:normal;font-weight:800;color:#0369a1}
+  .chip{flex:0 0 auto;font-size:12px;font-weight:900;padding:2px 9px;border-radius:999px;margin-top:1px;white-space:nowrap}
+  .chip-past{background:var(--past-bg);color:var(--past-dark);border:1px solid var(--past-border)}
+  .chip-pp{background:var(--pp-bg);color:var(--pp-dark);border:1px solid var(--pp-border)}
+  .rule-ex{margin:6px 0 2px;background:#f8fafc;border-radius:12px;padding:7px 11px;font-size:14.5px;font-weight:700;color:var(--ink);line-height:1.55}
+  .rule-ex b{font-weight:900}
+  .rule-row{display:flex;justify-content:space-between;align-items:center;gap:4px 10px;flex-wrap:wrap;padding:6px 0;border-bottom:1px dashed #eef2f7}
+  .rule-row:last-of-type{border-bottom:0}
+  .rule-name{font-size:12.5px;font-weight:800;color:var(--ink-soft)}
+  .rule-eg{font-size:15px;font-weight:800;color:var(--ink);white-space:nowrap}
+  .rule-eg b{font-weight:900}
+  .rule-note{margin-top:8px;font-size:12px;color:var(--muted);font-weight:600;line-height:1.6;background:#f8fafc;border-radius:10px;padding:6px 10px}
+  .pat-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:5px 0}
+  .pat-pill{flex:0 0 42px;font-weight:900;font-size:11.5px;color:#fff;background:var(--pc);border-radius:8px;text-align:center;padding:2px 0;letter-spacing:.3px}
+  .pat-desc{color:var(--ink-soft);font-weight:700;font-size:12.5px;flex:1}
+  .pat-eg{font-weight:800;font-size:13.5px;color:var(--ink);white-space:nowrap}
+
+  /* ---------- Learn: filters & verb cards ---------- */
+  .learn-tools{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;flex:1 1 420px}
+  .chip-btn{display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--line);border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:800;color:var(--ink-soft);cursor:pointer;transition:all .15s ease}
+  .chip-btn:hover{border-color:#94a3b8;transform:translateY(-1px)}
+  .chip-btn.active{background:var(--ink);border-color:var(--ink);color:#fff}
+  .chip-count{font-size:11.5px;font-weight:800;background:#f1f5f9;color:var(--muted);border-radius:999px;padding:0 6px;min-width:20px;text-align:center}
+  .chip-btn.active .chip-count{background:rgba(255,255,255,.22);color:#fff}
+  .search-box{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--line);border-radius:999px;padding:6px 14px;flex:0 1 250px;min-width:200px}
+  .search-box:focus-within{border-color:#38bdf8;box-shadow:0 0 0 4px rgba(56,189,248,.15)}
+  .search-box input{border:0;outline:0;font-family:inherit;font-size:14px;font-weight:600;width:100%;background:transparent;color:var(--ink);padding:4px 0}
+  .learn-count{font-size:13px;color:var(--muted);font-weight:700;margin:2px 4px 12px}
+  .learn-count b{color:var(--ink)}
+
+  .verb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+  .verb-card{position:relative;overflow:hidden;background:#fff;border-radius:20px;padding:15px 15px 13px 20px;box-shadow:0 6px 18px rgba(30,41,59,.07);border:2px solid #fff;transition:transform .15s ease, box-shadow .15s ease}
+  .verb-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--accent,#94a3b8)}
+  .verb-card:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(30,41,59,.12)}
+  .verb-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}
+  .verb-head-left{min-width:0}
+  .verb-base{font-size:26px;font-weight:900;line-height:1.2;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .verb-zh{font-size:13.5px;color:var(--muted);font-weight:700;margin-top:3px;line-height:1.5}
+  .pat-tag{flex:0 0 auto;background:#f8fafc;color:var(--accent);border:1.5px solid var(--line);font-weight:800;font-size:11.5px;padding:3px 9px;border-radius:999px;white-space:nowrap}
+  .form-rows{margin-top:10px;background:#f8fafc;border-radius:14px;padding:4px 10px}
+  .form-row{display:grid;grid-template-columns:66px 1fr 34px;align-items:center;gap:8px;padding:7px 0}
+  .form-row + .form-row{border-top:1.5px dashed #e8edf3}
+  .form-label{font-size:11.5px;font-weight:900;text-align:center;padding:4px 2px;border-radius:8px;white-space:normal;line-height:1.2}
+  .lbl-base{background:var(--base-bg);color:var(--base-dark)}
+  .lbl-past{background:var(--past-bg);color:var(--past-dark)}
+  .lbl-pp{background:var(--pp-bg);color:var(--pp-dark)}
+  .form-word{font-size:21px;font-weight:900;letter-spacing:.2px;line-height:1.3;overflow-wrap:anywhere}
+  .verb-note{font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.6;display:flex;gap:6px;align-items:flex-start;flex-wrap:wrap;font-weight:600}
+  .rule-note-card{margin-top:8px}
+  .rule-chip{display:inline-block;background:#f1f5f9;color:#475569;font-weight:800;font-size:12px;padding:3px 10px;border-radius:999px}
+
+  .speak-btn{width:36px;height:36px;flex:0 0 36px;border-radius:50%;border:0;background:#f1f5f9;cursor:pointer;font-size:16px;line-height:1;display:inline-grid;place-items:center;transition:transform .12s ease, background .15s ease;padding:0}
+  .speak-btn:hover{transform:scale(1.1)}
+  .speak-btn:active{transform:scale(.92)}
+  .speak-base{background:var(--base-bg)} .speak-base:hover{background:var(--base-border)}
+  .speak-past{background:var(--past-bg)} .speak-past:hover{background:var(--past-border)}
+  .speak-pp{background:var(--pp-bg)} .speak-pp:hover{background:var(--pp-border)}
+  .form-row .speak-btn{width:32px;height:32px;flex-basis:32px;font-size:14px}
+
+  .verb-grid .empty{grid-column:1/-1}
+  .empty{text-align:center;padding:40px 20px;background:#fff;border-radius:24px;box-shadow:var(--shadow)}
+  .empty-emoji{font-size:56px;line-height:1}
+  .empty h3{font-size:20px;font-weight:900;margin-top:10px}
+  .empty p{color:var(--muted);margin-top:6px;font-size:14.5px;font-weight:600;line-height:1.7}
+  .empty-actions{margin-top:18px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .learn-cta{margin-top:26px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;background:#fff;border-radius:24px;padding:18px 22px;box-shadow:var(--shadow);font-weight:800;color:var(--ink-soft);font-size:15px}
+
+  /* ---------- Quiz ---------- */
+  .quiz-top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .quiz-mode{font-weight:900;font-size:18px;color:var(--ink);text-align:center;flex:1;min-width:0}
+  .quiz-progress-text{font-weight:900;font-size:14.5px;color:var(--ink-soft);background:#fff;border-radius:999px;padding:6px 13px;border:1.5px solid var(--line);white-space:nowrap}
+  .progress{height:14px;background:rgba(255,255,255,.85);border-radius:999px;overflow:hidden;box-shadow:inset 0 1px 3px rgba(30,41,59,.08);border:1.5px solid #fff}
+  .progress-bar{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#2dd4bf,#fb923c,#a78bfa);transition:width .4s ease}
+  .quiz-meta{display:flex;justify-content:flex-end;gap:8px;margin:10px 0 12px;flex-wrap:wrap}
+  .meta-chip{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:800;color:var(--ink-soft)}
+  .meta-chip.hot{background:var(--past-bg);border-color:var(--past-border);color:var(--past-dark)}
+  .quiz-card{background:#fff;border-radius:28px;padding:clamp(18px,4vw,34px);box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.9);min-height:400px}
+  .quiz-card.q-in{animation:qIn .28s ease both}
+
+  .q-tag{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:900;padding:5px 12px;border-radius:999px;letter-spacing:.3px}
+  .tag-choice{background:var(--past-bg);color:var(--past-dark)}
+  .tag-typing{background:var(--pp-bg);color:var(--pp-dark)}
+  .tag-sentence{background:#fce7f3;color:#9d174d}
+  .q-prompt{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px;margin-top:14px}
+  .q-word{display:inline-flex;align-items:center;gap:8px;font-size:clamp(34px,6vw,46px);font-weight:900;line-height:1.15}
+  .q-word .speak-btn{width:42px;height:42px;flex-basis:42px;font-size:19px}
+  .q-ask{font-size:clamp(21px,3.6vw,28px);font-weight:900;color:var(--ink-soft)}
+  .q-sub{color:var(--muted);font-size:14px;font-weight:600;margin-top:8px;line-height:1.6}
+
+  .hint-box{margin-top:16px;background:#f8fafc;border:1.5px dashed #cbd5e1;border-radius:16px;padding:11px 14px;font-size:14px;color:var(--ink-soft);line-height:1.75;font-weight:600;display:flex;gap:8px;flex-wrap:wrap;align-items:baseline}
+  .hint-label{font-weight:900;color:#0369a1;flex:0 0 auto}
+  .hint-letters{display:inline-block;font-weight:900;letter-spacing:2px;color:var(--pp-dark);background:var(--pp-bg);border-radius:8px;padding:1px 9px;margin-left:2px;white-space:nowrap}
+  .hint-alt{color:var(--muted);font-size:13px}
+
+  .type-form{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+  .type-input{flex:1 1 200px;min-width:0;font-family:inherit;font-size:clamp(22px,4vw,28px);font-weight:900;text-align:center;padding:12px 16px;border:3px solid #cbd5e1;border-radius:18px;background:#f8fafc;color:var(--ink);outline:none;transition:border-color .15s ease, box-shadow .15s ease, background .15s ease;letter-spacing:.5px}
+  .type-input::placeholder{color:#94a3b8;font-weight:700;font-size:16px;letter-spacing:0}
+  .type-input:focus{border-color:#8b5cf6;background:#fff;box-shadow:0 0 0 5px rgba(139,92,246,.15)}
+  .type-input.correct{border-color:var(--ok);background:var(--ok-bg);color:var(--ok-dark);box-shadow:none;opacity:1}
+  .type-input.wrong{border-color:var(--bad);background:var(--bad-bg);color:var(--bad-dark);box-shadow:none;opacity:1}
+  .type-input:disabled{-webkit-text-fill-color:currentColor;opacity:1}
+  .btn-submit{flex:0 0 auto;padding:12px 24px;font-size:17px}
+  .type-input.shake{animation:shake .4s ease}
+
+  .sent-box{margin-top:16px;background:#f8fafc;border:2px solid var(--line);border-radius:20px;padding:17px 19px}
+  .sent-en{font-size:clamp(19px,3.4vw,26px);font-weight:700;line-height:1.85;color:var(--ink);overflow-wrap:anywhere}
+  .blank{display:inline-block;min-width:86px;padding:0 8px;margin:0 2px;border-bottom:3px dashed #94a3b8;text-align:center;font-weight:900;color:#94a3b8;line-height:1.35}
+  .blank.filled{border-bottom-style:solid;border-bottom-color:currentColor}
+  .blank.filled.w-past{color:var(--past);border-bottom-color:var(--past)}
+  .blank.filled.w-pp{color:var(--pp);border-bottom-color:var(--pp)}
+  .sent-base{color:var(--base);font-weight:900;font-size:.85em;white-space:nowrap}
+  .sent-zh{color:var(--muted);font-size:14.5px;font-weight:600;margin-top:8px;line-height:1.6}
+
+  .options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+  .options-sentence{display:flex;flex-wrap:wrap;justify-content:center}
+  .options-sentence .option{flex:1 1 130px;max-width:220px}
+  .option{font-family:inherit;font-size:clamp(19px,3vw,23px);font-weight:900;color:var(--ink);background:#f8fafc;border:2.5px solid #e2e8f0;border-radius:18px;padding:15px 12px;min-height:66px;cursor:pointer;box-shadow:0 4px 0 #e2e8f0;transition:transform .12s ease, border-color .15s ease, background .15s ease, box-shadow .12s ease, opacity .2s ease;line-height:1.25;overflow-wrap:anywhere;letter-spacing:.3px}
+  .option:hover:not(:disabled){transform:translateY(-2px);border-color:#94a3b8;background:#fff;box-shadow:0 6px 0 #cbd5e1}
+  .option:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #cbd5e1}
+  .option:disabled{cursor:default}
+  .option.correct{background:var(--ok-bg);border-color:var(--ok);color:var(--ok-dark);box-shadow:0 4px 0 var(--ok-border)}
+  .option.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad-dark);box-shadow:0 4px 0 var(--bad-border);animation:shake .45s ease}
+  .option.locked:not(.correct):not(.wrong){opacity:.5}
+  .q-foot-hint{margin-top:14px;text-align:center;font-size:13px;color:var(--muted);font-weight:600;line-height:1.6}
+
+  .feedback-slot{margin-top:18px}
+  .feedback{border-radius:20px;padding:15px 17px;animation:fbIn .3s ease both}
+  .feedback.ok{background:var(--ok-bg);border:2px solid var(--ok-border)}
+  .feedback.bad{background:var(--bad-bg);border:2px solid var(--bad-border)}
+  .fb-head{display:flex;align-items:center;gap:8px}
+  .fb-icon{font-size:22px;line-height:1}
+  .fb-title{font-weight:900;font-size:17px;color:var(--ink);flex:1;min-width:0;line-height:1.4}
+  .fb-speak{margin-left:auto}
+  .fb-forms{margin-top:10px}
+  .fb-sentence{margin-top:10px;background:rgba(255,255,255,.82);border-radius:14px;padding:9px 13px;font-size:clamp(17px,2.8vw,20px);font-weight:700;line-height:1.7;overflow-wrap:anywhere}
+  .fb-note{margin-top:9px;font-size:14px;color:var(--ink-soft);line-height:1.65;font-weight:600}
+  .fb-yours{margin-top:7px;font-size:14px;color:var(--ink-soft);font-weight:700;line-height:1.6}
+  .fb-yours b.yours{color:var(--bad-dark);text-decoration:line-through;text-decoration-thickness:2px}
+  .fb-next{margin-top:14px;width:100%}
+
+  .tri{display:inline-flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .tri-item{display:inline-flex;flex-direction:column;line-height:1.25;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:5px 11px;min-width:62px;align-items:center}
+  .tri-item small{font-size:11px;color:var(--muted);font-weight:800}
+  .tri-item b{font-size:19px;font-weight:900}
+  .tri-arrow{color:#94a3b8;font-weight:900;font-size:16px}
+
+  /* ---------- Result page ---------- */
+  .result{max-width:760px;margin:0 auto;background:#fff;border-radius:32px;padding:32px 28px;box-shadow:var(--shadow);text-align:center}
+  .result-emoji{font-size:76px;line-height:1;animation:emojiPop .6s cubic-bezier(.2,1.5,.4,1) both}
+  .result-title{font-size:clamp(22px,4vw,30px);font-weight:900;margin-top:10px;line-height:1.35}
+  .stars{margin:8px 0 2px;display:flex;justify-content:center;gap:6px}
+  .star{font-size:46px;color:#e2e8f0;display:inline-block;line-height:1.1}
+  .star.on{color:#fbbf24;text-shadow:0 3px 0 #d97706;animation:starPop .5s cubic-bezier(.2,1.6,.4,1) both}
+  .result-sub{color:var(--ink-soft);font-weight:700;margin-top:8px;font-size:15px}
+  .result-sub b{color:var(--ink);font-weight:900}
+  .graduated{margin-top:16px;background:var(--ok-bg);border:2px solid var(--ok-border);color:var(--ok-dark);border-radius:16px;padding:11px 16px;font-weight:700;font-size:15px;line-height:1.6;text-align:left}
+  .result-wrong{margin-top:20px;text-align:left}
+  .rw-title{font-weight:800;font-size:14.5px;color:var(--ink-soft);margin-bottom:10px;line-height:1.6}
+  .wrong-list{display:flex;flex-direction:column;gap:10px}
+  .wrong-item{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#f8fafc;border:1.5px solid var(--line);border-radius:16px;padding:10px 13px;flex-wrap:wrap}
+  .result-actions{margin-top:24px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .result-actions .btn{flex:1 1 180px;max-width:100%}
+
+  /* ---------- Mistake Book ---------- */
+  .wrong-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px;background:#fff;border-radius:20px;padding:14px 18px;box-shadow:0 6px 18px rgba(30,41,59,.06)}
+  .wrong-total{font-weight:800;color:var(--ink-soft);font-size:14.5px}
+  .wrong-total b{color:var(--ink);font-weight:900}
+  .wrong-actions{display:flex;gap:10px;flex-wrap:wrap}
+  .wrong-meta{display:flex;align-items:center;gap:10px}
+  .wrong-times{font-size:12.5px;font-weight:800;color:var(--bad-dark);background:var(--bad-bg);border-radius:999px;padding:3px 10px;white-space:nowrap}
+  #wrongBody > .empty{margin-top:8px}
+
+  /* ---------- Confetti ---------- */
+  .confetti-layer{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:60}
+  .confetti-piece{position:absolute;top:0;border-radius:3px;animation:confettiFall linear forwards}
+
+  /* ---------- Animations ---------- */
+  @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+  @keyframes blobFloat{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(18px,-22px) scale(1.06)}}
+  @keyframes screenIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @keyframes qIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @keyframes fbIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+  @keyframes starPop{0%{transform:scale(0) rotate(-40deg)}70%{transform:scale(1.25) rotate(8deg)}100%{transform:scale(1) rotate(0)}}
+  @keyframes emojiPop{0%{transform:scale(.3) rotate(-12deg);opacity:0}70%{transform:scale(1.15) rotate(5deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
+  @keyframes confettiFall{0%{transform:translateY(-8vh) rotate(0);opacity:1}100%{transform:translateY(110vh) rotate(var(--rot));opacity:.85}}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:820px){
+    .hero{grid-template-columns:1fr;padding:24px 20px 20px;gap:10px}
+    .hero-side{flex-direction:row;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:10px}
+    .mascot-bubble{display:none}
+    .mascot{font-size:62px}
+    .legend{width:100%;justify-content:flex-start}
+  }
+  @media (max-width:700px){
+    .mode-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:560px){
+    .wrap{padding:14px 12px 56px}
+    .topbar-inner{padding:8px 12px}
+    .brand-title{font-size:15px}
+    .brand-sub{font-size:11px}
+    .brand-logo{width:38px;height:38px;flex-basis:38px;font-size:21px}
+    .sound-toggle{font-size:13px;padding:6px 10px}
+    .mode-card{padding:14px;gap:12px;border-radius:20px}
+    .mode-icon{width:52px;height:52px;flex-basis:52px;font-size:27px;border-radius:16px}
+    .mode-go{display:none}
+    .mode-name{font-size:17px}
+    .mode-desc{font-size:13px}
+    .hero{padding:20px 16px 16px;border-radius:26px}
+    .mascot{font-size:54px}
+    .mascot-pill{font-size:16px;padding:6px 13px}
+    .quiz-card{padding:16px 14px;border-radius:22px;min-height:0}
+    .result{padding:24px 16px;border-radius:26px}
+    .quiz-mode{font-size:16px}
+    .options{gap:10px}
+    .option{min-height:58px;padding:13px 8px;border-radius:16px}
+    .sent-box{padding:14px}
+    .feedback{padding:13px 13px}
+    .tri-item{padding:4px 9px;min-width:54px}
+    .tri-item b{font-size:17px}
+    .wrong-toolbar{padding:12px 14px}
+    .wrong-actions{width:100%}
+    .wrong-actions .btn{flex:1 1 auto}
+    .learn-cta{padding:16px 14px;font-size:14px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  }
+
+  /* ======================================================================
+     Points · Pets · Points Shop
+     ====================================================================== */
+  .topbar-right{display:flex;align-items:center;gap:7px;flex-shrink:0}
+  .sound-toggle{display:inline-flex;align-items:center;gap:4px}
+  .points-pill{display:inline-flex;align-items:center;gap:5px;background:linear-gradient(180deg,#fef3c7,#fde68a);border:2px solid #fbbf24;border-radius:999px;padding:6px 13px;font-weight:900;font-size:14.5px;color:#92400e;cursor:pointer;white-space:nowrap;box-shadow:0 3px 0 #f59e0b;transition:transform .12s ease, box-shadow .12s ease;font-family:inherit}
+  .points-pill:hover{transform:translateY(-2px);box-shadow:0 5px 0 #f59e0b}
+  .points-pill:active{transform:translateY(1px);box-shadow:0 1px 0 #f59e0b}
+  .points-pill b{font-size:16px;font-weight:900;color:#92400e}
+  .points-pill-label{font-size:12.5px;font-weight:800;color:#a16207}
+
+  /* Home: my buddy + new card colors */
+  .m-pets{--accent:#16a34a;--tint:#dcfce7}
+  .m-mall{--accent:#d97706;--tint:#fef3c7}
+  .pet-strip{margin-top:16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:linear-gradient(120deg,#fff,#fffbeb);border:2px solid #fde68a;border-radius:26px;padding:13px 18px;box-shadow:0 8px 22px rgba(30,41,59,.08)}
+  .pet-strip-info{flex:1;min-width:200px}
+  .pet-strip-name{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-weight:900;font-size:18px;line-height:1.4}
+  .pet-strip-sub{font-size:13px;color:var(--ink-soft);font-weight:700;margin:4px 0 6px;line-height:1.55}
+  .pet-strip-sub b{color:#b45309}
+  .pet-strip-actions{display:flex;gap:8px;flex-wrap:wrap}
+  .lv-badge{display:inline-flex;align-items:center;background:#fef3c7;color:#b45309;font-size:12.5px;font-weight:900;padding:2px 9px;border-radius:999px;white-space:nowrap}
+
+  /* Quiz: round points */
+  .quiz-meta{position:relative}
+  .meta-chip.pts-chip{background:#fffbeb;border-color:#fde68a;color:#92400e}
+  .meta-chip.pts-chip.bump{animation:bump .35s ease}
+  .pts-float{position:absolute;right:4px;top:50%;z-index:2;font-weight:900;font-size:15px;color:#b45309;pointer-events:none;animation:ptsFloat .95s ease-out forwards;text-shadow:0 1px 0 #fff,0 0 6px #fff;white-space:nowrap}
+  @keyframes bump{0%{transform:scale(1)}45%{transform:scale(1.16)}100%{transform:scale(1)}}
+  @keyframes ptsFloat{0%{opacity:0;transform:translateY(-40%) scale(.8)}25%{opacity:1;transform:translateY(-120%) scale(1.12)}100%{opacity:0;transform:translateY(-240%) scale(1)}}
+
+  /* Result: pet cheer + points breakdown */
+  .result-pet{display:flex;align-items:center;gap:12px;margin-top:16px;background:#fffbeb;border:2px solid #fde68a;border-radius:20px;padding:10px 14px;text-align:left}
+  .result-pet-bubble{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.5}
+  .result-pet-bubble b{font-size:14.5px;font-weight:900;color:#92400e}
+  .result-pet-bubble span{font-size:14px;font-weight:700;color:var(--ink-soft)}
+  .result-points{margin-top:12px;background:linear-gradient(180deg,#fffbeb,#fff7ed);border:2px solid #fde68a;border-radius:20px;padding:14px 16px;text-align:left}
+  .rp-head{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:900;font-size:15.5px;color:#92400e}
+  .rp-head b{font-size:25px;font-weight:900;color:#b45309}
+  .rp-rows{margin-top:8px;display:flex;flex-direction:column;gap:5px}
+  .rp-row{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;font-weight:700;color:var(--ink-soft);background:rgba(255,255,255,.78);border-radius:10px;padding:5px 10px}
+  .rp-row span:last-child{font-weight:900;color:#b45309}
+  .rp-foot{margin-top:9px;font-size:13.5px;font-weight:700;color:var(--ink-soft);text-align:center}
+  .rp-foot b{color:#b45309;font-weight:900;font-size:15px}
+
+  /* Pet avatar (grows with level; rarity and level add glow and decorations) */
+  .pet-ava{position:relative;display:inline-grid;place-items:center;width:calc(52px + var(--lv,1) * 2.8px);height:calc(52px + var(--lv,1) * 2.8px);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0%,var(--rb,#f1f5f9) 72%);border:3px solid var(--rc,#cbd5e1);box-shadow:0 4px 12px rgba(30,41,59,.12),inset 0 -3px 0 rgba(0,0,0,.05);flex:0 0 auto;vertical-align:middle}
+  .pet-ava .pet-emoji{font-size:calc(28px + var(--lv,1) * 2.1px);line-height:1;filter:drop-shadow(0 2px 2px rgba(0,0,0,.15))}
+  .pet-ava .pet-img{position:absolute;left:50%;top:50%;width:126%;height:126%;max-width:none;transform:translate(-50%,-50%);object-fit:contain;display:block;pointer-events:none;-webkit-user-drag:none;filter:drop-shadow(0 3px 3px rgba(15,23,42,.2))}
+  .pet-ava.big .pet-img{width:121%;height:121%}
+  .pet-ava.mid .pet-img{width:124%;height:124%}
+  .pet-ava.mini .pet-img{width:130%;height:130%}
+  .pet-ava.r3{box-shadow:0 0 0 4px rgba(124,58,237,.14),0 6px 16px rgba(124,58,237,.25)}
+  .pet-ava.r4{box-shadow:0 0 0 5px rgba(217,119,6,.2),0 6px 18px rgba(217,119,6,.3)}
+  .pet-ava.big{width:calc(92px + var(--lv,1) * 4px);height:calc(92px + var(--lv,1) * 4px);border-width:4px}
+  .pet-ava.big .pet-emoji{font-size:calc(52px + var(--lv,1) * 3px)}
+  .pet-ava.mid{width:calc(60px + var(--lv,1) * 3px);height:calc(60px + var(--lv,1) * 3px)}
+  .pet-ava.mid .pet-emoji{font-size:calc(34px + var(--lv,1) * 2.2px)}
+  .pet-ava.mini{width:50px;height:50px;border-width:2.5px}
+  .pet-ava.mini .pet-emoji{font-size:26px}
+  .ava-crown{position:absolute;top:-13px;right:-9px;font-size:21px;transform:rotate(16deg);filter:drop-shadow(0 2px 2px rgba(0,0,0,.2));line-height:1}
+  .ava-spark{position:absolute;top:-8px;right:-8px;font-size:17px;animation:twinkle 1.6s ease-in-out infinite;line-height:1}
+  .ava-star{position:absolute;bottom:-10px;left:-10px;font-size:19px;animation:twinkle 1.8s ease-in-out infinite;line-height:1}
+  .pet-ava.mini .ava-crown{font-size:14px;top:-7px;right:-6px}
+  .pet-ava.mini .ava-spark{font-size:12px;top:-4px;right:-5px}
+  .pet-ava.mini .ava-star{font-size:13px;bottom:-5px;left:-5px}
+  @keyframes twinkle{0%,100%{transform:scale(1) rotate(0);opacity:.85}50%{transform:scale(1.25) rotate(12deg);opacity:1}}
+  @keyframes popIn{0%{transform:scale(.8);opacity:0}70%{transform:scale(1.04)}100%{transform:scale(1);opacity:1}}
+
+  /* Small tags */
+  .cat-pill{font-size:11.5px;font-weight:800;padding:2px 9px;border-radius:999px;background:var(--ct,#f1f5f9);color:var(--cc,#475569);white-space:nowrap}
+  .rar-pill{font-size:11.5px;font-weight:800;padding:2px 9px;border-radius:999px;background:var(--rb,#f1f5f9);color:var(--rc,#475569);white-space:nowrap}
+  .active-tag{background:#fef3c7;color:#b45309;border:1.5px solid #fcd34d;font-size:11.5px;font-weight:900;padding:2px 9px;border-radius:999px;white-space:nowrap}
+  .exp-pill{font-size:11.5px;font-weight:800;padding:2px 9px;border-radius:999px;background:#dcfce7;color:#166534;white-space:nowrap}
+  .have-pill{font-size:11.5px;font-weight:800;padding:2px 9px;border-radius:999px;background:#f1f5f9;color:#475569;white-space:nowrap}
+  .reward-pill{font-size:11.5px;font-weight:800;padding:2px 9px;border-radius:999px;background:#fff7ed;color:#9a3412;border:1px solid #fed7aa;white-space:nowrap}
+  .price{font-weight:900;color:#b45309;font-size:15.5px;white-space:nowrap}
+  .price.big{font-size:20px}
+  .exp-bar{display:block;width:100%;height:10px;background:#eef2f7;border-radius:999px;overflow:hidden}
+  .exp-fill{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#34d399,#10b981);transition:width .45s ease}
+  .exp-bar.big{height:14px;max-width:300px}
+  .exp-text{font-size:12px;font-weight:700;color:var(--muted);display:block}
+  .btn-sm{padding:9px 14px;font-size:13.5px;border-radius:13px}
+
+  /* Page header row layout */
+  .page-head-row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;width:100%}
+
+  /* Pet Park */
+  .pet-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:14px}
+  .pet-card{background:#fff;border-radius:24px;padding:16px 14px 14px;box-shadow:0 6px 18px rgba(30,41,59,.07);border:2.5px solid #fff;display:flex;flex-direction:column;gap:10px;transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease;position:relative}
+  .pet-card.owned:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(30,41,59,.12)}
+  .pet-card.is-active{border-color:#fbbf24;background:linear-gradient(180deg,#fffbeb,#fff 62%)}
+  .pet-card-main{width:100%;background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-family:inherit;color:inherit;border-radius:16px}
+  .pet-name{font-weight:900;font-size:18px;color:var(--ink);display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:6px;line-height:1.35}
+  .pet-meta{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+  .pet-card-foot{display:flex;gap:8px;margin-top:auto}
+  .pet-card-foot .btn{flex:1;padding:9px 8px;font-size:13px;border-radius:13px;white-space:nowrap}
+  .pet-card.locked .pet-card-main{cursor:pointer}
+  .pet-card.locked .pet-ava{filter:grayscale(.95);opacity:.7;border-style:dashed}
+  .pet-card.locked .pet-card-main:hover .pet-ava{filter:grayscale(.4);opacity:.9}
+  .pet-locked-note{font-size:12.5px;color:var(--muted);font-weight:700}
+  .pet-grid .empty{grid-column:1/-1}
+
+  /* Modal */
+  .modal-layer{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:14px}
+  .modal-layer[hidden]{display:none}
+  .modal-backdrop{position:absolute;inset:0;background:rgba(15,23,42,.52);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:fadeIn .2s ease both}
+  .modal{position:relative;width:min(520px,100%);max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);overflow:auto;background:#fff;border-radius:28px;padding:24px 20px 20px;box-shadow:0 24px 60px rgba(15,23,42,.32);animation:modalIn .28s cubic-bezier(.2,1.25,.4,1) both;outline:none;-webkit-overflow-scrolling:touch}
+  .modal-close{position:absolute;top:11px;right:11px;width:36px;height:36px;border-radius:50%;border:0;background:#f1f5f9;color:#475569;font-size:15px;font-weight:900;cursor:pointer;display:grid;place-items:center;z-index:3;line-height:1}
+  .modal-close:hover{background:#e2e8f0}
+  .modal-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+  .modal-actions .btn{flex:1 1 150px;max-width:280px}
+  body.modal-open{overflow:hidden}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes modalIn{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+
+  /* Pet detail modal */
+  .pet-modal{text-align:center}
+  .newpet-title{font-size:21px;font-weight:900;text-align:center;margin-bottom:10px;line-height:1.4;color:var(--ink)}
+  .lvup-banner{background:linear-gradient(90deg,#fef3c7,#fde68a);border:2px solid #fbbf24;color:#92400e;font-weight:900;font-size:15px;border-radius:16px;padding:10px 38px;margin-bottom:12px;animation:popIn .45s cubic-bezier(.2,1.5,.4,1) both;line-height:1.5}
+  .pet-hero{display:flex;flex-direction:column;align-items:center;gap:7px;background:linear-gradient(180deg,var(--ct,#f8fafc),#fff);border-radius:22px;padding:16px 14px 14px;border:1.5px solid var(--line)}
+  .pet-hero-name{font-weight:900;font-size:22px;margin-top:6px;line-height:1.3}
+  .pet-hero-lv{font-weight:900;font-size:15px;color:#b45309}
+  .pet-desc{font-size:13.5px;color:var(--ink-soft);line-height:1.7;font-weight:600;margin-top:4px;max-width:390px}
+  .pet-actions{margin-top:12px;display:flex;justify-content:center}
+  .pet-sec{margin-top:16px;text-align:left}
+  .pet-sec-title{font-weight:900;font-size:14.5px;color:var(--ink-soft);margin-bottom:8px}
+  .food-list{display:flex;flex-direction:column;gap:8px}
+  .food-row{display:flex;align-items:center;gap:10px;background:#f8fafc;border:1.5px solid var(--line);border-radius:16px;padding:9px 11px}
+  .food-ico{font-size:26px;width:34px;flex:0 0 34px;text-align:center;line-height:1.2}
+  .food-info{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.4;text-align:left}
+  .food-info b{font-size:14.5px;font-weight:900;color:var(--ink)}
+  .food-info small{font-size:12px;color:var(--muted);font-weight:700}
+  .food-row .btn{flex:0 0 auto;padding:8px 14px;font-size:13.5px;border-radius:12px}
+  .pet-hint{font-size:12.5px;color:var(--muted);font-weight:700;margin-top:8px;line-height:1.65}
+  .pet-done{background:var(--ok-bg);border:1.5px solid var(--ok-border);color:var(--ok-dark);border-radius:14px;padding:10px 12px;font-weight:800;font-size:14px;text-align:center;line-height:1.6}
+  .pet-buy-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#f8fafc;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px}
+  .gift-items{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+  .gift-items span{background:#fffbeb;border:1.5px solid #fde68a;color:#92400e;font-weight:900;font-size:14px;padding:6px 14px;border-radius:999px}
+
+  /* Redeem / Parent PIN modal */
+  .redeem-modal{text-align:center}
+  .redeem-icon{font-size:58px;line-height:1.25}
+  .modal-title{font-size:21px;font-weight:900;margin-top:4px;line-height:1.4;color:var(--ink)}
+  .redeem-cost{margin-top:8px;font-size:14.5px;font-weight:700;color:var(--ink-soft);line-height:1.6}
+  .redeem-cost b{color:#b45309;font-weight:900}
+  .redeem-desc{margin-top:8px;font-size:14px;color:var(--ink-soft);font-weight:600;line-height:1.7}
+  .redeem-note{margin-top:10px;font-size:13px;color:var(--muted);font-weight:600;line-height:1.7;background:#f8fafc;border-radius:12px;padding:8px 12px;text-align:left}
+  .pin-form{margin-top:14px;text-align:left}
+  .pin-label{display:block;font-size:13.5px;font-weight:800;color:var(--ink-soft);margin-bottom:6px}
+  .pin-input{width:100%;font-family:inherit;font-size:22px;font-weight:900;letter-spacing:8px;text-align:center;padding:10px 12px;border:2.5px solid #cbd5e1;border-radius:14px;background:#f8fafc;color:var(--ink);outline:none;transition:border-color .15s ease, box-shadow .15s ease, background .15s ease}
+  .pin-input:focus{border-color:#8b5cf6;background:#fff;box-shadow:0 0 0 4px rgba(139,92,246,.15)}
+  .pin-error{min-height:20px;font-size:13px;font-weight:800;color:var(--bad-dark);margin-top:6px;text-align:center;line-height:1.5}
+  .pin-input.shake{animation:shake .4s ease}
+
+  /* Points Shop */
+  .mall-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:linear-gradient(135deg,#fffbeb,#fff7ed);border:2px solid #fde68a;border-radius:22px;padding:13px 18px;margin-bottom:14px;box-shadow:0 6px 18px rgba(30,41,59,.06)}
+  .mall-balance{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-weight:800;color:#92400e;font-size:14.5px}
+  .mall-balance b{font-size:26px;font-weight:900;color:#b45309;line-height:1.2}
+  .mall-balance small{font-size:12.5px;color:#a16207;font-weight:700}
+  .mall-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .shop-note{font-size:13px;color:var(--ink-soft);font-weight:700;background:rgba(255,255,255,.78);border:1.5px dashed #cbd5e1;border-radius:14px;padding:9px 14px;margin-bottom:14px;line-height:1.65}
+  .cat-block{margin-bottom:22px}
+  .cat-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:0 2px 10px}
+  .cat-ico{width:34px;height:34px;border-radius:12px;display:inline-grid;place-items:center;background:var(--ct);font-size:19px;flex:0 0 34px}
+  .cat-name{font-weight:900;font-size:18px}
+  .cat-tagline{font-size:13px;color:var(--muted);font-weight:700}
+  .mall-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+  .shop-card{background:#fff;border-radius:22px;padding:15px 14px 14px;box-shadow:0 6px 18px rgba(30,41,59,.07);border:2px solid #fff;display:flex;flex-direction:column;gap:8px;transition:transform .15s ease, box-shadow .15s ease}
+  .shop-card:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(30,41,59,.12)}
+  .shop-card.owned{border-color:#fde68a;background:linear-gradient(180deg,#fffbeb,#fff 58%)}
+  .shop-top{display:flex;align-items:center;gap:12px}
+  .shop-ico{width:56px;height:56px;flex:0 0 56px;border-radius:18px;display:grid;place-items:center;font-size:31px;background:var(--ct,#f8fafc);line-height:1}
+  .shop-name{font-weight:900;font-size:16.5px;line-height:1.35}
+  .shop-meta{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px}
+  .shop-desc{font-size:13px;color:var(--muted);font-weight:600;line-height:1.6;flex:1}
+  .shop-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px;flex-wrap:wrap}
+  .shop-btn-wrap{display:flex;flex-direction:column;align-items:flex-end;gap:3px;margin-left:auto}
+  .shop-miss{font-size:11.5px;color:var(--bad-dark);font-weight:800;white-space:nowrap}
+  .owned-tag{background:var(--ok-bg);color:var(--ok-dark);border:1.5px solid var(--ok-border);font-weight:900;font-size:12px;padding:3px 10px;border-radius:999px;white-space:nowrap}
+  .levelup-row{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:12px 14px;box-shadow:0 4px 12px rgba(30,41,59,.05);flex-wrap:wrap}
+  .levelup-info{flex:1;min-width:150px}
+  .levelup-name{font-weight:900;font-size:16px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;line-height:1.5}
+  .levelup-sub{font-size:13px;color:var(--ink-soft);font-weight:600;margin-top:3px;line-height:1.55}
+  .levelup-sub b{color:#b45309}
+
+  /* Wish tickets */
+  .ticket-list{display:flex;flex-direction:column;gap:12px}
+  .ticket{display:flex;gap:12px;align-items:center;background:#fff;border:2px dashed #fbbf24;border-radius:18px;padding:12px 14px;text-align:left;flex-wrap:wrap}
+  .ticket.done{border-color:var(--ok-border);background:#f0fdf4}
+  .ticket-icon{font-size:36px;width:54px;height:54px;flex:0 0 54px;border-radius:14px;background:#fef3c7;display:grid;place-items:center;align-self:center;line-height:1}
+  .ticket.done .ticket-icon{background:#dcfce7}
+  .ticket-main{flex:1;min-width:170px}
+  .ticket-name{font-weight:900;font-size:16px;line-height:1.4}
+  .ticket-desc{font-size:12.5px;color:var(--muted);font-weight:600;line-height:1.55;margin-top:2px}
+  .ticket-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px;font-size:12px;color:var(--muted);font-weight:700}
+  .ticket-status{font-weight:900;padding:2px 9px;border-radius:999px;background:#fef3c7;color:#b45309;white-space:nowrap}
+  .ticket.done .ticket-status{background:#dcfce7;color:#166534}
+  .ticket-code{font-family:ui-monospace,Consolas,monospace;letter-spacing:.5px;background:#f1f5f9;border-radius:6px;padding:1px 6px;color:#475569}
+  .ticket-side{flex:0 0 auto;margin-left:auto}
+
+  /* Hub link + shared daily/accuracy notes */
+  .hub-link{display:inline-flex;align-items:center;gap:4px;background:#fff;border:2px solid var(--line);border-radius:999px;padding:7px 12px;font-weight:800;font-size:13.5px;color:var(--ink-soft);text-decoration:none;white-space:nowrap;transition:all .15s ease}
+  .hub-link:hover{border-color:#94a3b8;transform:translateY(-1px)}
+  .rp-row.warn span:last-child{color:var(--bad-dark)}
+  .rp-row.warn{background:#fff7ed}
+  .rp-note{margin-top:8px;font-size:13px;font-weight:700;line-height:1.6;border-radius:10px;padding:7px 10px}
+  .rp-note.bad{background:#fef2f2;color:var(--bad-dark);border:1px solid var(--bad-border)}
+  .rp-note.warn{background:#fffbeb;color:#92400e;border:1px solid #fde68a}
+
+  /* ---------- Challenge Test ---------- */
+  .m-challenge{--accent:#d97706;--tint:#fef3c7;grid-column:1/-1}
+  .q-head{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .q-tag.tag-challenge{background:#fef3c7;color:#92400e;border:1px solid #fde68a}
+  .option.selected{background:#eef2ff;border-color:#6366f1;color:#3730a3;box-shadow:0 4px 0 #c7d2fe}
+  .option.selected:disabled{opacity:1}
+  .type-input.locked{border-color:#c7d2fe;background:#eef2ff;color:#3730a3}
+  .type-input.locked:disabled{opacity:1;-webkit-text-fill-color:currentColor}
+  .rp-row.good{background:#f0fdf4}
+  .rp-row.good span:last-child{color:var(--ok-dark)}
+  .rp-note.good{background:#f0fdf4;color:var(--ok-dark);border:1px solid var(--ok-border)}
+  .rp-note b{color:inherit}
+  .result-points.challenge{border-color:#fcd34d}
+  .ch-part-results{margin-top:12px;background:#fff;border:2px solid var(--line);border-radius:18px;padding:10px 14px;display:flex;flex-direction:column;gap:6px;text-align:left}
+  .ch-part-row{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:800;color:var(--ink-soft);background:#f8fafc;border-radius:10px;padding:6px 10px}
+  .ch-part-row.ok{background:var(--ok-bg);color:var(--ok-dark)}
+  .ch-part-row.bad{background:#fff7ed;color:var(--bad-dark)}
+  .ch-part-key{width:24px;height:24px;flex:0 0 24px;border-radius:8px;display:grid;place-items:center;background:#e2e8f0;color:var(--ink);font-weight:900;font-size:12.5px}
+  .ch-part-row.ok .ch-part-key{background:var(--ok-border)}
+  .ch-part-row.bad .ch-part-key{background:#fed7aa}
+  .ch-part-name{flex:1;min-width:0}
+  .ch-part-row b{font-weight:900}
+  /* Parent Settings: set points */
+  .parent-sec{margin-top:14px;text-align:left}
+  .parent-sec + .parent-sec{margin-top:18px;padding-top:16px;border-top:1.5px dashed var(--line)}
+  .parent-sec-title{font-weight:900;font-size:15.5px;color:var(--ink);margin-bottom:8px}
+  .parent-cur{font-size:14px;font-weight:700;color:var(--ink-soft);margin-bottom:8px}
+  .parent-cur b{color:#b45309;font-weight:900}
+  .pp-quick{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .pp-quick .btn{flex:1 1 70px;padding:8px 8px;font-size:13.5px;border-radius:12px}
+  .pin-input.pp-num{letter-spacing:2px;font-size:24px;-moz-appearance:textfield;appearance:textfield}
+  .pin-input.pp-num::-webkit-inner-spin-button,.pin-input.pp-num::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+  .parent-sec .pin-form{margin-top:0}
+  .parent-sec .pin-error{text-align:left}
+  /* Toast */
+  .toast-wrap{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:95;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:min(92vw,440px)}
+  .toast{background:rgba(30,41,59,.95);color:#fff;font-weight:800;font-size:14px;line-height:1.5;padding:10px 16px;border-radius:14px;box-shadow:0 10px 26px rgba(15,23,42,.3);animation:toastIn .25s ease both;text-align:center;max-width:100%}
+  .toast.bad{background:rgba(185,28,28,.96)}
+  .toast.out{animation:toastOut .25s ease both}
+  @keyframes toastIn{from{opacity:0;transform:translateY(12px) scale(.95)}to{opacity:1;transform:none}}
+  @keyframes toastOut{to{opacity:0;transform:translateY(8px) scale(.97)}}
+
+  @media (max-width:560px){
+    .pet-strip{padding:12px 12px 12px 14px;gap:10px;border-radius:22px}
+    .pet-strip-actions{width:100%}
+    .pet-strip-actions .btn{flex:1}
+    .pet-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+    .pet-card{padding:13px 10px 10px;border-radius:20px}
+    .pet-name{font-size:16px}
+    .pet-card-foot{flex-direction:column;gap:6px}
+    .modal{padding:20px 14px 16px;border-radius:24px}
+    .mall-head{padding:11px 14px}
+    .mall-grid{grid-template-columns:1fr}
+    .shop-ico{width:50px;height:50px;flex-basis:50px;font-size:27px}
+    .page-head-row .btn{flex:0 0 auto}
+    .food-row{gap:8px;padding:8px 9px}
+    .food-row .btn{padding:8px 11px}
+    .ticket-side{flex:1 1 100%;margin-left:0}
+    .ticket-side .btn{width:100%}
+    .result-pet{padding:10px 10px}
+    .result-points{padding:12px 12px}
+  }
+  @media (max-width:420px){
+    .sound-text,.points-pill-label,.hub-text{display:none}
+    .hub-link{padding:7px 9px}
+    .sound-toggle{padding:7px 9px}
+    .points-pill{padding:5px 10px}
+    .brand-title{font-size:14px}
+  }
+</style>
+</head>
+<body>
+<div class="bg-decor" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <button type="button" class="brand" id="brandBtn" aria-label="Back to home">
+      <span class="brand-logo" aria-hidden="true">🎈</span>
+      <span class="brand-text">
+        <span class="brand-title">Past Tense &amp; Past Participle</span>
+        <span class="brand-sub">PU4 · Verb Quest</span>
+      </span>
+    </button>
+    <div class="topbar-right">
+      <a class="hub-link" href="../index.html" aria-label="Back to hub: all modules" title="All modules"><span aria-hidden="true">🏠</span><span class="hub-text"> Hub</span></a>
+      <button type="button" class="points-pill" id="topPointsBtn" data-go="go-mall" aria-label="Open Points Shop">💎 <b id="topPoints">0</b><span class="points-pill-label">Points</span></button>
+      <button type="button" class="sound-toggle" id="soundToggle" aria-pressed="true" aria-label="Sound on or off"><span class="sound-ico">🔊</span><span class="sound-text">Sound on</span></button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ==================== Home ==================== -->
+  <section class="screen active" id="screen-home">
+    <div class="hero">
+      <div class="hero-text">
+        <span class="hero-badge">✨ Power Up 4 · English Verbs</span>
+        <h1 class="hero-title">Past Tense &amp; Past Participle<br><span class="grad-text">Verb Quest</span></h1>
+        <p class="hero-desc">Read the cards, play the games and earn points for your pets. Ten minutes a day makes verb forms easy!</p>
+        <div class="hero-stats">
+          <span class="stat-chip">💎 Points <b id="statPoints">0</b></span>
+          <span class="stat-chip">⭐ Stars <b id="statStars">0</b></span>
+          <span class="stat-chip">✅ Correct <b id="statCorrect">0</b></span>
+          <span class="stat-chip">🔥 Best Streak <b id="statBest">0</b></span>
+          <span class="stat-chip">📅 Today's points <b id="statToday">0 / 150</b></span>
+        </div>
+      </div>
+      <div class="hero-side">
+        <div class="mascot-bubble">Hi! Let's play!</div>
+        <div class="mascot" aria-hidden="true">🦊</div>
+        <div class="mascot-pill"><span class="w-base">go</span><span class="arr">→</span><span class="w-past">went</span><span class="arr">→</span><span class="w-pp">gone</span></div>
+        <div class="legend">
+          <span class="legend-item"><i class="legend-dot d-base"></i>Base</span>
+          <span class="legend-item"><i class="legend-dot d-past"></i>Past</span>
+          <span class="legend-item"><i class="legend-dot d-pp"></i>Past Participle</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="homePetStrip"></div>
+
+    <div class="section-head">
+      <h2>Choose a Mission</h2>
+      <p>New here? Start with Learn!</p>
+    </div>
+
+    <div class="mode-grid">
+      <button type="button" class="mode-card m-learn" data-go="go-learn">
+        <span class="mode-icon" aria-hidden="true">📖</span>
+        <span class="mode-info">
+          <span class="mode-name">Learn</span>
+          <span class="mode-desc">Read the rules and verb cards. Tap 🔊 to hear each word.</span>
+        </span>
+        <span class="mode-go">Open</span>
+      </button>
+      <button type="button" class="mode-card m-choice" data-go="start-choice">
+        <span class="mode-icon" aria-hidden="true">🎯</span>
+        <span class="mode-info">
+          <span class="mode-name">Choose <span class="mode-tag">10 questions</span></span>
+          <span class="mode-desc">See the base verb and pick the right past or past participle from 4 choices.</span>
+        </span>
+        <span class="mode-go">Start</span>
+      </button>
+      <button type="button" class="mode-card m-typing" data-go="start-typing">
+        <span class="mode-icon" aria-hidden="true">✏️</span>
+        <span class="mode-info">
+          <span class="mode-name">Write <span class="mode-tag">10 questions</span></span>
+          <span class="mode-desc">Type the past or past participle yourself. You get a first-letter hint!</span>
+        </span>
+        <span class="mode-go">Start</span>
+      </button>
+      <button type="button" class="mode-card m-sentence" data-go="start-sentence">
+        <span class="mode-icon" aria-hidden="true">🧩</span>
+        <span class="mode-info">
+          <span class="mode-name">Fill In <span class="mode-tag">10 questions</span></span>
+          <span class="mode-desc">Read the sentence and choose the right form: past tense or past participle?</span>
+        </span>
+        <span class="mode-go">Start</span>
+      </button>
+      <button type="button" class="mode-card m-challenge" data-go="start-challenge">
+        <span class="mode-icon" aria-hidden="true">🏆</span>
+        <span class="mode-info">
+          <span class="mode-name">Challenge Test <span class="mode-tag" id="challengeTag">15 questions · +50</span></span>
+          <span class="mode-desc">A 15-point test paper: write the missing form, finish the sentences, fill in the blanks and choose the answer. ALL 15 correct wins +50 or more! One mistake = no prize — and challenge prizes do not use up the 150-point daily limit!</span>
+        </span>
+        <span class="mode-go">Challenge</span>
+      </button>
+      <button type="button" class="mode-card m-pets" data-go="go-pets">
+        <span class="mode-icon" aria-hidden="true">🐾</span>
+        <span class="mode-info">
+          <span class="mode-name">Pet Park</span>
+          <span class="mode-desc">Feed and level up your pets, and collect new buddies!</span>
+        </span>
+        <span class="mode-go">Open</span>
+      </button>
+      <button type="button" class="mode-card m-mall" data-go="go-mall">
+        <span class="mode-icon" aria-hidden="true">🛍️</span>
+        <span class="mode-info">
+          <span class="mode-name">Points Shop <span class="mode-tag">Wishes</span></span>
+          <span class="mode-desc">Spend points on pets, food and level-ups — or on real toys and trips!</span>
+        </span>
+        <span class="mode-go">Shop</span>
+      </button>
+      <button type="button" class="mode-card m-wrong" id="wrongCard" data-go="go-wrong">
+        <span class="mode-icon" aria-hidden="true">📕</span>
+        <span class="mode-info">
+          <span class="mode-name">Mistake Book <span class="mode-badge" id="wrongCount">0</span></span>
+          <span class="mode-desc">Every verb you miss lands here. Answer it right in review to graduate it!</span>
+        </span>
+        <span class="mode-go">Review</span>
+      </button>
+    </div>
+
+    <div class="home-tip">💡 <b>Tip:</b> Points are for accurate work: a round needs at least 60% correct to earn points, better accuracy pays more (×0.85 at 80%, ×0.7 at 70%, ×0.5 at 60%), and practice points stop at 150 a day. Choose +2, Write and Fill In +3. Spend points on pets and wishes! <b>Challenge Test</b> (15 questions like a test paper): all 15 correct wins +50 or more, no daily limit — but one mistake and there is no prize! Missed verbs go to the Mistake Book — answer them right in review to graduate. Color code: <span class="tip-base">green = base form</span>, <span class="tip-past">orange = past</span>, <span class="tip-pp">purple = past participle</span>.</div>
+  </section>
+
+  <!-- ==================== Learn ==================== -->
+  <section class="screen" id="screen-learn">
+    <div class="page-head">
+      <button type="button" class="btn btn-ghost btn-back js-home">← Home</button>
+      <div>
+        <h2>📖 Learn</h2>
+        <p>Learn the patterns first, then play! Tap 🔊 on any card to hear it.</p>
+      </div>
+    </div>
+
+    <div class="rules-grid">
+      <div class="rule-card">
+        <h3>🔎 Past Tense vs Past Participle</h3>
+        <div class="cmp-row"><span class="chip chip-past">Past</span><p>Talk about something that happened <b>before now</b>. Often used with <em>yesterday, last week, … ago</em>.</p></div>
+        <div class="rule-ex">I <b class="w-past">went</b> to the park yesterday.</div>
+        <div class="cmp-row"><span class="chip chip-pp">Past Participle</span><p>Use it with <em>have / has / had</em> to talk about something that is <b>already done</b>.</p></div>
+        <div class="rule-ex">I have <b class="w-pp">gone</b> to the park.</div>
+      </div>
+      <div class="rule-card">
+        <h3>📏 Regular Verbs: Add -ed</h3>
+        <div class="rule-row"><span class="rule-name">add -ed</span><span class="rule-eg">play → <b class="hl-past">played</b></span></div>
+        <div class="rule-row"><span class="rule-name">ends in e → add -d</span><span class="rule-eg">like → <b class="hl-past">liked</b></span></div>
+        <div class="rule-row"><span class="rule-name">consonant + y → change y to i, add -ed</span><span class="rule-eg">study → <b class="hl-past">studied</b></span></div>
+        <div class="rule-row"><span class="rule-name">double the last letter, add -ed</span><span class="rule-eg">stop → <b class="hl-past">stopped</b></span></div>
+        <div class="rule-note">Tip: vowel + y? Just add -ed — enjoy → enjoyed.</div>
+      </div>
+      <div class="rule-card">
+        <h3>🧩 Irregular Verbs: 5 Patterns</h3>
+        <div class="pat-row"><span class="pat-pill" style="--pc:#0d9488">AAA</span><span class="pat-desc">all the same</span><span class="pat-eg">cut – cut – cut</span></div>
+        <div class="pat-row"><span class="pat-pill" style="--pc:#d97706">ABB</span><span class="pat-desc">last two the same</span><span class="pat-eg">buy – bought – bought</span></div>
+        <div class="pat-row"><span class="pat-pill" style="--pc:#7c3aed">ABC</span><span class="pat-desc">all different</span><span class="pat-eg">go – went – gone</span></div>
+        <div class="pat-row"><span class="pat-pill" style="--pc:#db2777">ABA</span><span class="pat-desc">first = last</span><span class="pat-eg">come – came – come</span></div>
+        <div class="pat-row"><span class="pat-pill" style="--pc:#dc2626">AAB</span><span class="pat-desc">special</span><span class="pat-eg">beat – beat – beaten</span></div>
+      </div>
+    </div>
+
+    <div class="learn-tools">
+      <div class="chips" id="filterChips" role="group" aria-label="Filter by pattern"></div>
+      <label class="search-box">
+        <span aria-hidden="true">🔍</span>
+        <input type="search" id="learnSearch" placeholder="Search a verb or meaning…" autocomplete="off" aria-label="Search verbs">
+      </label>
+    </div>
+    <div class="learn-count" id="learnCount"></div>
+    <div class="verb-grid" id="verbGrid"></div>
+
+    <div class="learn-cta">
+      <span>Finished learning? Test yourself!</span>
+      <button type="button" class="btn btn-primary" data-go="start-choice">🎯 Choose</button>
+      <button type="button" class="btn btn-violet" data-go="start-typing">✏️ Write</button>
+    </div>
+  </section>
+
+  <!-- ==================== Quiz ==================== -->
+  <section class="screen" id="screen-quiz">
+    <div class="quiz-top">
+      <button type="button" class="btn btn-ghost btn-back" id="quizExit">← Exit</button>
+      <div class="quiz-mode" id="quizModeName">🎯 Choose</div>
+      <div class="quiz-progress-text"><span id="quizIndex">1</span> / <span id="quizTotal">10</span></div>
+    </div>
+    <div class="progress" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
+    <div class="quiz-meta">
+      <span class="meta-chip" id="quizScore">⭐ Correct 0</span>
+      <span class="meta-chip" id="quizStreak">🔥 Streak 0</span>
+      <span class="meta-chip pts-chip" id="quizPoints">💎 Round +0</span>
+    </div>
+    <div class="quiz-card" id="quizCard"></div>
+  </section>
+
+  <!-- ==================== Result ==================== -->
+  <section class="screen" id="screen-result">
+    <div class="result" id="resultCard"></div>
+  </section>
+
+  <!-- ==================== Mistake Book ==================== -->
+  <section class="screen" id="screen-wrong">
+    <div class="page-head">
+      <button type="button" class="btn btn-ghost btn-back js-home">← Home</button>
+      <div>
+        <h2>📕 Mistake Book</h2>
+        <p>Every verb you miss is here. Get it right in review to graduate it!</p>
+      </div>
+    </div>
+    <div id="wrongBody"></div>
+  </section>
+
+  <!-- ==================== Pet Park ==================== -->
+  <section class="screen" id="screen-pets">
+    <div class="page-head">
+      <button type="button" class="btn btn-ghost btn-back js-home">← Home</button>
+      <div class="page-head-row">
+        <div>
+          <h2>🐾 Pet Park</h2>
+          <p>Feed, level up and pick your buddy! <span id="petSummary"></span>. Higher levels look cooler!</p>
+        </div>
+        <button type="button" class="btn btn-primary" data-go="go-mall" data-mall-tab="pets">🛍️ Points Shop</button>
+      </div>
+    </div>
+    <div class="section-head" style="margin-top:4px">
+      <h2>My Pets</h2>
+      <p>Tap a pet card to feed it, level it up, or make it your buddy.</p>
+    </div>
+    <div class="pet-grid" id="ownedPets"></div>
+    <div class="section-head">
+      <h2>Pets to Collect</h2>
+      <p>Earn points and bring them home from the Points Shop! Tap a card to meet them.</p>
+    </div>
+    <div class="pet-grid" id="lockedPets"></div>
+  </section>
+
+  <!-- ==================== Points Shop ==================== -->
+  <section class="screen" id="screen-mall">
+    <div class="page-head">
+      <button type="button" class="btn btn-ghost btn-back js-home">← Home</button>
+      <div class="page-head-row">
+        <div>
+          <h2>🛍️ Points Shop</h2>
+          <p>Points come from real practice! Trade them for pets, food and level-ups — or for real-world wishes and dream trips.</p>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" data-parent-settings>⚙️ Parent Settings</button>
+      </div>
+    </div>
+    <div class="mall-head" id="mallTop">
+      <div class="mall-balance">My Points <b>💎 <span id="mallPoints">0</span></b><small>Earned so far: <span id="mallEarned">0</span></small></div>
+      <button type="button" class="btn btn-primary btn-sm" data-go="start-choice">🎯 Play to Earn Points</button>
+    </div>
+    <div class="mall-tabs" id="mallTabs" role="tablist" aria-label="Shop categories"></div>
+    <div id="mallBody"></div>
+  </section>
+
+</main>
+
+<div class="modal-layer" id="modalLayer" hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal" id="modalBox" role="dialog" aria-modal="true" tabindex="-1">
+    <button type="button" class="modal-close" data-close-modal aria-label="Close">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+<div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+<div class="confetti-layer" id="confetti" aria-hidden="true"></div>
+
+<script src="../shared/game-data.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* ========================================================================
+     DATA: verbs, sentences, pets and shop items (edit here to add or change content)
+     ======================================================================== */
+  /* ===== DATA_START ===== */
+  const VERBS = [
+    /* ---------- Regular verbs: add -ed (33) ---------- */
+    { b:'answer', past:'answered', pp:'answered', m:'to reply to a question', pat:'reg', rule:'add -ed' },
+    { b:'carry', past:'carried', pp:'carried', m:'to hold something and take it with you', pat:'reg', rule:'consonant + y → change y to i, add -ed' },
+    { b:'chat', past:'chatted', pp:'chatted', m:'to talk in a friendly way', pat:'reg', rule:'double the last letter, add -ed' },
+    { b:'clean', past:'cleaned', pp:'cleaned', m:'to make something tidy', pat:'reg', rule:'add -ed' },
+    { b:'climb', past:'climbed', pp:'climbed', m:'to go up something, like a tree or a hill', pat:'reg', rule:'add -ed' },
+    { b:'close', past:'closed', pp:'closed', m:'to shut something', pat:'reg', rule:'ends in e → add -d' },
+    { b:'cook', past:'cooked', pp:'cooked', m:'to make food ready to eat', pat:'reg', rule:'add -ed' },
+    { b:'copy', past:'copied', pp:'copied', m:'to make one thing the same as another', pat:'reg', rule:'consonant + y → change y to i, add -ed' },
+    { b:'cry', past:'cried', pp:'cried', m:'to have tears in your eyes', pat:'reg', rule:'consonant + y → change y to i, add -ed' },
+    { b:'dance', past:'danced', pp:'danced', m:'to move your body to music', pat:'reg', rule:'ends in e → add -d' },
+    { b:'drop', past:'dropped', pp:'dropped', m:'to let something fall', pat:'reg', rule:'double the last letter, add -ed' },
+    { b:'enjoy', past:'enjoyed', pp:'enjoyed', m:'to like doing something very much', pat:'reg', rule:'vowel + y → just add -ed' },
+    { b:'finish', past:'finished', pp:'finished', m:'to end; to do all of something', pat:'reg', rule:'add -ed' },
+    { b:'help', past:'helped', pp:'helped', m:'to do something good for someone', pat:'reg', rule:'add -ed' },
+    { b:'jump', past:'jumped', pp:'jumped', m:'to push yourself up into the air', pat:'reg', rule:'add -ed' },
+    { b:'laugh', past:'laughed', pp:'laughed', m:'to make a happy sound', pat:'reg', rule:'add -ed' },
+    { b:'like', past:'liked', pp:'liked', m:'to enjoy something', pat:'reg', rule:'ends in e → add -d' },
+    { b:'listen', past:'listened', pp:'listened', m:'to pay attention to a sound', pat:'reg', rule:'add -ed' },
+    { b:'live', past:'lived', pp:'lived', m:'to have your home in a place', pat:'reg', rule:'ends in e → add -d' },
+    { b:'love', past:'loved', pp:'loved', m:'to like someone or something very much', pat:'reg', rule:'ends in e → add -d' },
+    { b:'open', past:'opened', pp:'opened', m:'to make something not closed', pat:'reg', rule:'add -ed' },
+    { b:'paint', past:'painted', pp:'painted', m:'to make a picture with paint', pat:'reg', rule:'add -ed' },
+    { b:'plan', past:'planned', pp:'planned', m:'to decide what you will do', pat:'reg', rule:'double the last letter, add -ed' },
+    { b:'play', past:'played', pp:'played', m:'to have fun; to take part in a game', pat:'reg', rule:'add -ed' },
+    { b:'start', past:'started', pp:'started', m:'to begin to do something', pat:'reg', rule:'add -ed' },
+    { b:'stop', past:'stopped', pp:'stopped', m:'to end moving or doing something', pat:'reg', rule:'double the last letter, add -ed' },
+    { b:'study', past:'studied', pp:'studied', m:'to learn about something', pat:'reg', rule:'consonant + y → change y to i, add -ed' },
+    { b:'talk', past:'talked', pp:'talked', m:'to speak to someone', pat:'reg', rule:'add -ed' },
+    { b:'tidy', past:'tidied', pp:'tidied', m:'to make a place neat and clean', pat:'reg', rule:'consonant + y → change y to i, add -ed' },
+    { b:'try', past:'tried', pp:'tried', m:'to make an effort to do something', pat:'reg', rule:'consonant + y → change y to i, add -ed' },
+    { b:'visit', past:'visited', pp:'visited', m:'to go and see a person or a place', pat:'reg', rule:'add -ed' },
+    { b:'want', past:'wanted', pp:'wanted', m:'to wish to have or do something', pat:'reg', rule:'add -ed' },
+    { b:'watch', past:'watched', pp:'watched', m:'to look at something for a while', pat:'reg', rule:'add -ed' },
+
+    /* ---------- AAA: all three forms are the same (7) ---------- */
+    { b:'cost', past:'cost', pp:'cost', m:'to have a price of some money', pat:'AAA' },
+    { b:'cut', past:'cut', pp:'cut', m:'to open or divide something with a knife', pat:'AAA' },
+    { b:'hit', past:'hit', pp:'hit', m:'to touch something hard and fast', pat:'AAA' },
+    { b:'hurt', past:'hurt', pp:'hurt', m:'to feel pain; to cause pain', pat:'AAA' },
+    { b:'let', past:'let', pp:'let', m:'to allow someone to do something', pat:'AAA' },
+    { b:'put', past:'put', pp:'put', m:'to move something to a place', pat:'AAA' },
+    { b:'read', past:'read', pp:'read', m:'to look at words and understand them', pat:'AAA', note:'Same spelling as the base form, but the past forms are pronounced /red/!', sayPast:'red', sayPP:'red' },
+
+    /* ---------- ABB: the past and the past participle are the same (33) ---------- */
+    { b:'bring', past:'brought', pp:'brought', m:'to take something or someone with you to a place', pat:'ABB' },
+    { b:'build', past:'built', pp:'built', m:'to make something by putting parts together', pat:'ABB' },
+    { b:'buy', past:'bought', pp:'bought', m:'to get something by paying money', pat:'ABB' },
+    { b:'catch', past:'caught', pp:'caught', m:'to grab something moving; to get on a bus or train in time', pat:'ABB' },
+    { b:'feel', past:'felt', pp:'felt', m:'to sense something; to have a feeling', pat:'ABB' },
+    { b:'fight', past:'fought', pp:'fought', m:'to try to hurt or beat someone in a battle', pat:'ABB' },
+    { b:'find', past:'found', pp:'found', m:'to see or get something you were looking for', pat:'ABB' },
+    { b:'get', past:'got', pp:'got', m:'to receive or obtain something; to arrive', pat:'ABB', altPP:['gotten'], note:'In British English the past participle is got. In American English, gotten is also common.' },
+    { b:'have', past:'had', pp:'had', m:'to own something; to eat or drink something', pat:'ABB' },
+    { b:'hear', past:'heard', pp:'heard', m:'to notice a sound with your ears', pat:'ABB' },
+    { b:'hold', past:'held', pp:'held', m:'to keep something in your hands or arms', pat:'ABB' },
+    { b:'keep', past:'kept', pp:'kept', m:'to have something and not give it away', pat:'ABB' },
+    { b:'learn', past:'learned', pp:'learned', m:'to get to know something new', pat:'ABB', altPast:['learnt'], altPP:['learnt'], note:'Learned and learnt are both correct. British English often uses learnt.' },
+    { b:'leave', past:'left', pp:'left', m:'to go away from a place; to let something stay', pat:'ABB' },
+    { b:'lend', past:'lent', pp:'lent', m:'to give something to someone for a short time', pat:'ABB' },
+    { b:'lose', past:'lost', pp:'lost', m:'to not know where something is; to not win', pat:'ABB' },
+    { b:'make', past:'made', pp:'made', m:'to create or build something', pat:'ABB' },
+    { b:'mean', past:'meant', pp:'meant', m:'to have a certain meaning', pat:'ABB' },
+    { b:'meet', past:'met', pp:'met', m:'to see and talk to someone, often for the first time', pat:'ABB' },
+    { b:'pay', past:'paid', pp:'paid', m:'to give money for something', pat:'ABB' },
+    { b:'say', past:'said', pp:'said', m:'to speak words', pat:'ABB' },
+    { b:'sell', past:'sold', pp:'sold', m:'to give something to someone for money', pat:'ABB' },
+    { b:'send', past:'sent', pp:'sent', m:'to make something go to another place or person', pat:'ABB' },
+    { b:'shine', past:'shone', pp:'shone', m:'to give out bright light', pat:'ABB' },
+    { b:'sit', past:'sat', pp:'sat', m:'to rest with your bottom on a chair or the floor', pat:'ABB' },
+    { b:'sleep', past:'slept', pp:'slept', m:'to rest with your eyes closed at night', pat:'ABB' },
+    { b:'spend', past:'spent', pp:'spent', m:'to use money or time for something', pat:'ABB' },
+    { b:'stand', past:'stood', pp:'stood', m:'to be on your feet; to be upright', pat:'ABB' },
+    { b:'teach', past:'taught', pp:'taught', m:'to help someone learn something', pat:'ABB' },
+    { b:'tell', past:'told', pp:'told', m:'to say something to someone', pat:'ABB' },
+    { b:'think', past:'thought', pp:'thought', m:'to use your mind; to believe something', pat:'ABB' },
+    { b:'understand', past:'understood', pp:'understood', m:'to know what something means', pat:'ABB' },
+    { b:'win', past:'won', pp:'won', m:'to be first or best in a game or contest', pat:'ABB' },
+
+    /* ---------- ABC: all three forms are different (30) ---------- */
+    { b:'begin', past:'began', pp:'begun', m:'to start', pat:'ABC' },
+    { b:'bite', past:'bit', pp:'bitten', m:'to cut something with your teeth', pat:'ABC' },
+    { b:'blow', past:'blew', pp:'blown', m:'to push air out of your mouth', pat:'ABC' },
+    { b:'break', past:'broke', pp:'broken', m:'to make something come apart or stop working', pat:'ABC' },
+    { b:'choose', past:'chose', pp:'chosen', m:'to pick one thing from many', pat:'ABC' },
+    { b:'do', past:'did', pp:'done', m:'to perform an action or a job', pat:'ABC' },
+    { b:'draw', past:'drew', pp:'drawn', m:'to make a picture with a pencil or pen', pat:'ABC' },
+    { b:'drink', past:'drank', pp:'drunk', m:'to take liquid into your mouth and swallow it', pat:'ABC' },
+    { b:'drive', past:'drove', pp:'driven', m:'to make a car or other vehicle go', pat:'ABC' },
+    { b:'eat', past:'ate', pp:'eaten', m:'to put food in your mouth and swallow it', pat:'ABC' },
+    { b:'fall', past:'fell', pp:'fallen', m:'to go down suddenly from a higher place', pat:'ABC' },
+    { b:'fly', past:'flew', pp:'flown', m:'to move through the air; to make a kite go up', pat:'ABC' },
+    { b:'forget', past:'forgot', pp:'forgotten', m:'to not remember something', pat:'ABC' },
+    { b:'give', past:'gave', pp:'given', m:'to let someone have something', pat:'ABC' },
+    { b:'go', past:'went', pp:'gone', m:'to move or travel to another place', pat:'ABC' },
+    { b:'grow', past:'grew', pp:'grown', m:'to get bigger; to plant and care for something', pat:'ABC' },
+    { b:'hide', past:'hid', pp:'hidden', m:'to go or put something where nobody can see it', pat:'ABC' },
+    { b:'know', past:'knew', pp:'known', m:'to have information in your mind; to be familiar with someone', pat:'ABC' },
+    { b:'ride', past:'rode', pp:'ridden', m:'to sit on a bike or horse and travel', pat:'ABC' },
+    { b:'ring', past:'rang', pp:'rung', m:'to make a ringing sound; to call someone on the phone', pat:'ABC' },
+    { b:'see', past:'saw', pp:'seen', m:'to notice something with your eyes', pat:'ABC' },
+    { b:'sing', past:'sang', pp:'sung', m:'to make music with your voice', pat:'ABC' },
+    { b:'speak', past:'spoke', pp:'spoken', m:'to say words; to talk in a language', pat:'ABC' },
+    { b:'steal', past:'stole', pp:'stolen', m:'to take something that is not yours', pat:'ABC' },
+    { b:'swim', past:'swam', pp:'swum', m:'to move through water with your arms and legs', pat:'ABC' },
+    { b:'take', past:'took', pp:'taken', m:'to carry or move something with you; to travel by bus or train', pat:'ABC' },
+    { b:'throw', past:'threw', pp:'thrown', m:'to make something fly through the air with your hand', pat:'ABC' },
+    { b:'wake', past:'woke', pp:'woken', m:'to stop sleeping; to make someone stop sleeping', pat:'ABC' },
+    { b:'wear', past:'wore', pp:'worn', m:'to have clothes or shoes on your body', pat:'ABC' },
+    { b:'write', past:'wrote', pp:'written', m:'to make words or letters with a pen or on a keyboard', pat:'ABC' },
+
+    /* ---------- ABA: the base form and the past participle are the same (3) ---------- */
+    { b:'become', past:'became', pp:'become', m:'to start to be something', pat:'ABA' },
+    { b:'come', past:'came', pp:'come', m:'to move or travel towards a place or person', pat:'ABA' },
+    { b:'run', past:'ran', pp:'run', m:'to move fast on your feet', pat:'ABA' },
+
+    /* ---------- AAB: the base form and the past are the same (1) ---------- */
+    { b:'beat', past:'beat', pp:'beaten', m:'to hit again and again; to win against someone in a game', pat:'AAB' },
+
+    /* ---------- be: a special verb (1) ---------- */
+    { b:'be', disp:'be (am / is / are)', past:'was / were', pp:'been', m:'to exist; to have a quality (am / is / are)', pat:'be', note:'Be has two past tenses: was and were. The past participle is been.', sayPast:'was, were' }
+  ];
+
+  /* Sentence bank: every verb below has one past-tense sentence and one past-participle sentence. */
+  const SENTENCES = [
+    /* begin */
+    { v:'begin', kind:'past', form:'began', en:"The film ___ at seven o'clock last night." },
+    { v:'begin', kind:'pp', form:'begun', en:"Look! The football match has just ___." },
+    /* bite */
+    { v:'bite', kind:'past', form:'bit', en:"The little dog ___ my shoe yesterday." },
+    { v:'bite', kind:'pp', form:'bitten', en:"Oh no! A mosquito has ___ my arm." },
+    /* blow */
+    { v:'blow', kind:'past', form:'blew', en:"The wind ___ my hat off in the park yesterday." },
+    { v:'blow', kind:'pp', form:'blown', en:"The wind has ___ the leaves off the tree." },
+    /* break */
+    { v:'break', kind:'past', form:'broke', en:"Jack ___ his toy car yesterday afternoon." },
+    { v:'break', kind:'pp', form:'broken', en:"Oh no! I have ___ my favourite cup." },
+    /* choose */
+    { v:'choose', kind:'past', form:'chose', en:"Lily ___ a pink bag for her mum yesterday." },
+    { v:'choose', kind:'pp', form:'chosen', en:"The teacher has ___ the best story." },
+    /* do */
+    { v:'do', kind:'past', form:'did', en:"She ___ her homework after dinner yesterday." },
+    { v:'do', kind:'pp', form:'done', en:"I have already ___ my homework." },
+    /* draw */
+    { v:'draw', kind:'past', form:'drew', en:"He ___ a picture of his cat last weekend." },
+    { v:'draw', kind:'pp', form:'drawn', en:"The children have ___ some beautiful pictures." },
+    /* drink */
+    { v:'drink', kind:'past', form:'drank', en:"I ___ a big glass of orange juice yesterday morning." },
+    { v:'drink', kind:'pp', form:'drunk', en:"The baby has ___ all the milk." },
+    /* drive */
+    { v:'drive', kind:'past', form:'drove', en:"My father ___ me to school yesterday." },
+    { v:'drive', kind:'pp', form:'driven', en:"My cousin has never ___ a car before." },
+    /* eat */
+    { v:'eat', kind:'past', form:'ate', en:"I ___ a big hamburger for lunch yesterday." },
+    { v:'eat', kind:'pp', form:'eaten', en:"Have you ever ___ Chinese dumplings?" },
+    /* fall */
+    { v:'fall', kind:'past', form:'fell', en:"Tom ___ off his bike and hurt his knee yesterday." },
+    { v:'fall', kind:'pp', form:'fallen', en:"The leaves have ___ from the trees." },
+    /* fly */
+    { v:'fly', kind:'past', form:'flew', en:"We ___ to Hainan last winter." },
+    { v:'fly', kind:'pp', form:'flown', en:"My aunt has ___ to London many times." },
+    /* forget */
+    { v:'forget', kind:'past', form:'forgot', en:"I ___ to bring my English book yesterday." },
+    { v:'forget', kind:'pp', form:'forgotten', en:"Oh no! I have ___ my keys." },
+    /* give */
+    { v:'give', kind:'past', form:'gave', en:"My uncle ___ me a new book on my last birthday." },
+    { v:'give', kind:'pp', form:'given', en:"The teacher has ___ us a lot of homework today." },
+    /* go */
+    { v:'go', kind:'past', form:'went', en:"Yesterday I ___ to the park with my friends." },
+    { v:'go', kind:'pp', form:'gone', en:"Lily isn't here. She has ___ to the library." },
+    /* grow */
+    { v:'grow', kind:'past', form:'grew', en:"My grandpa ___ these tomatoes in his garden last year." },
+    { v:'grow', kind:'pp', form:'grown', en:"The seeds have ___ into big plants." },
+    /* hide */
+    { v:'hide', kind:'past', form:'hid', en:"The little cat ___ behind the door a moment ago." },
+    { v:'hide', kind:'pp', form:'hidden', en:"The sun has ___ behind the clouds." },
+    /* know */
+    { v:'know', kind:'past', form:'knew', en:"I ___ the answer to the question in class yesterday." },
+    { v:'know', kind:'pp', form:'known', en:"I have ___ Lucy since we were three years old." },
+    /* ride */
+    { v:'ride', kind:'past', form:'rode', en:"We ___ our bikes to the beach last Sunday." },
+    { v:'ride', kind:'pp', form:'ridden', en:"Have you ever ___ a horse?" },
+    /* ring */
+    { v:'ring', kind:'past', form:'rang', en:"The phone ___ five minutes ago." },
+    { v:'ring', kind:'pp', form:'rung', en:"The bell has already ___." },
+    /* see */
+    { v:'see', kind:'past', form:'saw', en:"We ___ a funny film last night." },
+    { v:'see', kind:'pp', form:'seen', en:"Have you ___ my glasses? I can't find them." },
+    /* sing */
+    { v:'sing', kind:'past', form:'sang', en:"She ___ a beautiful song at the party last night." },
+    { v:'sing', kind:'pp', form:'sung', en:"The children have already ___ three songs." },
+    /* speak */
+    { v:'speak', kind:'past', form:'spoke', en:"She ___ to me in English yesterday." },
+    { v:'speak', kind:'pp', form:'spoken', en:"He has never ___ in front of so many people." },
+    /* steal */
+    { v:'steal', kind:'past', form:'stole', en:"Someone ___ my bike last night." },
+    { v:'steal', kind:'pp', form:'stolen', en:"Someone has ___ my money!" },
+    /* swim */
+    { v:'swim', kind:'past', form:'swam', en:"I ___ in the sea for two hours last summer." },
+    { v:'swim', kind:'pp', form:'swum', en:"He has never ___ in a river." },
+    /* take */
+    { v:'take', kind:'past', form:'took', en:"He ___ some beautiful photos in the mountains last summer." },
+    { v:'take', kind:'pp', form:'taken', en:"Have you ___ your medicine today?" },
+    /* throw */
+    { v:'throw', kind:'past', form:'threw', en:"The boy ___ the ball over the wall just now." },
+    { v:'throw', kind:'pp', form:'thrown', en:"Someone has ___ a stone into the river." },
+    /* wake */
+    { v:'wake', kind:'past', form:'woke', en:"I ___ up at six o'clock yesterday morning." },
+    { v:'wake', kind:'pp', form:'woken', en:"Sorry, I have just ___." },
+    /* wear */
+    { v:'wear', kind:'past', form:'wore', en:"She ___ a red dress to the party last night." },
+    { v:'wear', kind:'pp', form:'worn', en:"He has ___ the same pair of shoes for a year." },
+    /* write */
+    { v:'write', kind:'past', form:'wrote', en:"Tom ___ a letter to his grandma last week." },
+    { v:'write', kind:'pp', form:'written', en:"She has ___ three stories about her cat." },
+    /* come */
+    { v:'come', kind:'past', form:'came', en:"My grandparents ___ to visit us last weekend." },
+    { v:'come', kind:'pp', form:'come', en:"The bus has just ___." },
+    /* run */
+    { v:'run', kind:'past', form:'ran', en:"The dog ___ after the ball in the park yesterday." },
+    { v:'run', kind:'pp', form:'run', en:"He has ___ five kilometres today." }
+  ];
+
+  /* ===== DATA_END ===== */
+
+  /* Shared pet / shop data + economy come from ../shared/game-data.js */
+  const VQD = window.VQ_DATA, VQE = window.VQ_ECON;
+  const PET_IMG = VQD.PET_IMG, CAT_ORDER = VQD.CAT_ORDER, CATEGORIES = VQD.CATEGORIES, RARITY = VQD.RARITY;
+  const PETS = VQD.PETS, STARTER_PET_ID = VQD.STARTER_PET_ID, FOODS = VQD.FOODS, REWARDS = VQD.REWARDS;
+  const Q_POINTS = VQD.Q_POINTS, MAX_PET_LEVEL = VQD.MAX_PET_LEVEL;
+
+  const PAT_INFO = {
+    reg:{ label:'Regular -ed',         color:'#0284c7' },
+    AAA:{ label:'AAA · all the same',  color:'#0d9488' },
+    ABB:{ label:'ABB · last two same', color:'#d97706' },
+    ABC:{ label:'ABC · all different', color:'#7c3aed' },
+    ABA:{ label:'ABA · first = last',  color:'#db2777' },
+    AAB:{ label:'AAB · special',       color:'#dc2626' },
+    be:{  label:'be · special verb',   color:'#64748b' }
+  };
+  const PAT_ORDER = ['reg','AAA','ABB','ABC','ABA','AAB','be'];
+  const CHIP_LABEL = { reg:'Regular -ed', AAA:'AAA same', ABB:'ABB last two', ABC:'ABC all new', ABA:'ABA first=last', AAB:'AAB special', be:'be verb' };
+  const ROUND_SIZE = 10;
+  const SAVE_KEY = VQD.SAVE_KEY;
+  const MODE_META = {
+    choice:{ icon:'🎯', name:'Choose' },
+    typing:{ icon:'✏️', name:'Write' },
+    sentence:{ icon:'🧩', name:'Fill In' },
+    review:{ icon:'📕', name:'Mistake Review' },
+    challenge:{ icon:'🏆', name:'Challenge Test' }
+  };
+  /* Challenge Test paper (15 items, 1 point each - modeled on the paper 课前测):
+     A. Write the missing form (3): base verb -> type the past / past participle
+     B. Write the missing word or phrase (4): sentence with a blank -> type the form
+     C. Fill in the blanks with the right form (4): sentence -> tap base / past / past participle
+     D. Choose the correct answer (4): base verb -> choose the form from 4 options */
+  const CH_PARTS = [
+    { key:'A', short:'Write the missing form', count:3 },
+    { key:'B', short:'Write the missing word or phrase', count:4 },
+    { key:'C', short:'Fill in the blanks with the right form', count:4 },
+    { key:'D', short:'Choose the correct answer', count:4 }
+  ];
+  const CH_PART_BY = {};
+  CH_PARTS.forEach(p => { CH_PART_BY[p.key] = p; });
+  const CH = VQD.CHALLENGE || { size:15, basePrize:50, step:10, maxPrize:100 };
+
+  /* ========================================================================
+     Helpers
+     ======================================================================== */
+  const $  = (sel, root) => (root || document).querySelector(sel);
+  const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+  }
+  function shuffle(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+  function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+  function normalizeAns(s) {
+    return String(s).toLowerCase()
+      .replace(/[,，、;；]/g, '/')
+      .replace(/\s*\/\s*/g, '/')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  /* ========================================================================
+     Data setup
+     ======================================================================== */
+  VERBS.sort((a, b) => PAT_ORDER.indexOf(a.pat) - PAT_ORDER.indexOf(b.pat) || a.b.localeCompare(b.b));
+  const VERB_MAP = {};
+  VERBS.forEach(v => { VERB_MAP[v.b] = v; });
+  const ALL_FORMS = Array.from(new Set(
+    VERBS.reduce((acc, v) => {
+      [v.past, v.pp].forEach(f => { if (f && !/[\s\/]/.test(f)) acc.push(f); });
+      return acc;
+    }, [])
+  ));
+  const PET_MAP = VQD.PET_MAP, FOOD_MAP = VQD.FOOD_MAP, REWARD_MAP = VQD.REWARD_MAP;
+
+  /* ========================================================================
+     Save data
+     ======================================================================== */
+  /* Save data is shared with the hub and the vocabulary pages (../shared/game-data.js) */
+  function defaultSaved() { return VQE.defaultSaved(); }
+  function loadSaved() { return VQE.loadSaved(); }
+  function saveSaved() { VQE.save(state.saved); }
+
+  const state = {
+    screen: 'home',
+    saved: loadSaved(),
+    learnFilter: 'all',
+    learnQuery: '',
+    quiz: null,
+    lastResult: null,
+    mallTab: 'pets',
+    modal: null,
+    token: 0,
+    autoTimer: null
+  };
+
+  /* ========================================================================
+     Sound: speech + effects
+     ======================================================================== */
+  let voices = [];
+  const IS_IOS = /iP(hone|ad|od)/.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  let lastSpoken = { text: '', t: 0 };
+  const canSpeak = ('speechSynthesis' in window) && ('SpeechSynthesisUtterance' in window);
+  function loadVoices() {
+    if (!canSpeak) return;
+    try { voices = window.speechSynthesis.getVoices() || []; } catch (e) { voices = []; }
+  }
+  if (canSpeak) {
+    loadVoices();
+    if (typeof window.speechSynthesis.addEventListener === 'function') {
+      window.speechSynthesis.addEventListener('voiceschanged', loadVoices);
+    } else {
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+  }
+  // Some Windows PCs (e.g. Chinese Windows) have no local English voice, and Edge's
+  // "Online (Natural)" voices fail with synthesis-failed when Microsoft's speech service
+  // cannot be reached. So try voices in this order and fall through on failure:
+  //   1. local English voice (GB first, then US, then other English)
+  //   2. any other local voice (e.g. a Chinese voice can still read English words aloud)
+  //   3. online English voice
+  //   4. engine default voice
+  // Broken voices are remembered for the session so the next tap goes straight to a working one.
+  const badVoices = {};
+  function voiceRank(v) {
+    const lang = v.lang || '', name = v.name || '';
+    const fem = /female|hazel|sonia|libby|samantha|karen|moira|tessa|zira|susan|natural/i.test(name);
+    if (/^en[-_]GB/i.test(lang)) return fem ? 0 : 1;
+    if (/^en[-_]US/i.test(lang)) return fem ? 2 : 3;
+    if (/^en/i.test(lang)) return 4;
+    return 5;
+  }
+  function voiceCandidates() {
+    if (!voices.length) loadVoices();
+    const ok = voices.filter(v => !badVoices[v.name]);
+    const rank = (a, b) => voiceRank(a) - voiceRank(b);
+    const enLocal = ok.filter(v => v.localService && /^en/i.test(v.lang || '')).sort(rank);
+    const otherLocal = ok.filter(v => v.localService && !/^en/i.test(v.lang || '')).sort(rank);
+    const enOnline = ok.filter(v => !v.localService && /^en/i.test(v.lang || '')).sort(rank);
+    const out = enLocal.concat(otherLocal, enOnline);
+    if (IS_IOS) return out.slice(0, 1);   // iOS Safari: one local voice only, never cancel / defer
+    out.push(null);                       // last resort: engine default voice
+    return out;
+  }
+  let speakSeq = 0;
+  function speak(text) {
+    if (!text || !state.saved.soundOn || !canSpeak) return;
+    try {
+      loadVoices();
+      const synth = window.speechSynthesis;
+      const now = Date.now();
+      if (lastSpoken.text === text && now - lastSpoken.t < 600) return;   // ignore quick double taps
+      lastSpoken = { text: text, t: now };
+      const seq = ++speakSeq;
+      const list = voiceCandidates();
+      // On iPad/iPhone Safari, cancel() or deferring speak() breaks the next sound, so only queue.
+      if (!IS_IOS && (synth.speaking || synth.pending)) { try { synth.cancel(); } catch (e) {} }
+      if (synth.paused) { try { synth.resume(); } catch (e) {} }
+      (function tryNext(i) {
+        if (seq !== speakSeq || i >= list.length) return;
+        const v = list[i];
+        const u = new SpeechSynthesisUtterance(text);
+        let settled = false, started = false, timer = 0;
+        if (v) { u.voice = v; u.lang = v.lang || 'en-GB'; }
+        u.rate = 0.85; u.pitch = 1.05; u.volume = 1;
+        const giveUp = function (bad) {
+          if (settled || seq !== speakSeq || !state.saved.soundOn) return;
+          settled = true; clearTimeout(timer);
+          if (bad && v) badVoices[v.name] = true;
+          if (i + 1 < list.length) {
+            if (!IS_IOS) { try { synth.cancel(); } catch (e) {} }
+            tryNext(i + 1);
+          }
+        };
+        u.onstart = function () { started = true; clearTimeout(timer); };
+        u.onend = function () { settled = true; clearTimeout(timer); };
+        u.onerror = function () { if (started) { settled = true; clearTimeout(timer); } else giveUp(true); };
+        // watchdog: a broken voice can hang for seconds before reporting an error
+        timer = setTimeout(function () { if (!settled && !started) giveUp(true); }, (v && !v.localService) ? 4000 : 2500);
+        try { synth.speak(u); } catch (e) { giveUp(true); }   // speak() must run synchronously inside the click / tap gesture
+      })(0);
+    } catch (e) {}
+  }
+
+  let audioCtx = null;
+  function getAudioCtx() {
+    try {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        audioCtx = new AC();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    } catch (e) { return null; }
+  }
+  function tone(freq, start, dur, type, vol) {
+    const ctx = getAudioCtx(); if (!ctx || !state.saved.soundOn) return;
+    try {
+      const t = ctx.currentTime + start;
+      const osc = ctx.createOscillator(); const g = ctx.createGain();
+      osc.type = type || 'sine';
+      osc.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(vol || 0.1, t + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      osc.connect(g); g.connect(ctx.destination);
+      osc.start(t); osc.stop(t + dur + 0.03);
+    } catch (e) {}
+  }
+  function sfx(kind) {
+    if (!state.saved.soundOn) return;
+    if (kind === 'correct') {
+      tone(659.25, 0, .12, 'sine', .13); tone(783.99, .09, .12, 'sine', .13); tone(1046.5, .18, .22, 'sine', .13);
+    } else if (kind === 'wrong') {
+      tone(246.94, 0, .16, 'triangle', .10); tone(196, .13, .24, 'triangle', .10);
+    } else if (kind === 'click') {
+      tone(880, 0, .05, 'sine', .05);
+    } else if (kind === 'win') {
+      [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => tone(f, i * .11, i === 4 ? .42 : .22, 'sine', .12));
+    } else if (kind === 'pop') {
+      tone(520, 0, .08, 'sine', .08); tone(780, .05, .1, 'sine', .08);
+    }
+  }
+
+  /* ========================================================================
+     Screen switching
+     ======================================================================== */
+  function showScreen(name) {
+    if (name !== 'quiz') {
+      clearTimeout(state.autoTimer);
+      if (state.quiz && name !== 'result') state.quiz = null;
+    }
+    $$('.screen').forEach(s => s.classList.toggle('active', s.id === 'screen-' + name));
+    state.screen = name;
+    window.scrollTo(0, 0);
+  }
+
+  function goHome() {
+    if (!canLeaveQuiz()) return;
+    closeModal(true);
+    state.quiz = null;
+    clearTimeout(state.autoTimer);
+    showScreen('home');
+    updateHome();
+  }
+
+  function updateHome() {
+    const s = state.saved;
+    updatePointsUI();
+    $('#statStars').textContent = s.totalStars;
+    $('#statCorrect').textContent = s.totalCorrect;
+    $('#statBest').textContent = s.bestStreak;
+    const daily = VQE.freshDaily(s);
+    const td = $('#statToday'); if (td) td.textContent = daily.earned + ' / ' + VQD.DAILY_CAP;
+    const n = Object.keys(s.wrong).filter(k => VERB_MAP[k]).length;
+    $('#wrongCount').textContent = n;
+    $('#wrongCard').classList.toggle('has-wrong', n > 0);
+    const ct = $('#challengeTag');
+    if (ct) {
+      const streak = (s.challenge && s.challenge.perfectStreak) || 0;
+      const prize = VQE.challengeReward(streak + 1);
+      ct.textContent = CH.size + ' questions · prize +' + prize + (streak > 0 ? ' · streak ×' + streak : '');
+    }
+    renderHomePet();
+  }
+
+  /* ========================================================================
+     Learn
+     ======================================================================== */
+  function diffWord(base, form, hlClass) {
+    if (base.toLowerCase() === form.toLowerCase()) return '<span class="same">' + esc(form) + '</span>';
+    const a = base.toLowerCase(), b = form.toLowerCase();
+    let i = 0; const max = Math.min(a.length, b.length);
+    while (i < max && a[i] === b[i]) i++;
+    if (i === 0) return '<span class="' + hlClass + '">' + esc(form) + '</span>';
+    return '<span class="same">' + esc(form.slice(0, i)) + '</span><span class="' + hlClass + '">' + esc(form.slice(i)) + '</span>';
+  }
+
+  function verbNotes(v) {
+    const notes = [];
+    if (v.note) notes.push(v.note);
+    if (v.altPast || v.altPP) {
+      const parts = [];
+      if (v.altPast) parts.push('past tense <b>' + esc(v.altPast.join(' / ')) + '</b>');
+      if (v.altPP) parts.push('past participle <b>' + esc(v.altPP.join(' / ')) + '</b>');
+      notes.push('Also correct: ' + parts.join(', ') + '.');
+    }
+    return notes;
+  }
+
+  function verbCardHTML(v) {
+    const info = PAT_INFO[v.pat];
+    const disp = v.disp || v.b;
+    const sayB = v.sayB || v.b;
+    const pastHtml = diffWord(v.b, v.past, 'hl-past');
+    const ppHtml = diffWord(v.b, v.pp, 'hl-pp');
+    const notes = verbNotes(v);
+    return '<article class="verb-card" style="--accent:' + info.color + '">' +
+      '<div class="verb-top">' +
+        '<div class="verb-head-left">' +
+          '<div class="verb-base"><span class="w-base">' + esc(disp) + '</span>' +
+            '<button type="button" class="speak-btn speak-base" data-say="' + esc(sayB) + '" aria-label="Say the base form ' + esc(v.b) + '">🔊</button></div>' +
+          '<div class="verb-zh">' + esc(v.m) + '</div>' +
+        '</div>' +
+        '<span class="pat-tag">' + esc(info.label) + '</span>' +
+      '</div>' +
+      '<div class="form-rows">' +
+        '<div class="form-row"><span class="form-label lbl-base">Base</span><span class="form-word"><span class="w-base">' + esc(v.b) + '</span></span>' +
+          '<button type="button" class="speak-btn speak-base" data-say="' + esc(sayB) + '" aria-label="Say the base form">🔊</button></div>' +
+        '<div class="form-row"><span class="form-label lbl-past">Past</span><span class="form-word">' + pastHtml + '</span>' +
+          '<button type="button" class="speak-btn speak-past" data-say="' + esc(v.sayPast || v.past) + '" aria-label="Say the past tense">🔊</button></div>' +
+        '<div class="form-row"><span class="form-label lbl-pp">Past Participle</span><span class="form-word">' + ppHtml + '</span>' +
+          '<button type="button" class="speak-btn speak-pp" data-say="' + esc(v.sayPP || v.pp) + '" aria-label="Say the past participle">🔊</button></div>' +
+      '</div>' +
+      (v.rule ? '<div class="verb-note"><span class="rule-chip">' + esc(v.rule) + '</span></div>' : '') +
+      notes.map(n => '<div class="verb-note">💡 ' + esc(n) + '</div>').join('') +
+    '</article>';
+  }
+
+  function getFilteredVerbs() {
+    const q = state.learnQuery.trim().toLowerCase();
+    return VERBS.filter(v => {
+      if (state.learnFilter !== 'all' && v.pat !== state.learnFilter) return false;
+      if (!q) return true;
+      const hay = [v.b, v.disp || '', v.past, v.pp, v.m, (v.altPast || []).join(' '), (v.altPP || []).join(' ')].join(' ').toLowerCase();
+      return hay.indexOf(q) !== -1;
+    });
+  }
+
+  function renderLearnChips() {
+    const wrap = $('#filterChips');
+    const counts = { all: VERBS.length };
+    VERBS.forEach(v => { counts[v.pat] = (counts[v.pat] || 0) + 1; });
+    const items = [{ key:'all', text:'All' }].concat(PAT_ORDER.map(p => ({ key:p, text: CHIP_LABEL[p] })));
+    wrap.innerHTML = items.map(it =>
+      '<button type="button" class="chip-btn' + (state.learnFilter === it.key ? ' active' : '') + '" data-filter="' + it.key + '">' +
+        it.text + '<span class="chip-count">' + (counts[it.key] || 0) + '</span></button>'
+    ).join('');
+    $$('.chip-btn', wrap).forEach(btn => btn.addEventListener('click', () => {
+      state.learnFilter = btn.dataset.filter;
+      sfx('click');
+      renderLearnChips();
+      renderLearnGrid();
+    }));
+  }
+
+  function renderLearnGrid() {
+    const list = getFilteredVerbs();
+    const grid = $('#verbGrid');
+    const q = state.learnQuery.trim();
+    $('#learnCount').innerHTML = '<b>' + list.length + '</b> verbs' + (q ? ' · search: “' + esc(q) + '”' : '');
+    if (!list.length) {
+      grid.innerHTML = '<div class="empty"><div class="empty-emoji">🔍</div><h3>No verbs found</h3><p>Try another word — the base form or its meaning.</p></div>';
+      return;
+    }
+    grid.innerHTML = list.map(verbCardHTML).join('');
+  }
+
+  function openLearn() {
+    if (!canLeaveQuiz()) return;
+    closeModal(true);
+    state.quiz = null;
+    clearTimeout(state.autoTimer);
+    renderLearnChips();
+    renderLearnGrid();
+    showScreen('learn');
+  }
+
+  /* ========================================================================
+     Quiz builder
+     ======================================================================== */
+  function correctOf(v, ask) { return ask === 'past' ? v.past : v.pp; }
+  function acceptedAnswers(v, ask) {
+    if (v.b === 'be') {
+      return ask === 'past' ? ['was', 'were', 'was / were', 'was were', 'was/were', 'waswere'] : ['been'];
+    }
+    return ask === 'past' ? [v.past].concat(v.altPast || []) : [v.pp].concat(v.altPP || []);
+  }
+  function sayForm(v, ask) {
+    if (ask === 'past') return v.sayPast || v.past;
+    return v.sayPP || v.pp;
+  }
+  function sayTriplet(v) {
+    return [v.sayB || v.b, v.sayPast || v.past, v.sayPP || v.pp].join(', ');
+  }
+
+  function buildChoiceOptions(v, ask) {
+    const correct = correctOf(v, ask);
+    const accepted = new Set(acceptedAnswers(v, ask).map(normalizeAns));
+    const cands = [];
+    if (v.b === 'be') {
+      cands.push('been', 'was / were', 'be', 'being', 'is', 'are');
+    } else {
+      const other = correctOf(v, ask === 'past' ? 'pp' : 'past');
+      if (other !== correct) cands.push(other);
+      cands.push(v.b);
+      const b = v.b;
+      cands.push(b + 'ed');
+      if (v.pat === 'reg') {
+        // Regular verbs: add common over-generalized mistakes to practise spelling rules
+        cands.push(b + 'd');                                   // playd / watchd
+        if (b.endsWith('y')) cands.push(b.slice(0, -1) + 'ied'); // plaied / tidiied
+        if (b.endsWith('p')) cands.push(b + 't');              // jumpt / helpt
+      } else if (b.endsWith('e')) {
+        cands.push(b + 'd');
+      }
+      if (b.endsWith('y')) cands.push(b.slice(0, -1) + 'ied');
+      if (b.length <= 4 && /[^aeiou][aeiou][^aeiouwxy]$/.test(b)) cands.push(b + b.slice(-1) + 'ed');
+    }
+    const chosen = [];
+    const tryAdd = (c) => {
+      if (chosen.length >= 3 || !c) return;
+      const n = normalizeAns(c);
+      if (accepted.has(n)) return;
+      if (chosen.some(d => normalizeAns(d) === n)) return;
+      chosen.push(c);
+    };
+    shuffle(cands).forEach(tryAdd);
+    if (chosen.length < 3) shuffle(ALL_FORMS.slice()).forEach(tryAdd);
+    return shuffle([correct].concat(chosen));
+  }
+
+  function makeFormQuestion(v, ask, type) {
+    return {
+      type: type,
+      verb: v,
+      ask: ask,
+      options: type === 'choice' ? buildChoiceOptions(v, ask) : null,
+      correct: correctOf(v, ask)
+    };
+  }
+
+  function makeSentenceQuestion(item) {
+    const v = VERB_MAP[item.v];
+    const options = shuffle(Array.from(new Set([v.b, v.past, v.pp])));
+    return { type:'sentence', verb:v, ask:item.kind, sentence:item, options:options, correct:item.form };
+  }
+
+  /* Challenge Test paper: 15 items, 1 point each, Parts A-D (see CH_PARTS). */
+  function buildChallengeQuestions() {
+    const pool = shuffle(VERBS.slice());
+    const used = new Set();
+    const byVerb = {};
+    SENTENCES.forEach(s => { (byVerb[s.v] = byVerb[s.v] || []).push(s); });
+    const sentKeys = shuffle(Object.keys(byVerb).filter(k => VERB_MAP[k]));
+    const qs = [];
+    const addPart = (key, items) => {
+      const part = CH_PART_BY[key];
+      items.forEach((q, i) => { q.part = key; q.partShort = part.short; q.partIndex = i; q.partCount = items.length; qs.push(q); });
+    };
+    // A: write the missing form (typing)
+    const A = [];
+    for (let i = 0; i < pool.length && A.length < 3; i++) {
+      const v = pool[i]; if (used.has(v.b)) continue; used.add(v.b);
+      A.push(makeFormQuestion(v, A.length % 2 === 0 ? 'past' : 'pp', 'typing'));
+    }
+    addPart('A', A);
+    // B: write the missing word or phrase in the sentence (typing)
+    const B = [];
+    for (let i = 0; i < sentKeys.length && B.length < 4; i++) {
+      const b = sentKeys[i]; if (used.has(b)) continue; used.add(b);
+      const v = VERB_MAP[b];
+      const kind = B.length % 2 === 0 ? 'past' : 'pp';
+      const item = byVerb[b].find(s => s.kind === kind) || pick(byVerb[b]);
+      const q = makeSentenceQuestion(item);
+      q.type = 'typing'; q.options = null;
+      B.push(q);
+    }
+    addPart('B', B);
+    // C: fill in the blanks with the right form (tap one of the three forms)
+    const C = [];
+    for (let i = 0; i < sentKeys.length && C.length < 4; i++) {
+      const b = sentKeys[i]; if (used.has(b)) continue; used.add(b);
+      const kind = C.length % 2 === 0 ? 'pp' : 'past';
+      const item = byVerb[b].find(s => s.kind === kind) || pick(byVerb[b]);
+      C.push(makeSentenceQuestion(item));
+    }
+    addPart('C', C);
+    // D: choose the correct answer (4 options)
+    const Dp = [];
+    for (let i = 0; i < pool.length && Dp.length < 4; i++) {
+      const v = pool[i]; if (used.has(v.b)) continue; used.add(v.b);
+      Dp.push(makeFormQuestion(v, Dp.length % 2 === 0 ? 'pp' : 'past', 'choice'));
+    }
+    addPart('D', Dp);
+    return qs;
+  }
+  function startRound(kind) {
+    clearTimeout(state.autoTimer);
+    let questions = [];
+    if (kind === 'choice' || kind === 'typing') {
+      const pool = shuffle(VERBS.slice()).slice(0, Math.min(ROUND_SIZE, VERBS.length));
+      const kinds = shuffle(pool.map((_, i) => (i % 2 === 0 ? 'past' : 'pp')));
+      questions = pool.map((v, i) => makeFormQuestion(v, kinds[i], kind));
+    } else if (kind === 'sentence') {
+      const byVerb = {};
+      SENTENCES.forEach(s => { (byVerb[s.v] = byVerb[s.v] || []).push(s); });
+      const keys = shuffle(Object.keys(byVerb)).slice(0, ROUND_SIZE);
+      const kinds = shuffle(keys.map((_, i) => (i % 2 === 0 ? 'past' : 'pp')));
+      questions = keys.map((k, i) => {
+        const item = byVerb[k].find(s => s.kind === kinds[i]) || pick(byVerb[k]);
+        return makeSentenceQuestion(item);
+      });
+    } else if (kind === 'review') {
+      const keys = Object.keys(state.saved.wrong).filter(k => VERB_MAP[k]);
+      const pool = shuffle(keys).slice(0, ROUND_SIZE).map(k => VERB_MAP[k]);
+      const kinds = shuffle(pool.map((_, i) => (i % 2 === 0 ? 'past' : 'pp')));
+      const types = shuffle(pool.map((_, i) => (i % 2 === 0 ? 'choice' : 'typing')));
+      questions = pool.map((v, i) => makeFormQuestion(v, kinds[i], types[i]));
+    } else if (kind === 'challenge') {
+      questions = buildChallengeQuestions();
+    }
+    if (!questions.length) { updateHome(); return; }
+    state.quiz = {
+      kind: kind,
+      questions: questions,
+      index: 0,
+      correctCount: 0,
+      streak: 0,
+      maxStreak: 0,
+      earnedPoints: 0,
+      wrong: [],
+      graduated: [],
+      answered: false,
+      token: (state.token = state.token + 1)
+    };
+    showScreen('quiz');
+    renderQuestion();
+  }
+
+  /* ========================================================================
+     Quiz rendering
+     ======================================================================== */
+  function meaningText(v, ask) {
+    if (v.b === 'be') return 'Meaning: to exist; to have a quality (base forms: am / is / are)';
+    return 'Meaning: ' + v.m + (ask === 'past' ? ' · Used with yesterday, last week…' : ' · Used with have / has / had');
+  }
+
+  function hintHTML(v, ask) {
+    const primary = correctOf(v, ask);
+    const accepted = acceptedAnswers(v, ask);
+    const hasAlt = accepted.some(a => normalizeAns(a) !== normalizeAns(primary));
+    let inner;
+    if (v.b === 'be' && ask === 'past') {
+      inner = 'Be has two past forms: <b>was</b> and <b>were</b>. Type either one, or type both with a slash: was / were.';
+    } else if (primary.indexOf('/') !== -1 || primary.indexOf(' ') !== -1) {
+      inner = 'Type both words with a <b>/</b> between them.';
+    } else {
+      const letters = primary.length;
+      const first = primary[0];
+      const mask = [first].concat(new Array(Math.max(letters - 1, 0)).fill('_')).join(' ');
+      inner = 'First letter: <b>' + esc(first) + '</b> · <b>' + letters + '</b> letters: <span class="hint-letters">' + esc(mask) + '</span>';
+      if (hasAlt) inner += ' <span class="hint-alt">(another correct spelling is fine too)</span>';
+    }
+    return '<div class="hint-box"><span class="hint-label">💡 Hint</span><span>' + inner + '</span></div>';
+  }
+
+  function challengeHead(q) {
+    return '<div class="q-head"><span class="q-tag tag-challenge">🏆 Part ' + q.part + ' · ' + esc(q.partShort) + ' · ' + (q.partIndex + 1) + ' / ' + q.partCount + '</span></div>';
+  }
+  function formHTML(q) {
+    const v = q.verb, ask = q.ask;
+    const askWord = ask === 'past' ? 'past tense' : 'past participle';
+    const askCls = ask === 'past' ? 'w-past' : 'w-pp';
+    const baseSay = v.sayB || v.b;
+    const qz = state.quiz;
+    const isCh = !!(qz && qz.kind === 'challenge');
+    let html = '';
+    if (q.type === 'choice') {
+      html += (isCh ? challengeHead(q) : '<div class="q-head"><span class="q-tag tag-choice">Choose the right form</span></div>') +
+        '<div class="q-prompt">' +
+          '<div class="q-word"><span class="w-base">' + esc(v.b) + '</span>' +
+            '<button type="button" class="speak-btn speak-base" data-say="' + esc(baseSay) + '" aria-label="Play the sound">🔊</button></div>' +
+          '<div class="q-ask">What is the <span class="' + askCls + '">' + askWord + '</span>?</div>' +
+        '</div>' +
+        '<div class="q-sub">' + esc(meaningText(v, ask)) + '</div>' +
+        '<div class="options" id="options">' +
+          q.options.map((o, i) => '<button type="button" class="option" data-idx="' + i + '">' + esc(o) + '</button>').join('') +
+        '</div>';
+    } else if (q.sentence) {
+      // Challenge Part B: read the sentence and write the missing form
+      const it = q.sentence;
+      const parts = it.en.split('___');
+      html += challengeHead(q) +
+        '<div class="q-ask q-ask-top">Write the missing word or phrase</div>' +
+        '<div class="sent-box">' +
+          '<p class="sent-en">' + esc(parts[0]) + '<span class="blank" id="blankSpot">______</span>' + esc(parts[1] || '') +
+            ' <span class="sent-base">(' + esc(v.b) + ')</span></p>' +
+        '</div>' +
+        '<div class="q-sub">Type the <span class="' + askCls + '">' + askWord + '</span> of <b>' + esc(v.b) + '</b> that fits the blank.</div>' +
+        '<form class="type-form" id="typeForm" autocomplete="off" novalidate>' +
+          '<input class="type-input" id="typeInput" type="text" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="30" placeholder="Type the ' + askWord + '…" aria-label="Type your answer">' +
+          '<button class="btn btn-primary btn-submit" type="submit">Next →</button>' +
+        '</form>';
+    } else {
+      html += (isCh ? challengeHead(q) : '<div class="q-head"><span class="q-tag tag-typing">Write the answer</span></div>') +
+        '<div class="q-prompt">' +
+          '<div class="q-word"><span class="w-base">' + esc(v.b) + '</span>' +
+            '<button type="button" class="speak-btn speak-base" data-say="' + esc(baseSay) + '" aria-label="Play the sound">🔊</button></div>' +
+          '<div class="q-ask">What is the <span class="' + askCls + '">' + askWord + '</span>?</div>' +
+        '</div>' +
+        '<div class="q-sub">' + esc(meaningText(v, ask)) + '</div>' +
+        (isCh ? '' : hintHTML(v, ask)) +
+        '<form class="type-form" id="typeForm" autocomplete="off" novalidate>' +
+          '<input class="type-input" id="typeInput" type="text" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="30" placeholder="' + (isCh ? 'Type the ' + askWord + '…' : 'Type the English word…') + '" aria-label="Type your answer">' +
+          '<button class="btn btn-primary btn-submit" type="submit">' + (isCh ? 'Next →' : 'Check') + '</button>' +
+        '</form>';
+    }
+    if (!isCh) html += '<div id="feedback" class="feedback-slot"></div>';
+    return html;
+  }
+
+  function sentenceHTML(q) {
+    const it = q.sentence, v = q.verb;
+    const parts = it.en.split('___');
+    const isCh = !!(state.quiz && state.quiz.kind === 'challenge');
+    return (isCh ? challengeHead(q) : '<div class="q-head"><span class="q-tag tag-sentence">Fill in the Blank</span></div>') +
+      '<div class="q-sub">Read the sentence and choose the form that fits the blank.</div>' +
+      '<div class="sent-box">' +
+        '<p class="sent-en">' + esc(parts[0]) + '<span class="blank" id="blankSpot">___</span>' + esc(parts[1] || '') +
+          ' <span class="sent-base">(' + esc(v.b) + ')</span></p>' +
+      '</div>' +
+      '<div class="options options-sentence" id="options">' +
+        q.options.map((o, i) => '<button type="button" class="option" data-idx="' + i + '">' + esc(o) + '</button>').join('') +
+      '</div>' +
+      (isCh ? '' : '<div class="q-foot-hint">Hint: look for time words — or for have / has / had!</div>' + '<div id="feedback" class="feedback-slot"></div>');
+  }
+
+  function renderQuestion() {
+    const qz = state.quiz; if (!qz) return;
+    qz.answered = false;
+    const q = qz.questions[qz.index];
+    const isCh = qz.kind === 'challenge';
+    const meta = MODE_META[qz.kind];
+    $('#quizIndex').textContent = qz.index + 1;
+    $('#quizTotal').textContent = qz.questions.length;
+    $('#quizModeName').textContent = isCh ? ('🏆 Challenge Test · Part ' + q.part + ' / ' + CH_PARTS.length) : (meta.icon + ' ' + meta.name);
+    $('#progressBar').style.width = (qz.index / qz.questions.length * 100) + '%';
+    const scoreChip = $('#quizScore'), streakChip = $('#quizStreak'), ptsChip = $('#quizPoints');
+    if (isCh) {
+      scoreChip.textContent = '📝 Answered ' + qz.index + ' / ' + qz.questions.length;
+      streakChip.style.display = 'none';
+      ptsChip.textContent = '🏆 All ' + qz.questions.length + ' correct: +' + VQE.challengeReward(((state.saved.challenge && state.saved.challenge.perfectStreak) || 0) + 1);
+    } else {
+      streakChip.style.display = '';
+      scoreChip.textContent = '⭐ Correct ' + qz.correctCount;
+      updateStreakChip();
+      ptsChip.textContent = '💎 Round +' + qz.earnedPoints;
+    }
+    const card = $('#quizCard');
+    card.innerHTML = q.type === 'sentence' ? sentenceHTML(q) : formHTML(q);
+    card.classList.remove('q-in'); void card.offsetWidth; card.classList.add('q-in');
+    bindQuestionEvents(q);
+  }
+
+  function updateStreakChip() {
+    const qz = state.quiz; if (!qz) return;
+    const chip = $('#quizStreak');
+    chip.textContent = '🔥 Streak ' + qz.streak;
+    chip.classList.toggle('hot', qz.streak >= 2);
+  }
+
+  function bindQuestionEvents(q) {
+    const card = $('#quizCard');
+    if (q.type === 'choice' || q.type === 'sentence') {
+      $$('.option', card).forEach(btn => btn.addEventListener('click', () => chooseOption(btn, q)));
+    } else {
+      const form = $('#typeForm');
+      const input = $('#typeInput');
+      form.addEventListener('submit', (e) => { e.preventDefault(); submitTyping(q); });
+      setTimeout(() => { if (input && state.quiz && !state.quiz.answered) input.focus(); }, 70);
+    }
+  }
+
+  /* ========================================================================
+     Answer checking
+     ======================================================================== */
+  function chooseOption(btn, q) {
+    const qz = state.quiz;
+    if (!qz || qz.answered) return;
+    const opts = $$('#quizCard .option');
+    const chosen = q.options[Number(btn.dataset.idx)];
+    const isCorrect = chosen === q.correct;
+    opts.forEach(o => { o.disabled = true; });
+    if (qz.kind === 'challenge') {
+      // No feedback during the challenge: neutral highlight only, revealed at the end.
+      btn.classList.add('selected');
+      resolveChallenge(q, isCorrect, chosen);
+      return;
+    }
+    if (isCorrect) {
+      btn.classList.add('correct');
+    } else {
+      btn.classList.add('wrong');
+      const correctBtn = opts.find(o => q.options[Number(o.dataset.idx)] === q.correct);
+      if (correctBtn) correctBtn.classList.add('correct');
+      opts.forEach(o => { if (o !== btn && o !== correctBtn) o.classList.add('locked'); });
+    }
+    resolveAnswer(q, isCorrect, chosen);
+  }
+
+  function submitTyping(q) {
+    const qz = state.quiz;
+    if (!qz || qz.answered) return;
+    const input = $('#typeInput');
+    const raw = input.value;
+    if (!raw.trim()) {
+      input.classList.remove('shake'); void input.offsetWidth; input.classList.add('shake');
+      input.focus();
+      return;
+    }
+    const norm = normalizeAns(raw);
+    const accepted = acceptedAnswers(q.verb, q.ask).map(normalizeAns);
+    const isCorrect = accepted.indexOf(norm) !== -1;
+    input.disabled = true;
+    const submit = $('.btn-submit');
+    if (submit) submit.disabled = true;
+    if (qz.kind === 'challenge') {
+      input.classList.add('locked');
+      resolveChallenge(q, isCorrect, raw.trim());
+      return;
+    }
+    input.classList.add(isCorrect ? 'correct' : 'wrong');
+    resolveAnswer(q, isCorrect, raw.trim());
+  }
+  /* Challenge answers never reveal right/wrong straight away - neutral tick sound, then the next question. */
+  function resolveChallenge(q, isCorrect, userAns) {
+    const qz = state.quiz;
+    if (!qz || qz.answered) return;
+    qz.answered = true;
+    const v = q.verb, s = state.saved;
+    s.totalAnswered++;
+    if (isCorrect) {
+      qz.correctCount++; s.totalCorrect++; qz.streak++;
+      if (qz.streak > s.bestStreak) s.bestStreak = qz.streak;
+      if (qz.streak > qz.maxStreak) qz.maxStreak = qz.streak;
+    } else {
+      qz.streak = 0;
+      s.wrong[v.b] = Math.min((s.wrong[v.b] || 0) + 1, 99);
+      qz.wrong.push({ verb: v, ask: q.ask, part: q.part });
+    }
+    saveSaved();
+    sfx('click');
+    const total = qz.questions.length;
+    $('#progressBar').style.width = ((qz.index + 1) / total * 100) + '%';
+    const sc = $('#quizScore'); if (sc) sc.textContent = '📝 Answered ' + (qz.index + 1) + ' / ' + total;
+    if (q.type === 'sentence' && userAns) {
+      const spot = $('#blankSpot');
+      if (spot) { spot.textContent = userAns; spot.classList.add('filled'); }
+    }
+    const tok = qz.token;
+    clearTimeout(state.autoTimer);
+    state.autoTimer = setTimeout(() => {
+      if (state.quiz && state.quiz.token === tok && state.quiz.answered) nextQuestion();
+    }, 500);
+  }
+
+  function tripletHTML(v) {
+    return '<span class="tri">' +
+      '<span class="tri-item"><small>Base</small><b class="w-base">' + esc(v.b) + '</b></span>' +
+      '<span class="tri-arrow">→</span>' +
+      '<span class="tri-item"><small>Past</small><b class="w-past">' + esc(v.past) + '</b></span>' +
+      '<span class="tri-arrow">→</span>' +
+      '<span class="tri-item"><small>Past Participle</small><b class="w-pp">' + esc(v.pp) + '</b></span>' +
+    '</span>';
+  }
+
+  function resolveAnswer(q, isCorrect, userAns) {
+    const qz = state.quiz;
+    if (!qz || qz.answered) return;
+    qz.answered = true;
+    const v = q.verb;
+    const s = state.saved;
+    s.totalAnswered++;
+    let gained = 0;
+    if (isCorrect) {
+      qz.correctCount++;
+      s.totalCorrect++;
+      qz.streak++;
+      if (qz.streak > s.bestStreak) s.bestStreak = qz.streak;
+      if (qz.streak > qz.maxStreak) qz.maxStreak = qz.streak;
+      gained = Q_POINTS[q.type] || 2;
+      qz.earnedPoints += gained;
+      if (qz.kind === 'review') {
+        delete s.wrong[v.b];
+        qz.graduated.push(v);
+      }
+      sfx('correct');
+    } else {
+      qz.streak = 0;
+      s.wrong[v.b] = Math.min((s.wrong[v.b] || 0) + 1, 99);
+      qz.wrong.push({ verb: v, ask: q.ask });
+      sfx('wrong');
+    }
+    saveSaved();
+
+    const total = qz.questions.length;
+    $('#progressBar').style.width = ((qz.index + 1) / total * 100) + '%';
+    $('#quizScore').textContent = '⭐ Correct ' + qz.correctCount;
+    updateStreakChip();
+    const ptsChip = $('#quizPoints');
+    if (ptsChip) {
+      ptsChip.textContent = '💎 Round +' + qz.earnedPoints;
+      if (gained > 0) { ptsChip.classList.remove('bump'); void ptsChip.offsetWidth; ptsChip.classList.add('bump'); }
+    }
+    if (gained > 0) showPtsFloat(gained);
+
+    const fb = $('#feedback');
+    fb.innerHTML = feedbackHTML(q, isCorrect, userAns);
+    fb.classList.add('show');
+    if (q.type === 'sentence') {
+      const spot = $('#blankSpot');
+      if (spot) {
+        spot.textContent = q.sentence.form;
+        spot.classList.add(q.sentence.kind === 'past' ? 'w-past' : 'w-pp', 'filled');
+      }
+    }
+    const nextBtn = $('.fb-next', fb);
+    if (nextBtn) nextBtn.addEventListener('click', () => { sfx('click'); nextQuestion(); });
+
+    if (isCorrect) {
+      const tok = qz.token;
+      clearTimeout(state.autoTimer);
+      state.autoTimer = setTimeout(() => {
+        if (state.quiz && state.quiz.token === tok && state.quiz.answered) nextQuestion();
+      }, qz.index === total - 1 ? 1300 : 1150);
+    }
+  }
+
+  function feedbackHTML(q, isCorrect, userAns) {
+    const qz = state.quiz, v = q.verb;
+    const cls = isCorrect ? 'ok' : 'bad';
+    const icon = isCorrect ? '✅' : '❌';
+    let title;
+    if (isCorrect) {
+      if (qz.streak >= 5) title = '🔥 ' + qz.streak + ' in a row! You are a verb star!';
+      else if (qz.streak >= 3) title = '🔥 ' + qz.streak + ' in a row! Amazing!';
+      else title = pick(['Great job!', 'Correct!', 'Awesome!', 'Well done!', 'You rock!']);
+    } else {
+      title = pick(['Good try! Remember it now.', 'Almost! Look at the answer.', "No worries — let's learn it!"]);
+    }
+    const parts = [];
+
+    if (q.type === 'sentence') {
+      const it = q.sentence;
+      const kcls = it.kind === 'past' ? 'w-past' : 'w-pp';
+      const segs = it.en.split('___');
+      const full = esc(segs[0]) + '<b class="' + kcls + '">' + esc(it.form) + '</b>' + esc(segs[1] || '');
+      const say = it.en.replace('___', it.form);
+      let note = it.kind === 'past'
+        ? 'There is a past time word (yesterday / last… / …ago), so we use the <b>past tense</b>.'
+        : '<b>Have / has / had</b> is here, so we use the <b>past participle</b>.';
+      if (isCorrect && qz.kind === 'review') note = '🎓 Correct! It graduated from your Mistake Book!';
+      parts.push('<div class="fb-head"><span class="fb-icon">' + icon + '</span><span class="fb-title">' + title + '</span>' +
+        '<button type="button" class="speak-btn fb-speak" data-say="' + esc(say) + '" aria-label="Play the whole sentence">🔊</button></div>');
+      parts.push('<div class="fb-sentence">' + full + '</div>');
+      if (!isCorrect) {
+        parts.push('<div class="fb-yours">Correct answer: <b class="' + kcls + '">' + esc(it.form) + '</b> (' + (it.kind === 'past' ? 'past tense' : 'past participle') + ')</div>');
+      } else {
+        parts.push('<div class="fb-forms">' + tripletHTML(v) + '</div>');
+      }
+      parts.push('<div class="fb-note">' + note + '</div>');
+    } else {
+      const askName = q.ask === 'past' ? 'past tense' : 'past participle';
+      const kcls = q.ask === 'past' ? 'w-past' : 'w-pp';
+      const primary = correctOf(v, q.ask);
+      let note = '';
+      if (isCorrect && qz.kind === 'review') note = '🎓 Correct! It graduated from your Mistake Book!';
+      if (!isCorrect) note = v.b === 'be' ? '' : 'Remember: the ' + askName + ' of <b>' + esc(v.b) + '</b> is <b class="' + kcls + '">' + esc(primary) + '</b>.';
+      if (isCorrect && q.type === 'typing' && normalizeAns(userAns) !== normalizeAns(primary)) {
+        note = (note ? note + ' ' : '') + "You wrote <b>" + esc(userAns) + "</b> — that's also correct!";
+      }
+      if (v.note) note += (note ? ' ' : '') + '💡 ' + esc(v.note);
+      if (v.altPast || v.altPP) {
+        const alts = [];
+        if (v.altPast) alts.push('past tense <b>' + esc(v.altPast.join(' / ')) + '</b>');
+        if (v.altPP) alts.push('past participle <b>' + esc(v.altPP.join(' / ')) + '</b>');
+        note += (note ? ' ' : '') + 'Also correct: ' + alts.join(', ') + '.';
+      }
+      parts.push('<div class="fb-head"><span class="fb-icon">' + icon + '</span><span class="fb-title">' + title + '</span>' +
+        '<button type="button" class="speak-btn fb-speak" data-say="' + esc(sayForm(v, q.ask)) + '" aria-label="Play the correct form">🔊</button></div>');
+      parts.push('<div class="fb-forms">' + tripletHTML(v) + '</div>');
+      if (!isCorrect && q.type === 'typing') {
+        parts.push('<div class="fb-yours">Your answer: <b class="yours">' + esc(userAns) + '</b></div>');
+      }
+      if (note) parts.push('<div class="fb-note">' + note + '</div>');
+    }
+
+    if (!isCorrect) {
+      const last = qz.index === qz.questions.length - 1;
+      parts.push('<button type="button" class="btn btn-primary fb-next">' + (last ? 'See My Score 🎉' : 'Next →') + '</button>');
+    }
+    return '<div class="feedback ' + cls + '">' + parts.join('') + '</div>';
+  }
+
+  function nextQuestion() {
+    const qz = state.quiz; if (!qz) return;
+    clearTimeout(state.autoTimer);
+    if (qz.index >= qz.questions.length - 1) { finishRound(); return; }
+    qz.index++;
+    renderQuestion();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ========================================================================
+     Score & rewards
+     ======================================================================== */
+  function finishRound() {
+    const qz = state.quiz; if (!qz) return;
+    clearTimeout(state.autoTimer);
+    const total = qz.questions.length;
+    const correct = qz.correctCount;
+    const acc = total ? correct / total : 0;
+    const stars = acc >= 0.9 ? 3 : acc >= 0.7 ? 2 : acc >= 0.5 ? 1 : 0;
+    const isCh = qz.kind === 'challenge';
+    // Normal rounds: accuracy-weighted points + shared daily limit. Challenge: all-or-nothing prize, no daily limit.
+    const pts = isCh
+      ? VQE.settleChallenge(state.saved, { correct: correct, total: total, stars: stars })
+      : VQE.settleRound(state.saved, { base: qz.earnedPoints, correct: correct, total: total, stars: stars, maxStreak: qz.maxStreak });
+    let parts = null;
+    if (isCh) {
+      const wrongQs = qz.wrong;
+      parts = CH_PARTS.map(p => {
+        const qs = qz.questions.filter(q => q.part === p.key);
+        return { key: p.key, short: p.short, total: qs.length, correct: qs.length - wrongQs.filter(w => w.part === p.key).length };
+      }).filter(p => p.total > 0);
+    }
+    saveSaved();
+    state.lastResult = {
+      kind: qz.kind, total: total, correct: correct, stars: stars,
+      wrong: qz.wrong.slice(), graduated: qz.graduated.slice(),
+      points: pts, parts: parts
+    };
+    state.quiz = null;
+    showScreen('result');
+    renderResult();
+    updateHome();
+    if (isCh) { if (acc === 1) { sfx('win'); launchConfetti(); } else sfx('pop'); }
+    else if (stars >= 2) { sfx('win'); launchConfetti(); }
+    else { sfx('pop'); }
+  }
+
+  function wrongItemHTML(v) {
+    return '<div class="wrong-item">' + tripletHTML(v) +
+      '<button type="button" class="speak-btn" data-say="' + esc(sayTriplet(v)) + '" aria-label="Say the three forms of ' + esc(v.b) + '">🔊</button></div>';
+  }
+
+  function renderResult() {
+    const r = state.lastResult;
+    if (!r) { showScreen('home'); return; }
+    const meta = MODE_META[r.kind];
+    const isCh = r.kind === 'challenge';
+    const acc = r.total ? r.correct / r.total : 0;
+    let emoji, title;
+    if (isCh) {
+      if (acc === 1) { emoji = '🏆'; title = 'PERFECT! Challenge Champion!'; }
+      else if (r.total - r.correct <= 2) { emoji = '🌟'; title = 'So close! ' + r.correct + ' / ' + r.total + ' correct'; }
+      else if (acc >= 0.7) { emoji = '💪'; title = 'Good try! ' + r.correct + ' / ' + r.total + ' correct'; }
+      else { emoji = '🌱'; title = 'Keep practising! ' + r.correct + ' / ' + r.total + ' correct'; }
+    }
+    else if (acc === 1) { emoji = '🏆'; title = 'Perfect! All correct!'; }
+    else if (acc >= 0.9) { emoji = '🌟'; title = 'So close! Great job!'; }
+    else if (acc >= 0.7) { emoji = '😄'; title = 'Nice work! Keep it up!'; }
+    else if (acc >= 0.5) { emoji = '💪'; title = 'Good effort! One more round will make it better!'; }
+    else { emoji = '🌱'; title = "Don't give up! Review the cards and try again!"; }
+
+    const seen = new Set();
+    const wrongList = [];
+    r.wrong.forEach(w => { if (!seen.has(w.verb.b)) { seen.add(w.verb.b); wrongList.push(w.verb); } });
+    const graduated = r.graduated || [];
+    const remainingWrong = Object.keys(state.saved.wrong).filter(k => VERB_MAP[k]).length;
+    const subLine = isCh
+      ? '🏆 Challenge Test · Score <b>' + r.correct + ' / ' + r.total + '</b> · all ' + r.total + ' are needed to win the prize'
+      : (meta.icon + ' ' + meta.name + ' · <b>' + r.correct + '</b> / ' + r.total + ' correct');
+
+    let html = '<div class="result-hero">' +
+      '<div class="result-emoji">' + emoji + '</div>' +
+      '<h2 class="result-title">' + title + '</h2>' +
+      '<div class="stars" aria-label="' + r.stars + ' stars">' +
+        [0, 1, 2].map(i => '<span class="star' + (i < r.stars ? ' on' : '') + '" style="animation-delay:' + (0.2 + i * 0.2) + 's">★</span>').join('') +
+      '</div>' +
+      '<p class="result-sub">' + subLine + '</p>' +
+    '</div>' +
+    renderResultPet(r) +
+    pointsBoxHTML(r.points);
+
+    if (isCh && r.parts) {
+      html += '<div class="ch-part-results"><div class="rw-title">🏆 Challenge Test score sheet</div>' + r.parts.map(p =>
+        '<div class="ch-part-row ' + (p.correct === p.total ? 'ok' : 'bad') + '"><span class="ch-part-key">' + p.key + '</span><span class="ch-part-name">' + esc(p.short) + '</span><b>' + p.correct + ' / ' + p.total + '</b></div>').join('') + '</div>';
+    }
+    if (graduated.length) {
+      const gnames = Array.from(new Set(graduated.map(v => v.b)));
+      html += '<div class="graduated">🎓 Graduated from the Mistake Book: <b>' + esc(gnames.join(', ')) + '</b>. Keep it up!</div>';
+    }
+    if (wrongList.length) {
+      html += '<div class="result-wrong">' +
+        '<div class="rw-title">📕 Review these verbs — they are now in your Mistake Book:</div>' +
+        '<div class="wrong-list">' + wrongList.map(wrongItemHTML).join('') + '</div>' +
+      '</div>';
+    }
+    html += '<div class="result-actions">';
+    if (r.kind === 'review') {
+      if (remainingWrong > 0) {
+        html += '<button type="button" class="btn btn-primary" id="btnRetry">🔁 Keep Reviewing (' + remainingWrong + ' left)</button>';
+      } else {
+        html += '<button type="button" class="btn btn-primary" id="btnNew">🎯 Play a New Round</button>';
+      }
+    } else {
+      html += '<button type="button" class="btn btn-primary" id="btnRetry">' + (isCh ? '🏆 Try the Challenge Again' : '🔁 Play Again') + '</button>';
+      if (wrongList.length) html += '<button type="button" class="btn btn-violet" id="btnReviewWrong">📕 Review Mistakes</button>';
+    }
+    html += '<button type="button" class="btn btn-ghost" id="btnMall">🛍️ Points Shop</button>' +
+      '<button type="button" class="btn btn-ghost" id="btnHome">🏠 Home</button></div>';
+
+    const card = $('#resultCard');
+    card.innerHTML = html;
+    const retry = $('#btnRetry');
+    if (retry) retry.addEventListener('click', () => { sfx('click'); startRound(r.kind); });
+    const rev = $('#btnReviewWrong');
+    if (rev) rev.addEventListener('click', () => { sfx('click'); startRound('review'); });
+    const fresh = $('#btnNew');
+    if (fresh) fresh.addEventListener('click', () => { sfx('click'); startRound('choice'); });
+    const mallBtn = $('#btnMall');
+    if (mallBtn) mallBtn.addEventListener('click', () => { sfx('click'); openMall(); });
+    const home = $('#btnHome');
+    if (home) home.addEventListener('click', () => { sfx('click'); goHome(); });
+  }
+
+  function launchConfetti(count) {
+    const layer = $('#confetti');
+    const colors = ['#fb923c', '#8b5cf6', '#22c55e', '#38bdf8', '#f472b6', '#facc15', '#14b8a6'];
+    const confettiTotal = count || 70;
+    for (let i = 0; i < confettiTotal; i++) {
+      const el = document.createElement('i');
+      el.className = 'confetti-piece';
+      el.style.left = (Math.random() * 100) + '%';
+      el.style.background = pick(colors);
+      el.style.width = (6 + Math.random() * 8) + 'px';
+      el.style.height = (10 + Math.random() * 10) + 'px';
+      el.style.animationDelay = (Math.random() * 0.45) + 's';
+      el.style.animationDuration = (1.8 + Math.random() * 1.3) + 's';
+      el.style.setProperty('--rot', (Math.random() * 900 - 450) + 'deg');
+      layer.appendChild(el);
+      setTimeout(() => el.remove(), 3800);
+    }
+  }
+
+  /* ========================================================================
+     Mistake Book
+     ======================================================================== */
+  function wrongKeysSorted() {
+    return Object.keys(state.saved.wrong)
+      .filter(k => VERB_MAP[k])
+      .sort((a, b) => state.saved.wrong[b] - state.saved.wrong[a]);
+  }
+
+  function renderWrong() {
+    const keys = wrongKeysSorted();
+    const body = $('#wrongBody');
+    if (!keys.length) {
+      body.innerHTML = '<div class="empty">' +
+        '<div class="empty-emoji">🎉</div>' +
+        '<h3>Your Mistake Book is empty!</h3>' +
+        '<p>You have not missed any verbs. Awesome! Go and play a round!</p>' +
+        '<div class="empty-actions">' +
+          '<button type="button" class="btn btn-primary" data-go="start-choice">🎯 Play Choose</button>' +
+          '<button type="button" class="btn btn-violet" data-go="start-sentence">🧩 Play Fill In</button>' +
+        '</div></div>';
+      return;
+    }
+    body.innerHTML = '<div class="wrong-toolbar">' +
+        '<span class="wrong-total"><b>' + keys.length + '</b> verbs to review</span>' +
+        '<div class="wrong-actions">' +
+          '<button type="button" class="btn btn-primary" id="btnStartReview">📕 Start Review</button>' +
+          '<button type="button" class="btn btn-ghost btn-danger" id="btnClearWrong">🗑 Clear Mistake Book</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="wrong-list">' + keys.map(k => {
+        const v = VERB_MAP[k];
+        return '<div class="wrong-item">' + tripletHTML(v) +
+          '<div class="wrong-meta"><span class="wrong-times">Missed ' + state.saved.wrong[k] + (state.saved.wrong[k] === 1 ? ' time' : ' times') + '</span>' +
+          '<button type="button" class="speak-btn" data-say="' + esc(sayTriplet(v)) + '" aria-label="Say the three forms of ' + esc(v.b) + '">🔊</button></div>' +
+        '</div>';
+      }).join('') + '</div>';
+
+    $('#btnStartReview').addEventListener('click', () => {
+      sfx('click');
+      if (wrongKeysSorted().length) startRound('review');
+    });
+
+    let armed = false, armTimer = null;
+    const clearBtn = $('#btnClearWrong');
+    clearBtn.addEventListener('click', () => {
+      if (!armed) {
+        armed = true;
+        clearBtn.textContent = 'Click again to clear';
+        clearBtn.classList.add('armed');
+        clearTimeout(armTimer);
+        armTimer = setTimeout(() => {
+          armed = false;
+          clearBtn.textContent = '🗑 Clear Mistake Book';
+          clearBtn.classList.remove('armed');
+        }, 3200);
+        return;
+      }
+      clearTimeout(armTimer);
+      state.saved.wrong = {};
+      saveSaved();
+      sfx('pop');
+      renderWrong();
+      updateHome();
+    });
+  }
+
+  function openWrong() {
+    if (!canLeaveQuiz()) return;
+    closeModal(true);
+    state.quiz = null;
+    clearTimeout(state.autoTimer);
+    renderWrong();
+    showScreen('wrong');
+  }
+
+  /* ========================================================================
+     Points · Pets · Points Shop
+     ======================================================================== */
+  const MALL_TABS = [
+    { key:'pets',    label:'🐾 Pets' },
+    { key:'food',    label:'🍖 Food' },
+    { key:'levelup', label:'⬆️ Level Up' },
+    { key:'toy',     label:'🧸 Toy Wishes' },
+    { key:'travel',  label:'✈️ Dream Trips' },
+    { key:'coupons', label:'🎫 Wish Tickets' }
+  ];
+
+  function canLeaveQuiz() {
+    const qz = state.quiz;
+    if (qz && state.screen === 'quiz') {
+      const done = qz.index + (qz.answered ? 1 : 0);
+      if (done > 0) {
+        if (qz.kind === 'challenge') return window.confirm('Quit this challenge? You will not get the prize. Your answers so far will not be saved.');
+        return window.confirm('Quit this round? Your score for this round will not be saved.');
+      }
+    }
+    return true;
+  }
+
+  function updatePointsUI() {
+    const pts = state.saved.points;
+    const tp = $('#topPoints'); if (tp) tp.textContent = pts;
+    const hp = $('#statPoints'); if (hp) hp.textContent = pts;
+  }
+
+  /* ---------- Toast ---------- */
+  function toast(msg, kind) {
+    const wrap = $('#toastWrap'); if (!wrap) return;
+    wrap.innerHTML = '';
+    const el = document.createElement('div');
+    el.className = 'toast' + (kind === 'bad' ? ' bad' : '');
+    el.textContent = msg;
+    wrap.appendChild(el);
+    setTimeout(() => {
+      el.classList.add('out');
+      setTimeout(() => { try { el.remove(); } catch (e) {} }, 280);
+    }, 2300);
+  }
+
+  /* ---------- Modal ---------- */
+  function openModal(html, meta) {
+    const prev = state.modal;
+    const layer = $('#modalLayer'), body = $('#modalBody'), modal = $('#modalBox');
+    if (!layer || !body || !modal) return;
+    const next = meta || { type: 'info' };
+    // Keep the scroll position when the same modal re-renders (e.g. feeding again); jump to top when a level-up banner appears
+    const same = prev && !layer.hidden && prev.type === next.type && prev.petId === next.petId &&
+      prev.couponId === next.couponId && prev.rewardId === next.rewardId;
+    const keepScroll = (same && html.indexOf('lvup-banner') === -1) ? modal.scrollTop : 0;
+    state.modal = next;
+    body.innerHTML = html;
+    layer.hidden = false;
+    document.body.classList.add('modal-open');
+    try { modal.scrollTop = keepScroll; } catch (e) {}
+    const tw = $('#toastWrap'); if (tw) tw.innerHTML = '';
+    const focusEl = body.querySelector('input') || body.querySelector('[data-autofocus]') || modal;
+    setTimeout(() => {
+      try { focusEl.focus({ preventScroll: true }); } catch (e) { try { focusEl.focus(); } catch (e2) {} }
+    }, 70);
+  }
+  function closeModal(silent) {
+    const layer = $('#modalLayer');
+    if (!layer || layer.hidden) { state.modal = null; return; }
+    layer.hidden = true;
+    document.body.classList.remove('modal-open');
+    state.modal = null;
+    $('#modalBody').innerHTML = '';
+    if (!silent) refreshCurrentScreen();
+  }
+  function refreshCurrentScreen() {
+    if (state.screen === 'mall') renderMall();
+    else if (state.screen === 'pets') renderPets();
+    else if (state.screen === 'home') updateHome();
+  }
+
+  /* ---------- Pet basics ---------- */
+  function expNeed(level) { return 40 + (level - 1) * 20; }        // Lv.1→2: 40 … Lv.9→10: 200
+  function levelCost(level) { return expNeed(level); }            // cost to go up 1 level right away
+
+  function activePetInfo() {
+    const id = state.saved.activePet;
+    if (!id || !PET_MAP[id] || !state.saved.pets[id]) return null;
+    return { id: id, pet: PET_MAP[id], prog: state.saved.pets[id] };
+  }
+
+  function petAvaHTML(pet, level, cls) {
+    const r = RARITY[pet.rarity];
+    const crown = level >= 8 ? '<span class="ava-crown" aria-hidden="true">👑</span>' : '';
+    const spark = (level >= 5 && level < 10) ? '<span class="ava-spark" aria-hidden="true">✨</span>' : '';
+    const star = level >= 10 ? '<span class="ava-star" aria-hidden="true">🌟</span>' : '';
+    const img = PET_IMG[pet.id];
+    const body = img
+      ? '<img class="pet-img" src="' + img + '" alt="" draggable="false">'
+      : '<span class="pet-emoji" aria-hidden="true">' + pet.emoji + '</span>';
+    return '<span class="pet-ava ' + (cls || '') + ' r' + pet.rarity + '" style="--lv:' + level + ';--rc:' + r.color + ';--rb:' + r.bg + '">' +
+      crown + spark + star + body + '</span>';
+  }
+
+  /* ---------- Home: my buddy ---------- */
+  function renderHomePet() {
+    const box = $('#homePetStrip'); if (!box) return;
+    const info = activePetInfo();
+    if (!info) { box.innerHTML = ''; return; }
+    const pet = info.pet, prog = info.prog, id = info.id;
+    const cat = CATEGORIES[pet.cat], rar = RARITY[pet.rarity];
+    const max = prog.level >= MAX_PET_LEVEL;
+    const need = expNeed(prog.level);
+    const pct = max ? 100 : Math.min(100, Math.round(prog.exp / need * 100));
+    const noFood = FOODS.every(f => (state.saved.food[f.id] || 0) <= 0);
+    box.innerHTML = '<div class="pet-strip" style="--cc:' + cat.color + ';--ct:' + cat.tint + ';--rc:' + rar.color + ';--rb:' + rar.bg + '">' +
+      petAvaHTML(pet, prog.level, 'mid') +
+      '<div class="pet-strip-info">' +
+        '<div class="pet-strip-name">' + esc(pet.name) +
+          '<span class="lv-badge">Lv.' + prog.level + '</span>' +
+          '<span class="cat-pill">' + cat.icon + ' ' + cat.name + '</span>' +
+          '<span class="rar-pill">' + rar.name + ' ' + '★'.repeat(pet.rarity) + '</span>' +
+        '</div>' +
+        '<div class="pet-strip-sub">' + (max ? 'Max level! My strongest buddy!' : 'Earn <b>' + (need - prog.exp) + '</b> more XP to reach Lv.' + (prog.level + 1)) +
+          (noFood && !max ? ' · No food in your bag' : '') + '</div>' +
+        '<span class="exp-bar"><span class="exp-fill" style="width:' + pct + '%"></span></span>' +
+        '<span class="exp-text">' + (max ? 'Lv.' + MAX_PET_LEVEL + ' · Max' : 'XP ' + prog.exp + ' / ' + need) + '</span>' +
+      '</div>' +
+      '<div class="pet-strip-actions">' +
+        '<button type="button" class="btn btn-primary btn-sm" data-open-pet="' + id + '">🍖 Feed / Level Up</button>' +
+        '<button type="button" class="btn btn-ghost btn-sm" data-go="go-pets">🐾 Pet Park</button>' +
+      '</div>' +
+    '</div>';
+  }
+
+  /* ---------- Pet Park ---------- */
+  function openPets() {
+    if (!canLeaveQuiz()) return;
+    closeModal(true);
+    state.quiz = null;
+    clearTimeout(state.autoTimer);
+    renderPets();
+    showScreen('pets');
+  }
+
+  function petCardHTML(pet, owned) {
+    const cat = CATEGORIES[pet.cat], rar = RARITY[pet.rarity];
+    const style = '--cc:' + cat.color + ';--ct:' + cat.tint + ';--rc:' + rar.color + ';--rb:' + rar.bg;
+    const meta = '<span class="pet-meta"><span class="cat-pill">' + cat.icon + ' ' + cat.name + '</span>' +
+      '<span class="rar-pill">' + rar.name + ' ' + '★'.repeat(pet.rarity) + '</span></span>';
+    if (owned) {
+      const prog = state.saved.pets[pet.id];
+      const active = state.saved.activePet === pet.id;
+      const max = prog.level >= MAX_PET_LEVEL;
+      const need = expNeed(prog.level);
+      const pct = max ? 100 : Math.min(100, Math.round(prog.exp / need * 100));
+      return '<div class="pet-card owned' + (active ? ' is-active' : '') + '" style="' + style + '">' +
+        '<button type="button" class="pet-card-main" data-open-pet="' + pet.id + '" aria-label="View ' + esc(pet.name) + '">' +
+          petAvaHTML(pet, prog.level, '') +
+          '<span class="pet-name">' + esc(pet.name) + (active ? '<span class="active-tag">⭐ Buddy</span>' : '') + '</span>' +
+          meta +
+          '<span class="lv-badge">Lv.' + prog.level + (max ? ' · Max' : '') + '</span>' +
+          '<span class="exp-bar"><span class="exp-fill" style="width:' + pct + '%"></span></span>' +
+          '<span class="exp-text">' + (max ? 'Max level!' : 'XP ' + prog.exp + ' / ' + need) + '</span>' +
+        '</button>' +
+        '<div class="pet-card-foot">' +
+          '<button type="button" class="btn btn-primary btn-sm" data-open-pet="' + pet.id + '">🍖 Feed/Level Up</button>' +
+          (active ? '' : '<button type="button" class="btn btn-ghost btn-sm" data-set-active="' + pet.id + '">Set as Buddy</button>') +
+        '</div>' +
+      '</div>';
+    }
+    return '<div class="pet-card locked" style="' + style + '">' +
+      '<button type="button" class="pet-card-main" data-open-pet="' + pet.id + '" aria-label="View ' + esc(pet.name) + '">' +
+        petAvaHTML(pet, 1, '') +
+        '<span class="pet-name">' + esc(pet.name) + '</span>' +
+        meta +
+        '<span class="price">💎 ' + pet.price + ' points</span>' +
+        '<span class="pet-locked-note">Not yet</span>' +
+      '</button>' +
+      '<div class="pet-card-foot">' +
+        '<button type="button" class="btn btn-ghost btn-sm" data-go="go-mall" data-mall-tab="pets">🛍️ Get in Shop</button>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function renderPets() {
+    const owned = Object.keys(state.saved.pets).filter(id => PET_MAP[id]);
+    const locked = PETS.filter(p => !state.saved.pets[p.id]);
+    const sum = $('#petSummary');
+    if (sum) sum.textContent = 'Owned ' + owned.length + ' / ' + PETS.length + ' pets';
+    owned.sort((a, b) => ((b === state.saved.activePet) - (a === state.saved.activePet)) || (state.saved.pets[b].level - state.saved.pets[a].level));
+    const grid = $('#ownedPets');
+    if (grid) {
+      grid.innerHTML = owned.length
+        ? owned.map(id => petCardHTML(PET_MAP[id], true)).join('')
+        : '<div class="empty"><div class="empty-emoji">🥚</div><h3>No pets yet</h3><p>Adopt one in the Points Shop!</p></div>';
+    }
+    const lgrid = $('#lockedPets');
+    if (lgrid) {
+      lgrid.innerHTML = locked.length
+        ? locked.map(p => petCardHTML(p, false)).join('')
+        : '<div class="empty"><div class="empty-emoji">🏆</div><h3>You collected every pet!</h3><p>You are a true Pet Master!</p></div>';
+    }
+  }
+
+  function setActivePet(petId) {
+    const pet = PET_MAP[petId];
+    if (!pet || !state.saved.pets[petId]) return;
+    state.saved.activePet = petId;
+    saveSaved();
+    sfx('pop');
+    toast('⭐ ' + pet.name + ' is now your buddy!');
+    updateHome();
+    if (state.screen === 'pets') renderPets();
+    if (state.screen === 'mall') renderMall();
+    if (state.modal && state.modal.type === 'pet' && state.modal.petId === petId) openPetModal(petId);
+  }
+
+  /* ---------- Pet modal (feed / level up / adopt) ---------- */
+  function openPetModal(petId, banner) {
+    const pet = PET_MAP[petId]; if (!pet) return;
+    const owned = !!state.saved.pets[petId];
+    const prog = state.saved.pets[petId];
+    const cat = CATEGORIES[pet.cat], rar = RARITY[pet.rarity];
+    const active = state.saved.activePet === petId;
+    let html = '<div class="pet-modal" style="--cc:' + cat.color + ';--ct:' + cat.tint + ';--rc:' + rar.color + ';--rb:' + rar.bg + '">';
+    if (banner) html += '<div class="lvup-banner">' + banner + '</div>';
+    html += '<div class="pet-hero">' + petAvaHTML(pet, owned ? prog.level : 1, 'big') +
+      '<div class="pet-hero-name">' + esc(pet.name) + '</div>' +
+      '<div class="pet-meta"><span class="cat-pill">' + cat.icon + ' ' + cat.name + '</span>' +
+        '<span class="rar-pill">' + rar.name + ' ' + '★'.repeat(pet.rarity) + '</span>' +
+        (owned ? (active ? '<span class="active-tag">⭐ Buddy</span>' : '<span class="lv-badge">Lv.' + prog.level + '</span>') : '') +
+      '</div>';
+    if (owned) {
+      const max = prog.level >= MAX_PET_LEVEL;
+      const need = expNeed(prog.level);
+      const pct = max ? 100 : Math.min(100, Math.round(prog.exp / need * 100));
+      html += '<div class="pet-hero-lv">Lv.' + prog.level + (max ? ' · Max' : '') + '</div>' +
+        '<span class="exp-bar big"><span class="exp-fill" style="width:' + pct + '%"></span></span>' +
+        '<span class="exp-text">' + (max ? 'Max level! So strong!' : 'XP ' + prog.exp + ' / ' + need) + '</span>';
+    }
+    html += '<p class="pet-desc">' + esc(pet.desc) + '</p></div>';
+
+    if (!owned) {
+      const can = state.saved.points >= pet.price;
+      html += '<div class="pet-sec"><div class="pet-buy-row"><span class="price big">💎 ' + pet.price + ' points</span>' +
+        '<button type="button" class="btn btn-primary" data-buy-pet="' + pet.id + '"' + (can ? '' : ' disabled') + '>' +
+          (can ? 'Adopt this Pet' : 'Need ' + (pet.price - state.saved.points) + ' more points') + '</button></div>' +
+        '<div class="pet-hint">Adopt it and it becomes your buddy! You can feed it, level it up, and it will cheer for you on the home page.</div></div>';
+    } else {
+      if (!active) {
+        html += '<div class="pet-actions"><button type="button" class="btn btn-violet" data-set-active="' + pet.id + '">⭐ Set as My Buddy</button></div>';
+      }
+      const max = prog.level >= MAX_PET_LEVEL;
+      if (!max) {
+        html += '<div class="pet-sec"><div class="pet-sec-title">🍖 Feed (gain XP — fill the bar to level up!)</div><div class="food-list">';
+        FOODS.forEach(f => {
+          const have = state.saved.food[f.id] || 0;
+          html += '<div class="food-row"><span class="food-ico">' + f.icon + '</span>' +
+            '<span class="food-info"><b>' + f.name + '</b><small>+' + f.exp + ' XP · In bag ×' + have + '</small></span>' +
+            '<button type="button" class="btn btn-primary btn-sm" data-feed="' + pet.id + '|' + f.id + '"' + (have > 0 ? '' : ' disabled') + '>Feed</button></div>';
+        });
+        html += '</div><div class="pet-hint">Higher levels need more XP. Out of food? Buy more in the shop, or level up with points.</div>' +
+          '<div style="margin-top:8px"><button type="button" class="btn btn-ghost btn-sm" data-go="go-mall" data-mall-tab="food">🛍️ Buy Food in Shop</button></div></div>';
+        const cost = levelCost(prog.level);
+        const can = state.saved.points >= cost;
+        html += '<div class="pet-sec"><div class="pet-sec-title">⬆️ Level Up Now (no XP needed)</div>' +
+          '<div class="food-row"><span class="food-ico">⬆️</span>' +
+            '<span class="food-info"><b>Lv.' + prog.level + ' → Lv.' + (prog.level + 1) + '</b><small>Spend points to go up 1 level right away. XP for the new level starts from 0.</small></span>' +
+            '<button type="button" class="btn btn-violet btn-sm" data-levelup-pet="' + pet.id + '"' + (can ? '' : ' disabled') + '>💎 ' + cost + '</button>' +
+          '</div>' +
+          (can ? '' : '<div class="pet-hint">You need ' + (cost - state.saved.points) + ' more points. Play rounds or review mistakes to earn points!</div>') +
+        '</div>';
+      } else {
+        html += '<div class="pet-sec"><div class="pet-done">🎉 Max level (Lv.' + MAX_PET_LEVEL + ')! This pet is your strongest buddy!</div></div>';
+      }
+    }
+    html += '</div>';
+    openModal(html, { type:'pet', petId: petId });
+  }
+
+  function feedPet(petId, foodId) {
+    const p = state.saved.pets[petId], pet = PET_MAP[petId], f = FOOD_MAP[foodId];
+    if (!p || !pet || !f) return;
+    if (p.level >= MAX_PET_LEVEL) { toast("It's already at max level!"); return; }
+    if ((state.saved.food[foodId] || 0) <= 0) { toast("You're out of that food. Buy more in the shop!", 'bad'); return; }
+    state.saved.food[foodId] -= 1;
+    p.exp += f.exp;
+    let ups = 0;
+    while (p.level < MAX_PET_LEVEL && p.exp >= expNeed(p.level)) { p.exp -= expNeed(p.level); p.level += 1; ups += 1; }
+    if (p.level >= MAX_PET_LEVEL) p.exp = 0;
+    saveSaved();
+    updateHome();
+    if (state.screen === 'pets') renderPets();
+    if (state.screen === 'mall') renderMall();
+    if (ups > 0) {
+      sfx('win'); launchConfetti(40);
+      openPetModal(petId, '🎉 Level up! ' + esc(pet.name) + ' ate ' + f.icon + ' ' + f.name + ' and reached Lv.' + p.level + (p.level >= MAX_PET_LEVEL ? ' (Max!)' : '') + '!');
+    } else {
+      sfx('pop');
+      openPetModal(petId);
+      toast(pet.name + ' ate ' + f.icon + ' ' + f.name + ': +' + f.exp + ' XP — now at ' + p.exp + ' / ' + expNeed(p.level));
+    }
+  }
+
+  function levelUpWithPoints(petId) {
+    const p = state.saved.pets[petId], pet = PET_MAP[petId];
+    if (!p || !pet) return;
+    if (p.level >= MAX_PET_LEVEL) { toast('Already at max level!'); return; }
+    const cost = levelCost(p.level);
+    if (state.saved.points < cost) { toast('You need ' + (cost - state.saved.points) + ' more points. Play rounds to earn points!', 'bad'); return; }
+    state.saved.points -= cost;
+    p.level += 1;
+    p.exp = 0;
+    saveSaved();
+    sfx('win'); launchConfetti(36);
+    updateHome();
+    if (state.screen === 'pets') renderPets();
+    if (state.screen === 'mall') renderMall();
+    openPetModal(petId, '🎉 Level up! ' + esc(pet.name) + ' reached Lv.' + p.level + (p.level >= MAX_PET_LEVEL ? ' (Max!)' : '') + '!');
+  }
+
+  function buyPet(petId) {
+    const pet = PET_MAP[petId]; if (!pet) return;
+    if (state.saved.pets[petId]) { openPetModal(petId); return; }
+    if (state.saved.points < pet.price) { toast('You need ' + (pet.price - state.saved.points) + ' more points. Play rounds to earn points!', 'bad'); return; }
+    state.saved.points -= pet.price;
+    state.saved.pets[petId] = { level: 1, exp: 0, ownedAt: Date.now() };
+    state.saved.activePet = petId;
+    saveSaved();
+    sfx('win'); launchConfetti();
+    updateHome();
+    if (state.screen === 'pets') renderPets();
+    const cat = CATEGORIES[pet.cat], rar = RARITY[pet.rarity];
+    openModal('<div class="pet-modal" style="--cc:' + cat.color + ';--ct:' + cat.tint + ';--rc:' + rar.color + ';--rb:' + rar.bg + '">' +
+      '<div class="newpet-title">🎉 New Buddy!</div>' +
+      '<div class="pet-hero">' + petAvaHTML(pet, 1, 'big') +
+        '<div class="pet-hero-name">' + esc(pet.name) + '</div>' +
+        '<div class="pet-meta"><span class="cat-pill">' + cat.icon + ' ' + cat.name + '</span>' +
+          '<span class="rar-pill">' + rar.name + ' ' + '★'.repeat(pet.rarity) + '</span>' +
+          '<span class="active-tag">⭐ Now your buddy</span></div>' +
+        '<p class="pet-desc">' + esc(pet.desc) + '</p>' +
+      '</div>' +
+      '<p class="redeem-note" style="text-align:center">Feed it to gain XP and level up — or level it up with points in the shop!</p>' +
+      '<div class="modal-actions">' +
+        '<button type="button" class="btn btn-primary" data-go="go-pets">🐾 See It in Pet Park</button>' +
+        '<button type="button" class="btn btn-ghost" data-close-modal>Keep Shopping</button>' +
+      '</div></div>', { type:'newpet', petId: petId });
+  }
+
+  /* ---------- Points Shop ---------- */
+  function openMall(tab) {
+    if (!canLeaveQuiz()) return;
+    closeModal(true);
+    state.quiz = null;
+    clearTimeout(state.autoTimer);
+    if (tab) state.mallTab = tab;
+    if (!MALL_TABS.some(t => t.key === state.mallTab)) state.mallTab = 'pets';
+    renderMall();
+    showScreen('mall');
+  }
+
+  function mallPetCardHTML(pet) {
+    const cat = CATEGORIES[pet.cat], rar = RARITY[pet.rarity];
+    const owned = !!state.saved.pets[pet.id];
+    const can = state.saved.points >= pet.price;
+    return '<div class="shop-card' + (owned ? ' owned' : '') + '" style="--cc:' + cat.color + ';--ct:' + cat.tint + ';--rc:' + rar.color + ';--rb:' + rar.bg + '">' +
+      '<div class="shop-top">' + petAvaHTML(pet, owned ? state.saved.pets[pet.id].level : 1, 'mini') +
+        '<div style="min-width:0"><div class="shop-name">' + esc(pet.name) + '</div>' +
+        '<div class="shop-meta"><span class="cat-pill">' + cat.name + '</span><span class="rar-pill">' + rar.name + ' ' + '★'.repeat(pet.rarity) + '</span></div></div>' +
+      '</div>' +
+      '<div class="shop-desc">' + esc(pet.desc) + '</div>' +
+      '<div class="shop-foot">' +
+        (owned
+          ? '<span class="owned-tag">✅ Owned' + (state.saved.activePet === pet.id ? ' · Buddy' : '') + '</span>' +
+            '<button type="button" class="btn btn-ghost btn-sm" data-open-pet="' + pet.id + '">View</button>'
+          : '<span class="price">💎 ' + pet.price + ' points</span>' +
+            '<span class="shop-btn-wrap"><button type="button" class="btn btn-primary btn-sm" data-buy-pet="' + pet.id + '"' + (can ? '' : ' disabled') + '>' + (can ? 'Redeem' : 'Not enough') + '</button>' +
+            (can ? '' : '<span class="shop-miss">Need ' + (pet.price - state.saved.points) + ' more</span>') + '</span>') +
+      '</div>' +
+    '</div>';
+  }
+
+  function mallPetsHTML() {
+    return CAT_ORDER.map(cid => {
+      const cat = CATEGORIES[cid];
+      const pets = PETS.filter(p => p.cat === cid);
+      return '<section class="cat-block" style="--cc:' + cat.color + ';--ct:' + cat.tint + '">' +
+        '<div class="cat-head"><span class="cat-ico">' + cat.icon + '</span><span class="cat-name">' + cat.name + '</span>' +
+          '<span class="cat-tagline">' + cat.tagline + '</span></div>' +
+        '<div class="mall-grid">' + pets.map(mallPetCardHTML).join('') + '</div>' +
+      '</section>';
+    }).join('');
+  }
+
+  function mallFoodHTML() {
+    return '<div class="shop-note">💡 Food you buy goes into your bag. Feed it to your pet in Pet Park to add XP — fill the bar to level up!</div>' +
+      '<div class="mall-grid">' + FOODS.map(f => {
+        const have = state.saved.food[f.id] || 0;
+        const can = state.saved.points >= f.price;
+        return '<div class="shop-card" style="--ct:' + f.tint + '">' +
+          '<div class="shop-top"><span class="shop-ico">' + f.icon + '</span><div>' +
+            '<div class="shop-name">' + f.name + '</div>' +
+            '<div class="shop-meta"><span class="exp-pill">+' + f.exp + ' XP</span><span class="have-pill">Bag ×' + have + '</span></div>' +
+          '</div></div>' +
+          '<div class="shop-desc">' + f.desc + '</div>' +
+          '<div class="shop-foot"><span class="price">💎 ' + f.price + ' points</span>' +
+            '<span class="shop-btn-wrap"><button type="button" class="btn btn-primary btn-sm" data-buy-food="' + f.id + '"' + (can ? '' : ' disabled') + '>' + (can ? 'Buy 1' : 'Not enough') + '</button>' +
+            (can ? '' : '<span class="shop-miss">Need ' + (f.price - state.saved.points) + ' more</span>') + '</span></div>' +
+        '</div>';
+      }).join('') + '</div>';
+  }
+
+  function mallLevelupHTML() {
+    const ids = Object.keys(state.saved.pets).filter(id => PET_MAP[id])
+      .sort((a, b) => ((b === state.saved.activePet) - (a === state.saved.activePet)) || (state.saved.pets[b].level - state.saved.pets[a].level));
+    if (!ids.length) return '<div class="empty"><div class="empty-emoji">🥚</div><h3>No pets to level up yet</h3><p>Adopt a pet first!</p></div>';
+    return '<div class="shop-note">💡 Spend points to go up 1 level right away. Feeding food is cheaper, but takes more time!</div>' +
+      '<div class="ticket-list">' + ids.map(id => {
+        const pet = PET_MAP[id], p = state.saved.pets[id], cat = CATEGORIES[pet.cat], rar = RARITY[pet.rarity];
+        const max = p.level >= MAX_PET_LEVEL;
+        const cost = levelCost(p.level);
+        const can = state.saved.points >= cost;
+        return '<div class="levelup-row" style="--cc:' + cat.color + ';--ct:' + cat.tint + ';--rc:' + rar.color + ';--rb:' + rar.bg + '">' +
+          petAvaHTML(pet, p.level, 'mini') +
+          '<div class="levelup-info"><div class="levelup-name">' + esc(pet.name) +
+            '<span class="cat-pill">' + cat.name + '</span><span class="rar-pill">' + rar.name + ' ' + '★'.repeat(pet.rarity) + '</span>' +
+            (state.saved.activePet === id ? '<span class="active-tag">⭐ Buddy</span>' : '') + '</div>' +
+            '<div class="levelup-sub">' + (max ? 'Already max level (Lv.' + MAX_PET_LEVEL + ') — so strong!' : 'Now <b>Lv.' + p.level + '</b> → next level <b>Lv.' + (p.level + 1) + '</b>') + '</div></div>' +
+          (max ? '<span class="owned-tag">🎉 Max</span>'
+               : '<span class="shop-btn-wrap"><button type="button" class="btn btn-violet btn-sm" data-levelup-pet="' + id + '"' + (can ? '' : ' disabled') + '>' + (can ? 'Level Up 💎 ' + cost : 'Not enough') + '</button>' +
+                 (can ? '' : '<span class="shop-miss">Need ' + (cost - state.saved.points) + ' more</span>') + '</span>') +
+        '</div>';
+      }).join('') + '</div>';
+  }
+
+  function mallRewardsHTML(group) {
+    const list = REWARDS.filter(r => r.group === group);
+    const note = group === 'toy'
+      ? '💡 Redeem a wish to get a Wish Ticket. A parent confirms it, and then your wish comes true!'
+      : '💡 Redeem a trip to get a Travel Wish Ticket. Talk with your parents about when to go!';
+    return '<div class="shop-note">' + note + '</div><div class="mall-grid">' + list.map(r => {
+      const can = state.saved.points >= r.cost;
+      return '<div class="shop-card reward-card" style="--ct:' + (group === 'toy' ? '#fef3c7' : '#e0f2fe') + '">' +
+        '<div class="shop-top"><span class="shop-ico">' + r.icon + '</span><div>' +
+          '<div class="shop-name">' + esc(r.name) + '</div>' +
+          '<div class="shop-meta"><span class="reward-pill">' + (group === 'toy' ? '🧸 Toy Wish' : '✈️ Dream Trip') + '</span></div>' +
+        '</div></div>' +
+        '<div class="shop-desc">' + esc(r.desc) + '</div>' +
+        '<div class="shop-foot"><span class="price">💎 ' + r.cost + ' points</span>' +
+          '<span class="shop-btn-wrap"><button type="button" class="btn btn-primary btn-sm" data-redeem="' + r.id + '"' + (can ? '' : ' disabled') + '>' + (can ? 'Redeem' : 'Not enough') + '</button>' +
+          (can ? '' : '<span class="shop-miss">Need ' + (r.cost - state.saved.points) + ' more</span>') + '</span></div>' +
+      '</div>';
+    }).join('') + '</div>';
+  }
+
+  function fmtDay(ts) {
+    if (!ts) return '';
+    const d = new Date(ts);
+    return ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()] + ' ' + d.getDate();
+  }
+  function makeCouponCode() {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let s = '';
+    for (let i = 0; i < 4; i++) s += chars[Math.floor(Math.random() * chars.length)];
+    return 'WISH-' + s;
+  }
+  function ticketHTML(c, withAction) {
+    const r = REWARD_MAP[c.rewardId] || { desc: '' };
+    const done = c.status === 'done';
+    return '<div class="ticket' + (done ? ' done' : '') + '">' +
+      '<span class="ticket-icon" aria-hidden="true">' + c.icon + '</span>' +
+      '<div class="ticket-main">' +
+        '<div class="ticket-name">' + esc(c.name) + '</div>' +
+        '<div class="ticket-desc">' + esc(r.desc || '') + '</div>' +
+        '<div class="ticket-meta"><span class="ticket-status">' + (done ? '✅ Done' : '⏳ Pending') + '</span>' +
+          '<span>Redeemed ' + fmtDay(c.at) + '</span>' +
+          '<span class="ticket-code">' + esc(c.code) + '</span>' +
+          (done && c.doneAt ? '<span>Done ' + fmtDay(c.doneAt) + '</span>' : '') +
+        '</div>' +
+      '</div>' +
+      (withAction && !done ? '<div class="ticket-side"><button type="button" class="btn btn-primary btn-sm" data-fulfill="' + c.id + '">Parent: Confirm Done</button></div>' : '') +
+    '</div>';
+  }
+
+  function mallCouponsHTML() {
+    const list = state.saved.coupons.slice().sort((a, b) => ((a.status === 'done') - (b.status === 'done')) || (b.at - a.at));
+    if (!list.length) {
+      return '<div class="empty"><div class="empty-emoji">🎫</div><h3>No Wish Tickets yet</h3>' +
+        '<p>Redeem a Toy Wish or a Dream Trip and the ticket will show up here for a parent to confirm.</p>' +
+        '<div class="empty-actions">' +
+          '<button type="button" class="btn btn-primary" data-mall-tab="toy">🧸 Toy Wishes</button>' +
+          '<button type="button" class="btn btn-violet" data-mall-tab="travel">✈️ Dream Trips</button>' +
+        '</div></div>';
+    }
+    return '<div class="shop-note">💡 Show a pending Wish Ticket to your parents. They enter the Parent PIN to confirm it is done. Done tickets get a ✅.</div>' +
+      '<div class="ticket-list">' + list.map(c => ticketHTML(c, true)).join('') + '</div>';
+  }
+
+  function renderMall() {
+    const s = state.saved;
+    const mp = $('#mallPoints'); if (mp) mp.textContent = s.points;
+    const me = $('#mallEarned'); if (me) me.textContent = s.pointsEarned;
+    const tabsEl = $('#mallTabs');
+    if (tabsEl) {
+      tabsEl.innerHTML = MALL_TABS.map(t => {
+        let extra = '';
+        if (t.key === 'coupons') extra = '<span class="chip-count">' + s.coupons.length + '</span>';
+        else if (t.key === 'pets') extra = '<span class="chip-count">' + PETS.filter(p => !s.pets[p.id]).length + '</span>';
+        return '<button type="button" class="chip-btn' + (state.mallTab === t.key ? ' active' : '') + '" data-mall-tab="' + t.key + '">' + t.label + extra + '</button>';
+      }).join('');
+    }
+    const body = $('#mallBody'); if (!body) return;
+    const tab = state.mallTab;
+    if (tab === 'pets') body.innerHTML = mallPetsHTML();
+    else if (tab === 'food') body.innerHTML = mallFoodHTML();
+    else if (tab === 'levelup') body.innerHTML = mallLevelupHTML();
+    else if (tab === 'toy' || tab === 'travel') body.innerHTML = mallRewardsHTML(tab);
+    else body.innerHTML = mallCouponsHTML();
+  }
+
+  function buyFood(foodId) {
+    const f = FOOD_MAP[foodId]; if (!f) return;
+    if (state.saved.points < f.price) { toast('You need ' + (f.price - state.saved.points) + ' more points. Play rounds to earn points!', 'bad'); return; }
+    state.saved.points -= f.price;
+    state.saved.food[foodId] = Math.min((state.saved.food[foodId] || 0) + 1, 999);
+    saveSaved();
+    sfx('pop');
+    toast(f.icon + ' ' + f.name + ' +1! You now have ×' + state.saved.food[foodId] + ' in your bag.');
+    updateHome();
+    renderMall();
+  }
+
+  /* ---------- Toy Wishes / Dream Trips: Parent PIN ---------- */
+  function pinFail(input, errEl, msg) {
+    if (errEl) errEl.textContent = msg;
+    if (input) {
+      input.classList.remove('shake'); void input.offsetWidth; input.classList.add('shake');
+      try { input.focus(); input.select(); } catch (e) {}
+    }
+    sfx('wrong');
+  }
+
+  function openRedeemModal(rewardId) {
+    const r = REWARD_MAP[rewardId]; if (!r) return;
+    if (state.saved.points < r.cost) { toast('You need ' + (r.cost - state.saved.points) + ' more points. Play rounds to earn points!', 'bad'); return; }
+    const after = state.saved.points - r.cost;
+    openModal('<div class="redeem-modal">' +
+      '<div class="redeem-icon" aria-hidden="true">' + r.icon + '</div>' +
+      '<h3 class="modal-title" id="modalTitle">Redeem “' + esc(r.name) + '”</h3>' +
+      '<div class="redeem-cost">Costs <b>💎 ' + r.cost + '</b> · You will have <b>💎 ' + after + '</b> left</div>' +
+      '<p class="redeem-desc">' + esc(r.desc) + '</p>' +
+      '<p class="redeem-note">This is a real-world wish, so a parent needs to confirm it! You will get a Wish Ticket — show it to your parents.</p>' +
+      '<form id="pinForm" class="pin-form" autocomplete="off">' +
+        '<label class="pin-label" for="pinInput">Parent PIN (4 digits)</label>' +
+        '<input class="pin-input" id="pinInput" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off" aria-label="Parent PIN">' +
+        '<div class="pin-error" id="pinError" role="alert"></div>' +
+        '<div class="modal-actions">' +
+          '<button type="button" class="btn btn-ghost" data-close-modal>Not Now</button>' +
+          '<button type="submit" class="btn btn-primary">Redeem 💎 ' + r.cost + '</button>' +
+        '</div>' +
+      '</form>' +
+    '</div>', { type:'redeem', rewardId: rewardId });
+  }
+
+  function submitPinForm() {
+    const m = state.modal; if (!m) return;
+    const input = $('#pinInput'), err = $('#pinError');
+    if (!input) return;
+    const val = (input.value || '').trim();
+    if (val !== state.saved.parentPin) {
+      pinFail(input, err, 'Wrong PIN. Please ask a parent to enter it!');
+      return;
+    }
+    if (m.type === 'redeem') performRedeem(m.rewardId);
+    else if (m.type === 'fulfill') performFulfill(m.couponId);
+  }
+
+  function performRedeem(rewardId) {
+    const r = REWARD_MAP[rewardId]; if (!r) return;
+    if (state.saved.points < r.cost) {
+      toast('You need ' + (r.cost - state.saved.points) + ' more points. Play rounds to earn points!', 'bad');
+      closeModal();
+      return;
+    }
+    state.saved.points -= r.cost;
+    const coupon = {
+      id: 'c' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+      rewardId: r.id, name: r.name, icon: r.icon, cost: r.cost,
+      code: makeCouponCode(), at: Date.now(), status: 'pending', doneAt: 0
+    };
+    state.saved.coupons.unshift(coupon);
+    saveSaved();
+    sfx('win'); launchConfetti();
+    updateHome();
+    openModal('<div class="redeem-modal">' +
+      '<div class="newpet-title">🎉 Redeemed!</div>' +
+      ticketHTML(coupon, false) +
+      '<p class="redeem-note">Show this Wish Ticket to your parents — they will help make it come true!</p>' +
+      '<div class="modal-actions">' +
+        '<button type="button" class="btn btn-primary" data-go="go-mall" data-mall-tab="coupons">🎫 My Wish Tickets</button>' +
+        '<button type="button" class="btn btn-ghost" data-close-modal>Keep Shopping</button>' +
+      '</div>' +
+    '</div>', { type:'coupon', couponId: coupon.id });
+  }
+
+  function openFulfillModal(couponId) {
+    const c = state.saved.coupons.find(x => x.id === couponId);
+    if (!c || c.status === 'done') return;
+    openModal('<div class="redeem-modal">' +
+      '<div class="redeem-icon" aria-hidden="true">🎫</div>' +
+      '<h3 class="modal-title" id="modalTitle">Confirm “' + esc(c.name) + '” Is Done</h3>' +
+      '<p class="redeem-desc">Parents: has this wish been fulfilled for your child? Confirming marks the ticket as Done.</p>' +
+      '<form id="pinForm" class="pin-form" autocomplete="off">' +
+        '<label class="pin-label" for="pinInput">Parent PIN (4 digits)</label>' +
+        '<input class="pin-input" id="pinInput" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off" aria-label="Parent PIN">' +
+        '<div class="pin-error" id="pinError" role="alert"></div>' +
+        '<div class="modal-actions">' +
+          '<button type="button" class="btn btn-ghost" data-close-modal>Not Yet</button>' +
+          '<button type="submit" class="btn btn-primary">Confirm Done ✅</button>' +
+        '</div>' +
+      '</form>' +
+    '</div>', { type:'fulfill', couponId: couponId });
+  }
+
+  function performFulfill(couponId) {
+    const c = state.saved.coupons.find(x => x.id === couponId);
+    if (!c || c.status === 'done') return;
+    c.status = 'done';
+    c.doneAt = Date.now();
+    saveSaved();
+    sfx('win'); launchConfetti();
+    openModal('<div class="redeem-modal">' +
+      '<div class="newpet-title">🎉 Wish Fulfilled!</div>' +
+      ticketHTML(c, false) +
+      '<p class="redeem-note">We hope your child loves this reward — earned by their own hard work!</p>' +
+      '<div class="modal-actions"><button type="button" class="btn btn-primary" data-close-modal data-autofocus>Yay!</button></div>' +
+    '</div>', { type:'coupon', couponId: couponId });
+  }
+
+  /* ---------- Parent Settings: change PIN ---------- */
+  function openParentModal() {
+    const pts = state.saved.points;
+    openModal('<div class="redeem-modal">' +
+      '<div class="redeem-icon" aria-hidden="true">⚙️</div>' +
+      '<h3 class="modal-title" id="modalTitle">Parent Settings</h3>' +
+      '<p class="redeem-note">For parents only. The Parent PIN is needed to redeem Toy Wishes and Dream Trips, to confirm that a wish is done, and to change points or the PIN. It is stored only in this browser on this device.</p>' +
+      '<div class="parent-sec">' +
+        '<div class="parent-sec-title">💎 Set Points</div>' +
+        '<div class="parent-cur">Current balance: <b>💎 <span id="ppCurrent">' + pts + '</span> points</b></div>' +
+        '<div class="pp-quick">' +
+          '<button type="button" class="btn btn-ghost btn-sm" data-pp-add="100">+100</button>' +
+          '<button type="button" class="btn btn-ghost btn-sm" data-pp-add="500">+500</button>' +
+          '<button type="button" class="btn btn-ghost btn-sm" data-pp-add="1000">+1000</button>' +
+          '<button type="button" class="btn btn-ghost btn-sm" data-pp-add="-100">−100</button>' +
+        '</div>' +
+        '<form id="pointsForm" class="pin-form" autocomplete="off">' +
+          '<label class="pin-label" for="ppInput">New balance (0–999999)</label>' +
+          '<input class="pin-input pp-num" id="ppInput" type="number" inputmode="numeric" min="0" max="999999" step="1" value="' + pts + '">' +
+          '<label class="pin-label" for="ppPin" style="margin-top:10px">Current PIN (4 digits)</label>' +
+          '<input class="pin-input" id="ppPin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off">' +
+          '<div class="pin-error" id="ppError" role="alert"></div>' +
+          '<div class="modal-actions"><button type="submit" class="btn btn-primary">Save Points</button></div>' +
+        '</form>' +
+      '</div>' +
+      '<div class="parent-sec">' +
+        '<div class="parent-sec-title">🔑 Change Parent PIN</div>' +
+        '<form id="pinChangeForm" class="pin-form" autocomplete="off">' +
+          '<label class="pin-label" for="pinOld">Current PIN</label>' +
+          '<input class="pin-input" id="pinOld" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off">' +
+          '<label class="pin-label" for="pinNew" style="margin-top:10px">New PIN (4 digits)</label>' +
+          '<input class="pin-input" id="pinNew" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off">' +
+          '<label class="pin-label" for="pinNew2" style="margin-top:10px">Repeat New PIN</label>' +
+          '<input class="pin-input" id="pinNew2" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off">' +
+          '<div class="pin-error" id="pinError" role="alert"></div>' +
+          '<div class="modal-actions">' +
+            '<button type="button" class="btn btn-ghost" data-close-modal>Cancel</button>' +
+            '<button type="submit" class="btn btn-primary">Save New PIN</button>' +
+          '</div>' +
+        '</form>' +
+      '</div>' +
+    '</div>', { type:'parent' });
+  }
+
+  function submitPointsForm() {
+    const numEl = $('#ppInput'), pinEl = $('#ppPin'), err = $('#ppError');
+    if (!numEl || !pinEl) return;
+    const raw = String(numEl.value == null ? '' : numEl.value).trim();
+    const n = Number(raw);
+    if (raw === '' || !Number.isFinite(n) || Math.floor(n) !== n || n < 0 || n > 999999) {
+      pinFail(numEl, err, 'Points must be a whole number from 0 to 999999.');
+      return;
+    }
+    if ((pinEl.value || '').trim() !== state.saved.parentPin) {
+      pinFail(pinEl, err, 'Current PIN is wrong. Try again.');
+      return;
+    }
+    const oldPts = state.saved.points;
+    state.saved.points = n;
+    if (n > oldPts) state.saved.pointsEarned += (n - oldPts);
+    else state.saved.pointsEarned = Math.max(n, state.saved.pointsEarned - (oldPts - n));
+    saveSaved();
+    sfx('win');
+    updateHome();
+    if (state.screen === 'mall') renderMall();
+    let extra = '';
+    if (n > oldPts) extra = ' Added ' + (n - oldPts) + ' points.';
+    else if (n < oldPts) extra = ' Took away ' + (oldPts - n) + ' points.';
+    openModal('<div class="redeem-modal">' +
+      '<div class="redeem-icon" aria-hidden="true">✅</div>' +
+      '<h3 class="modal-title" id="modalTitle">Points Saved</h3>' +
+      '<p class="redeem-desc">The new balance is <b>💎 ' + n + ' points</b>.' + extra + '</p>' +
+      '<div class="modal-actions"><button type="button" class="btn btn-primary" data-close-modal data-autofocus>OK</button></div>' +
+    '</div>', { type:'info' });
+  }
+
+  function submitPinChange() {
+    const oldEl = $('#pinOld'), n1El = $('#pinNew'), n2El = $('#pinNew2'), err = $('#pinError');
+    if (!oldEl || !n1El || !n2El) return;
+    const oldV = (oldEl.value || '').trim(), n1 = (n1El.value || '').trim(), n2 = (n2El.value || '').trim();
+    if (oldV !== state.saved.parentPin) { pinFail(oldEl, err, 'Current PIN is wrong. Try again.'); return; }
+    if (!/^\d{4}$/.test(n1)) { pinFail(n1El, err, 'The new PIN must be 4 digits.'); return; }
+    if (n1 !== n2) { pinFail(n2El, err, 'The two new PINs do not match.'); return; }
+    state.saved.parentPin = n1;
+    saveSaved();
+    sfx('win');
+    openModal('<div class="redeem-modal">' +
+      '<div class="redeem-icon" aria-hidden="true">✅</div>' +
+      '<h3 class="modal-title" id="modalTitle">Parent PIN Updated</h3>' +
+      '<p class="redeem-desc">The new PIN is saved. Do not forget it!</p>' +
+      '<div class="modal-actions"><button type="button" class="btn btn-primary" data-close-modal data-autofocus>OK</button></div>' +
+    '</div>', { type:'info' });
+  }
+
+  /* ---------- Answer points & result page ---------- */
+  function showPtsFloat(gain) {
+    const meta = $('.quiz-meta'); if (!meta) return;
+    const el = document.createElement('span');
+    el.className = 'pts-float';
+    el.textContent = '+' + gain + ' 💎';
+    meta.appendChild(el);
+    setTimeout(() => { try { el.remove(); } catch (e) {} }, 1000);
+  }
+
+  function renderResultPet(r) {
+    const info = activePetInfo(); if (!info) return '';
+    const pet = info.pet, prog = info.prog;
+    const acc = r.total ? r.correct / r.total : 0;
+    let line;
+    if (r.kind === 'challenge') {
+      if (acc === 1) line = 'A perfect challenge! You are my champion!';
+      else line = "So close! A challenge needs every answer right. Let's check the misses and try again!";
+    }
+    else if (acc === 1) line = 'A perfect score! You are my hero!';
+    else if (acc >= 0.7) line = 'Awesome! We earned points — keep going!';
+    else if (acc >= 0.5) line = "Not bad! Let's go for three stars next time!";
+    else line = "Don't worry — let's try again together. We've got this!";
+    return '<div class="result-pet">' + petAvaHTML(pet, prog.level, 'mid') +
+      '<div class="result-pet-bubble"><b>' + esc(pet.name) + '</b><span>' + line + '</span></div></div>';
+  }
+
+  function challengeBoxHTML(p) {
+    const base = p.basePrize || 50;
+    let rows = '';
+    if (p.perfect) {
+      const extra = Math.max(0, p.reward - base);
+      rows += '<div class="rp-row good"><span>🏆 All ' + p.total + ' correct — challenge prize</span><span>+' + base + '</span></div>';
+      if (extra > 0) rows += '<div class="rp-row good"><span>🔥 Perfect streak ×' + p.streak + ' bonus</span><span>+' + extra + '</span></div>';
+    } else {
+      rows += '<div class="rp-row warn"><span>🏆 Prize needs all ' + p.total + ' correct (you got ' + p.correct + ' / ' + p.total + ')</span><span>+0</span></div>';
+    }
+    let note = '';
+    if (p.perfect) {
+      note += '<div class="rp-note good">Challenge prizes do not count toward the ' + p.dailyCap + '-point daily practice limit!</div>';
+      if (p.nextReward > p.reward) note += '<div class="rp-note">Next perfect challenge in a row: <b>+' + p.nextReward + '</b>! Keep the streak going!</div>';
+      else note += '<div class="rp-note">Top prize reached! Each perfect challenge now pays <b>+' + p.nextReward + '</b>.</div>';
+    } else {
+      note += '<div class="rp-note bad">No prize this time — the challenge prize needs ALL ' + p.total + ' answers correct. Check the ones you missed and try again!</div>';
+      if (p.prevStreak > 0) note += '<div class="rp-note warn">Your perfect streak of ' + p.prevStreak + ' ended, so the next perfect challenge starts again at +' + base + '.</div>';
+    }
+    return '<div class="result-points challenge">' +
+      '<div class="rp-head"><span>💎 Challenge prize</span><b>+' + p.gain + '</b></div>' +
+      '<div class="rp-rows">' + rows + '</div>' + note +
+      '<div class="rp-foot">You now have <b>💎 ' + p.balance + '</b> points · Today\'s practice: ' + p.dailyEarned + ' / ' + p.dailyCap + ' (challenge prize not counted)</div>' +
+    '</div>';
+  }
+
+  function pointsBoxHTML(p) {
+    if (!p) return '';
+    if (p.challenge) return challengeBoxHTML(p);
+    const pct = Math.round((p.acc || 0) * 100);
+    const multTxt = p.mult === 0 ? '× 0' : '× ' + p.mult;
+    let rows = '';
+    rows += '<div class="rp-row' + (p.mult < 1 ? ' warn' : '') + '"><span>Correct answers · accuracy ' + pct + '% ' + multTxt + '</span><span>+' + p.baseAdj + '</span></div>';
+    rows += '<div class="rp-row"><span>⭐ Star bonus</span><span>+' + p.starBonus + '</span></div>';
+    if (p.perfectBonus) rows += '<div class="rp-row"><span>🎯 Perfect bonus</span><span>+' + p.perfectBonus + '</span></div>';
+    if (p.streakBonus) rows += '<div class="rp-row"><span>🔥 Streak bonus</span><span>+' + p.streakBonus + '</span></div>';
+    if (p.capped > 0) rows += '<div class="rp-row warn"><span>Daily limit · ' + p.dailyCap + ' points a day</span><span>−' + p.capped + '</span></div>';
+    let note = '';
+    if (p.mult === 0) note += '<div class="rp-note bad">Accuracy under 60%: no points this round. Slow down and check each answer!</div>';
+    if (p.capped > 0 || (p.capReached && p.dailyEarnedBefore < p.dailyCap)) note += '<div class="rp-note warn">You have reached today\'s limit of ' + p.dailyCap + ' points. Practice still counts for stars — points start again tomorrow!</div>';
+    return '<div class="result-points">' +
+      '<div class="rp-head"><span>💎 Points earned this round</span><b>+' + p.gain + '</b></div>' +
+      '<div class="rp-rows">' + rows + '</div>' + note +
+      '<div class="rp-foot">You now have <b>💎 ' + p.balance + '</b> points · Today: ' + p.dailyEarned + ' / ' + p.dailyCap + '</div>' +
+    '</div>';
+  }
+
+  /* ---------- Welcome gift ---------- */
+  function grantWelcomeGiftIfNeeded() {
+    const s = state.saved;
+    if (s.gifted) return false;
+    s.gifted = true;
+    if (!s.pets[STARTER_PET_ID]) s.pets[STARTER_PET_ID] = { level: 1, exp: 0, ownedAt: Date.now() };
+    if (!s.activePet || !s.pets[s.activePet]) s.activePet = STARTER_PET_ID;
+    s.food.cookie = Math.min((s.food.cookie || 0) + 2, 999);
+    s.points += 30;
+    s.pointsEarned += 30;
+    saveSaved();
+    return true;
+  }
+
+  function openGiftModal() {
+    const pet = PET_MAP[STARTER_PET_ID], cat = CATEGORIES[pet.cat], rar = RARITY[pet.rarity];
+    openModal('<div class="pet-modal" style="--cc:' + cat.color + ';--ct:' + cat.tint + ';--rc:' + rar.color + ';--rb:' + rar.bg + '">' +
+      '<div class="newpet-title">🎁 Welcome Gift!</div>' +
+      '<div class="pet-hero">' + petAvaHTML(pet, 1, 'big') +
+        '<div class="pet-hero-name">' + esc(pet.name) + '</div>' +
+        '<div class="pet-meta"><span class="cat-pill">' + cat.icon + ' ' + cat.name + '</span>' +
+          '<span class="rar-pill">' + rar.name + ' ' + '★'.repeat(pet.rarity) + '</span>' +
+          '<span class="active-tag">⭐ Your First Pet</span></div>' +
+        '<p class="pet-desc">' + esc(pet.desc) + '</p>' +
+      '</div>' +
+      '<div class="gift-items"><span>💎 30 Points</span><span>🍪 Energy Cookie ×2</span></div>' +
+      '<p class="redeem-note">Answer questions to earn points: feed your pet, level it up, adopt new buddies — or trade points for real toys and trips!</p>' +
+      '<div class="modal-actions"><button type="button" class="btn btn-primary" data-close-modal data-autofocus>Awesome — Let\'s Go!</button></div>' +
+    '</div>', { type:'gift' });
+  }
+
+  /* ========================================================================
+     Top bar & global events
+     ======================================================================== */
+  function updateSoundBtn() {
+    const btn = $('#soundToggle');
+    const ico = $('.sound-ico', btn), txt = $('.sound-text', btn);
+    if (state.saved.soundOn) {
+      if (ico) ico.textContent = '🔊';
+      if (txt) txt.textContent = 'Sound on';
+      btn.classList.add('on');
+      btn.setAttribute('aria-pressed', 'true');
+    } else {
+      if (ico) ico.textContent = '🔇';
+      if (txt) txt.textContent = 'Sound off';
+      btn.classList.remove('on');
+      btn.setAttribute('aria-pressed', 'false');
+    }
+  }
+  function toggleSound() {
+    state.saved.soundOn = !state.saved.soundOn;
+    saveSaved();
+    updateSoundBtn();
+    if (state.saved.soundOn) { getAudioCtx(); sfx('pop'); }
+    else if (canSpeak) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+  }
+
+  function init() {
+    $('#brandBtn').addEventListener('click', goHome);
+    $('#soundToggle').addEventListener('click', toggleSound);
+    $$('.js-home').forEach(btn => btn.addEventListener('click', () => { sfx('click'); goHome(); }));
+    $('#quizExit').addEventListener('click', () => { sfx('click'); goHome(); });
+
+    // Global click delegation: navigation, closing modals, pet / shop actions, speech (many buttons are generated dynamically)
+    document.addEventListener('click', (e) => {
+      const target = e.target instanceof Element ? e.target : null;
+      if (!target) return;
+
+      // 1) Navigation buttons (mode cards, buttons inside modals, etc.)
+      const go = target.closest('[data-go]');
+      if (go) {
+        const act = go.dataset.go;
+        if (go.dataset.mallTab) state.mallTab = go.dataset.mallTab;
+        if (act === 'go-learn') { sfx('click'); openLearn(); }
+        else if (act === 'go-wrong') { sfx('click'); openWrong(); }
+        else if (act === 'go-pets') { sfx('click'); openPets(); }
+        else if (act === 'go-mall') { sfx('click'); openMall(go.dataset.mallTab || null); }
+        else if (act === 'start-choice') { sfx('click'); closeModal(true); startRound('choice'); }
+        else if (act === 'start-typing') { sfx('click'); closeModal(true); startRound('typing'); }
+        else if (act === 'start-sentence') { sfx('click'); closeModal(true); startRound('sentence'); }
+        else if (act === 'start-challenge') { sfx('click'); closeModal(true); startRound('challenge'); }
+        else if (act === 'start-review') { sfx('click'); closeModal(true); startRound('review'); }
+        return;
+      }
+
+      // 2) Close modal
+      if (target.closest('[data-close-modal]')) { sfx('click'); closeModal(); return; }
+
+      // 3) Shop tabs
+      const mt = target.closest('[data-mall-tab]');
+      if (mt && state.screen === 'mall') { sfx('click'); state.mallTab = mt.dataset.mallTab; renderMall(); return; }
+
+      // 4) Pet & shop actions
+      const openPet = target.closest('[data-open-pet]');
+      if (openPet) { sfx('click'); openPetModal(openPet.dataset.openPet); return; }
+      const setAct = target.closest('[data-set-active]');
+      if (setAct) { setActivePet(setAct.dataset.setActive); return; }
+      const feed = target.closest('[data-feed]');
+      if (feed) { const parts = feed.dataset.feed.split('|'); feedPet(parts[0], parts[1]); return; }
+      const lvBtn = target.closest('[data-levelup-pet]');
+      if (lvBtn) { levelUpWithPoints(lvBtn.dataset.levelupPet); return; }
+      const buyP = target.closest('[data-buy-pet]');
+      if (buyP) { buyPet(buyP.dataset.buyPet); return; }
+      const buyF = target.closest('[data-buy-food]');
+      if (buyF) { buyFood(buyF.dataset.buyFood); return; }
+      const red = target.closest('[data-redeem]');
+      if (red) { sfx('click'); openRedeemModal(red.dataset.redeem); return; }
+      const ful = target.closest('[data-fulfill]');
+      if (ful) { sfx('click'); openFulfillModal(ful.dataset.fulfill); return; }
+      const ppAdd = target.closest('[data-pp-add]');
+      if (ppAdd) {
+        const ppInput = $('#ppInput');
+        if (ppInput) {
+          let cur = parseInt(ppInput.value, 10);
+          if (!Number.isFinite(cur)) cur = 0;
+          cur = Math.max(0, Math.min(999999, cur + parseInt(ppAdd.dataset.ppAdd, 10)));
+          ppInput.value = cur;
+          sfx('click');
+        }
+        return;
+      }
+      if (target.closest('[data-parent-settings]')) { sfx('click'); openParentModal(); return; }
+
+      // 5) Speech buttons
+      const sp = target.closest('.speak-btn');
+      if (sp) {
+        e.preventDefault();
+        speak(sp.dataset.say || '');
+      }
+    });
+
+    // Forms inside modals: Parent PIN / change Parent PIN
+    document.addEventListener('submit', (e) => {
+      const form = e.target;
+      if (!(form instanceof HTMLFormElement)) return;
+      if (form.id === 'pinForm') { e.preventDefault(); submitPinForm(); }
+      else if (form.id === 'pinChangeForm') { e.preventDefault(); submitPinChange(); }
+      else if (form.id === 'pointsForm') { e.preventDefault(); submitPointsForm(); }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && state.modal) closeModal();
+    });
+
+    // Learn: search box
+    const search = $('#learnSearch');
+    search.addEventListener('input', () => {
+      state.learnQuery = search.value || '';
+      renderLearnGrid();
+    });
+
+    const gifted = grantWelcomeGiftIfNeeded();
+    saveSaved(); // write the cleaned / repaired save back to local storage
+    updateSoundBtn();
+    updateHome();
+    showScreen('home');
+    if (gifted) { sfx('pop'); openGiftModal(); }
+  }
+
+  init();
+})();
+</script>
+<noscript><p style="text-align:center;padding:24px;font-weight:700">This page needs JavaScript to work.</p></noscript>
+</body>
+</html>

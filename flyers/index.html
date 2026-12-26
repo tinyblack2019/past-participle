@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e0f2fe">
+<title>Flyers Words · Verb Quest</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Ctext%20y%3D%27.9em%27%20font-size%3D%2790%27%3E%F0%9F%A6%8A%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="stylesheet" href="../shared/game.css">
+<link rel="stylesheet" href="../shared/vocab.css">
+</head>
+<body>
+<div class="bg-decor" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <button type="button" class="brand" id="vqBrand" aria-label="Back to module home">
+      <span class="brand-logo" aria-hidden="true" id="vqBrandLogo">📚</span>
+      <span class="brand-text">
+        <span class="brand-title" id="vqBrandTitle">Vocabulary Words</span>
+        <span class="brand-sub" id="vqBrandSub">PU4 · Word Quest</span>
+      </span>
+    </button>
+    <div class="topbar-right">
+      <a class="hub-link" href="../index.html" aria-label="Back to hub: all modules" title="All modules"><span aria-hidden="true">🏠</span><span class="hub-text"> Hub</span></a>
+      <button type="button" class="points-pill" data-vq-open-mall aria-label="Open Points Shop">💎 <b data-vq-points>0</b><span class="points-pill-label">Points</span></button>
+      <button type="button" class="sound-toggle" id="vqSoundToggle" data-vq-sound aria-pressed="true" aria-label="Sound on or off"><span class="sound-ico">🔊</span><span class="sound-text">Sound on</span></button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="vqApp">
+
+  <!-- ==================== Home ==================== -->
+  <section class="screen active" id="vc-screen-home">
+    <div class="hero">
+      <div class="hero-text">
+        <span class="hero-badge" id="vcHeroBadge">✨ Cambridge English</span>
+        <h1 class="hero-title" id="vcHeroTitle">Vocabulary<br><span class="grad-text">Word Quest</span></h1>
+        <p class="hero-desc" id="vcHeroDesc">Sound, simple English definitions, example sentences and quizzes. Every accurate answer earns points for your pets!</p>
+        <div class="hero-stats">
+          <span class="stat-chip">💎 Points <b data-vq-points>0</b></span>
+          <span class="stat-chip">📅 Today's points <b data-vq-daily>0 / 150</b></span>
+          <span class="stat-chip">⭐ Stars <b id="vcStatStars">0</b></span>
+          <span class="stat-chip">✅ Correct <b id="vcStatCorrect">0</b></span>
+        </div>
+      </div>
+      <div class="hero-side">
+        <div class="mascot-bubble">Hi! Let's learn words!</div>
+        <img class="vc-hero-pet" id="vcHeroPet" alt="">
+        <div class="mascot-pill" id="vcHeroExample">butterfly  /ˈbʌtəflaɪ/</div>
+        <div class="vc-legend-note">Word · sound · meaning · example</div>
+      </div>
+    </div>
+
+    <div id="vcHomePetStrip"></div>
+
+    <div class="section-head">
+      <h2>Choose a Mission</h2>
+      <p id="vcHomeSub">New here? Start with Learn Words!</p>
+    </div>
+
+    <div class="mode-grid">
+      <button type="button" class="mode-card m-learn" data-go="go-learn">
+        <span class="mode-icon" aria-hidden="true">📖</span>
+        <span class="mode-info">
+          <span class="mode-name">Learn Words</span>
+          <span class="mode-desc">Word cards with sound, meaning and an example sentence. Tick “I know this word” as you learn!</span>
+        </span>
+        <span class="mode-go">Open</span>
+      </button>
+      <button type="button" class="mode-card m-daily" data-go="go-daily">
+        <span class="mode-icon" aria-hidden="true">📅</span>
+        <span class="mode-info">
+          <span class="mode-name">Daily 20 <span class="mode-tag" id="vcDailyTag">0 / 20 today</span></span>
+          <span class="mode-desc">Learn 20 new words today, one card at a time. Words you finish are marked “✓ Learned” in the full word list automatically!</span>
+        </span>
+        <span class="mode-go">Start</span>
+      </button>
+      <button type="button" class="mode-card m-meaning" data-go="start-meaning">
+        <span class="mode-icon" aria-hidden="true">🔎</span>
+        <span class="mode-info">
+          <span class="mode-name">Find the Meaning <span class="mode-tag">10 questions</span></span>
+          <span class="mode-desc">Read a word and pick the right English definition.</span>
+        </span>
+        <span class="mode-go">Start</span>
+      </button>
+      <button type="button" class="mode-card m-word" data-go="start-word">
+        <span class="mode-icon" aria-hidden="true">🧠</span>
+        <span class="mode-info">
+          <span class="mode-name">Find the Word <span class="mode-tag">10 questions</span></span>
+          <span class="mode-desc">Read the definition and the example, then pick the right word.</span>
+        </span>
+        <span class="mode-go">Start</span>
+      </button>
+      <button type="button" class="mode-card m-spell" data-go="start-spell">
+        <span class="mode-icon" aria-hidden="true">✏️</span>
+        <span class="mode-info">
+          <span class="mode-name">Spell It <span class="mode-tag">10 questions</span></span>
+          <span class="mode-desc">Read the definition, hear the word and spell it. First-letter hint included!</span>
+        </span>
+        <span class="mode-go">Start</span>
+      </button>
+      <button type="button" class="mode-card m-write" data-go="start-write">
+        <span class="mode-icon" aria-hidden="true">🖊️</span>
+        <span class="mode-info">
+          <span class="mode-name">Write It <span class="mode-tag">10 questions</span></span>
+          <span class="mode-desc">Look and read: choose the correct word from the word box and write it. Spelling practice with a word bank!</span>
+        </span>
+        <span class="mode-go">Start</span>
+      </button>
+      <button type="button" class="mode-card m-pick" data-go="start-pick">
+        <span class="mode-icon" aria-hidden="true">👀</span>
+        <span class="mode-info">
+          <span class="mode-name">Pick One <span class="mode-tag">10 questions</span></span>
+          <span class="mode-desc">Read the sentence and circle (tap) the correct word from two choices.</span>
+        </span>
+        <span class="mode-go">Start</span>
+      </button>
+      <button type="button" class="mode-card m-sort" data-go="start-sort">
+        <span class="mode-icon" aria-hidden="true">🧩</span>
+        <span class="mode-info">
+          <span class="mode-name">Sort It <span class="mode-tag">8 words</span></span>
+          <span class="mode-desc">Sort the words into the right topic boxes. Tap a word, then tap its topic!</span>
+        </span>
+        <span class="mode-go">Start</span>
+      </button>
+      <button type="button" class="mode-card m-challenge" data-go="start-challenge">
+        <span class="mode-icon" aria-hidden="true">🏆</span>
+        <span class="mode-info">
+          <span class="mode-name">Challenge Test <span class="mode-tag" id="vcChallengeTag">15 questions · +50</span></span>
+          <span class="mode-desc">A 15-point test paper like the pre-class quiz (Parts A–D: write the word, word or phrase, fill in the blanks, choose the answer). ALL 15 correct wins +50 or more! One mistake = no prize — and challenge prizes do not use up the 150-point daily limit!</span>
+        </span>
+        <span class="mode-go">Challenge</span>
+      </button>
+      <button type="button" class="mode-card m-pets" data-vq-open-pets>
+        <span class="mode-icon" aria-hidden="true">🐾</span>
+        <span class="mode-info">
+          <span class="mode-name">Pet Park</span>
+          <span class="mode-desc">Feed and level up your pets, and collect new buddies!</span>
+        </span>
+        <span class="mode-go">Open</span>
+      </button>
+      <button type="button" class="mode-card m-mall" data-vq-open-mall>
+        <span class="mode-icon" aria-hidden="true">🛍️</span>
+        <span class="mode-info">
+          <span class="mode-name">Points Shop <span class="mode-tag">Wishes</span></span>
+          <span class="mode-desc">Spend points on pets, food and level-ups — or on real toys and trips!</span>
+        </span>
+        <span class="mode-go">Shop</span>
+      </button>
+      <button type="button" class="mode-card m-wrong" id="vcWrongCard" data-go="go-wrong">
+        <span class="mode-icon" aria-hidden="true">📕</span>
+        <span class="mode-info">
+          <span class="mode-name">Mistake Book <span class="mode-badge" id="vcWrongCount">0</span></span>
+          <span class="mode-desc">Words you miss land here. Answer them right in review to graduate them!</span>
+        </span>
+        <span class="mode-go">Review</span>
+      </button>
+      <a class="mode-card m-hub" href="../index.html">
+        <span class="mode-icon" aria-hidden="true">🏠</span>
+        <span class="mode-info">
+          <span class="mode-name">All Modules</span>
+          <span class="mode-desc">Back to the hub: Past Tense, vocabulary and more — same points and pets!</span>
+        </span>
+        <span class="mode-go">Hub</span>
+      </a>
+    </div>
+
+    <div class="home-tip">💡 <b>Tip:</b> Points are for accurate work: a round needs at least 60% correct to earn points, better accuracy pays more (×0.85 at 80%, ×0.7 at 70%, ×0.5 at 60%), and practice points stop at 150 a day across all modules. Find the Meaning / Find the Word / Write It / Pick One / Sort It +2, Spell It +3. <b>Daily 20</b> helps you learn 20 new words a day — finished words are marked ✓ Learned automatically. <b>Challenge Test</b> (15 questions like the pre-class quiz): all 15 correct wins +50 or more, no daily limit — but one mistake and there is no prize! Spend points on pets and wishes! Missed words go to the Mistake Book — answer them right in review to graduate.</div>
+  </section>
+
+  <!-- ==================== Learn ==================== -->
+  <section class="screen" id="vc-screen-learn">
+    <div class="page-head">
+      <button type="button" class="btn btn-ghost btn-back" data-go="go-home">← Home</button>
+      <div>
+        <h2 id="vcLearnTitle">📖 Learn Words</h2>
+        <p>Read the word, its definition and an example sentence. Tap the card (or its 🔊 button) to hear the word. Pick a topic or search to find words fast.</p>
+      </div>
+    </div>
+    <div class="vc-learn-tools">
+      <div class="vc-cat-row">
+        <label class="vc-select-wrap"><span>Topic</span><select id="vcCatSelect" class="vc-select" aria-label="Choose a topic"></select></label>
+        <button type="button" class="chip-btn vc-know-chip" id="vcHideKnown" aria-pressed="false">Hide words I know</button>
+        <label class="search-box"><span aria-hidden="true">🔍</span><input type="search" id="vcSearch" placeholder="Search words, definitions or examples…" autocomplete="off" aria-label="Search words"></label>
+      </div>
+    </div>
+    <div class="learn-count" id="vcLearnCount"></div>
+    <div class="word-grid" id="vcWordGrid"></div>
+    <div class="vc-more-wrap"><button type="button" class="btn btn-ghost" id="vcMoreBtn" hidden>Show more words</button></div>
+    <div class="learn-cta">
+      <span>Finished learning? Test yourself!</span>
+      <button type="button" class="btn btn-primary" data-go="go-daily">📅 Daily 20</button>
+      <button type="button" class="btn btn-primary" data-go="start-meaning">🔎 Find the Meaning</button>
+      <button type="button" class="btn btn-violet" data-go="start-spell">✏️ Spell It</button>
+    </div>
+  </section>
+
+  <!-- ==================== Daily 20 ==================== -->
+  <section class="screen" id="vc-screen-daily">
+    <div class="page-head">
+      <button type="button" class="btn btn-ghost btn-back" data-go="go-home">← Home</button>
+      <div>
+        <h2>📅 Daily 20 · New Words</h2>
+        <p>Learn 20 new words today, one card at a time. Tap the card to hear it. Tap “I know it!” and the word is marked ✓ Learned in the full word list automatically.</p>
+      </div>
+    </div>
+    <div class="daily-top">
+      <div class="daily-count" id="vcDailyCount"></div>
+      <div class="progress" aria-hidden="true"><div class="progress-bar" id="vcDailyBar"></div></div>
+    </div>
+    <div id="vcDailyBody"></div>
+  </section>
+
+  <!-- ==================== Quiz ==================== -->
+  <section class="screen" id="vc-screen-quiz">
+    <div class="quiz-top">
+      <button type="button" class="btn btn-ghost btn-back" id="vcQuizExit">← Exit</button>
+      <div class="quiz-mode" id="vcQuizModeName">🔎 Find the Meaning</div>
+      <div class="quiz-progress-text"><span id="vcQuizIndex">1</span> / <span id="vcQuizTotal">10</span></div>
+    </div>
+    <div class="progress" aria-hidden="true"><div class="progress-bar" id="vcProgressBar"></div></div>
+    <div class="quiz-meta">
+      <span class="meta-chip" id="vcQuizScore">⭐ Correct 0</span>
+      <span class="meta-chip" id="vcQuizStreak">🔥 Streak 0</span>
+      <span class="meta-chip pts-chip" id="vcQuizPoints">💎 Round +0</span>
+    </div>
+    <div class="quiz-card" id="vcQuizCard"></div>
+  </section>
+
+  <!-- ==================== Result ==================== -->
+  <section class="screen" id="vc-screen-result">
+    <div class="result" id="vcResultCard"></div>
+  </section>
+
+  <!-- ==================== Mistake Book ==================== -->
+  <section class="screen" id="vc-screen-wrong">
+    <div class="page-head">
+      <button type="button" class="btn btn-ghost btn-back" data-go="go-home">← Home</button>
+      <div>
+        <h2>📕 Mistake Book</h2>
+        <p>Words you miss in this module are here. Get them right in review to graduate them!</p>
+      </div>
+    </div>
+    <div id="vcWrongBody"></div>
+  </section>
+
+</main>
+
+<script>window.VOCAB_META = { key:'fl', logo:'🚀', shortName:'Flyers', title:'Flyers Words', brand:'Flyers Words', sub:'PU4 · Word Quest', heroBadge:'✨ Cambridge English · Flyers', heroDesc:'{n} words from the Cambridge Flyers word list: sound, simple English definitions, example sentences, quizzes and spelling. Every accurate answer earns points for your pets!', heroPet:'b3', heroExample:'butterfly  /ˈbʌtəflaɪ/', homeSub:'New here? Start with Learn Words!' };</script>
+<script src="words.js"></script>
+<script src="../shared/game-data.js"></script>
+<script src="../shared/game.js"></script>
+<script src="../shared/vocab.js"></script>
+</body>
+</html>
