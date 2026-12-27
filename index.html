@@ -17,6 +17,10 @@
   .hd-bar{height:11px;background:#fef3c7;border-radius:999px;overflow:hidden;margin-top:6px}
   .hd-bar span{display:block;height:100%;background:linear-gradient(90deg,#fbbf24,#f59e0b);border-radius:999px;transition:width .4s ease}
   .hd-note{font-size:12.5px;font-weight:700;color:#a16207;margin-top:6px;line-height:1.5}
+  .hd-mods{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .hd-mod{font-size:12px;font-weight:800;color:#92400e;background:#fef3c7;border-radius:999px;padding:3px 10px}
+  .hd-mod b{font-weight:900}
+  .hd-mod.done{background:#dcfce7;color:#166534}
 
   .quest-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
   .quest-card{display:flex;flex-direction:column;background:#fff;border-radius:26px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 8px 22px rgba(30,41,59,.09);border:3px solid #fff;transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease}
@@ -25,10 +29,11 @@
   .q-past{--qa:#0284c7;--qt:#e0f2fe}
   .q-sm{--qa:#059669;--qt:#d1fae5}
   .q-fl{--qa:#7c3aed;--qt:#ede9fe}
-  .quest-pic{position:relative;height:196px;background:radial-gradient(circle at 30% 25%,#fff 0%,var(--qt) 72%);display:flex;align-items:center;justify-content:center;overflow:hidden}
-  .quest-pic img{width:184px;height:184px;object-fit:contain;filter:drop-shadow(0 10px 10px rgba(30,41,59,.2));transition:transform .25s ease;z-index:1}
-  .quest-card:hover .quest-pic img{transform:scale(1.07) rotate(-2deg)}
-  .quest-emoji{position:absolute;left:14px;top:12px;width:44px;height:44px;border-radius:14px;background:#fff;display:grid;place-items:center;font-size:24px;box-shadow:0 4px 10px rgba(30,41,59,.12);z-index:2}
+  .quest-pic{position:relative;height:200px;background:radial-gradient(circle at 30% 25%,#fff 0%,var(--qt) 72%);display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .quest-pic::before{content:"";position:absolute;left:-70px;top:-80px;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.9) 0%,rgba(255,255,255,0) 70%);pointer-events:none}
+  .quest-pic::after{content:"";position:absolute;right:-46px;bottom:-56px;width:160px;height:160px;border-radius:50%;background:var(--qa);opacity:.1;pointer-events:none}
+  .quest-art{position:relative;z-index:1;width:118px;height:118px;display:grid;place-items:center;font-size:62px;line-height:1;background:#fff;border-radius:34px;border:3px solid var(--qt);box-shadow:0 14px 26px rgba(30,41,59,.14),inset 0 -4px 0 rgba(0,0,0,.04);transition:transform .25s ease}
+  .quest-card:hover .quest-art{transform:scale(1.08) rotate(-4deg)}
   .quest-badge{position:absolute;right:12px;top:14px;background:var(--qa);color:#fff;font-weight:900;font-size:12.5px;border-radius:999px;padding:4px 11px;box-shadow:0 3px 0 rgba(0,0,0,.12);z-index:2}
   .quest-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1;border-top:2px solid var(--qt)}
   .quest-tag{font-size:12px;font-weight:900;letter-spacing:.4px;text-transform:uppercase;color:var(--qa)}
@@ -52,8 +57,8 @@
   @media (max-width:860px){
     .quest-grid{grid-template-columns:1fr}
     .hub-shortcuts{grid-template-columns:1fr}
-    .quest-pic{height:170px}
-    .quest-pic img{width:160px;height:160px}
+    .quest-pic{height:172px}
+    .quest-art{width:100px;height:100px;font-size:52px;border-radius:28px}
   }
 </style>
 </head>
@@ -84,7 +89,7 @@
       <p class="hero-desc">Pick a quest below. Earn points in every module, then spend them on pets, food and wishes — your points, pets and shop are shared across all quests!</p>
       <div class="hero-stats">
         <span class="stat-chip">💎 Points <b data-vq-points>0</b></span>
-        <span class="stat-chip">📅 Today's points <b data-vq-daily>0 / 150</b></span>
+        <span class="stat-chip">📅 Scoring rounds today <b data-vq-daily>0 / 54</b></span>
         <span class="stat-chip">⭐ Stars <b id="hubStatStars">0</b></span>
         <span class="stat-chip">✅ Correct <b id="hubStatCorrect">0</b></span>
       </div>
@@ -106,14 +111,13 @@
 
   <div class="section-head">
     <h2>Choose Your Quest</h2>
-    <p>Tap a picture to start. Your points, pets and wish tickets come with you!</p>
+    <p>Tap a card to start. Your points, pets and wish tickets come with you!</p>
   </div>
 
   <div class="quest-grid">
     <a class="quest-card q-past" href="pu4-past-tense/index.html">
       <div class="quest-pic">
-        <img data-pet="m4" alt="Past Tense robot hero">
-        <span class="quest-emoji" aria-hidden="true">📖</span>
+        <span class="quest-art" aria-hidden="true">📖</span>
         <span class="quest-badge">108 verbs</span>
       </div>
       <div class="quest-body">
@@ -125,8 +129,7 @@
     </a>
     <a class="quest-card q-sm" href="starters-movers/index.html">
       <div class="quest-pic">
-        <img data-pet="b1" alt="Starters and Movers fox">
-        <span class="quest-emoji" aria-hidden="true">🔤</span>
+        <span class="quest-art" aria-hidden="true">🔤</span>
         <span class="quest-badge">715 words</span>
       </div>
       <div class="quest-body">
@@ -138,8 +141,7 @@
     </a>
     <a class="quest-card q-fl" href="flyers/index.html">
       <div class="quest-pic">
-        <img data-pet="b3" alt="Flyers dragon">
-        <span class="quest-emoji" aria-hidden="true">🚀</span>
+        <span class="quest-art" aria-hidden="true">🚀</span>
         <span class="quest-badge">431 words</span>
       </div>
       <div class="quest-body">
@@ -174,7 +176,7 @@
     </button>
   </div>
 
-  <div class="home-tip">💡 <b>Points rule (all quests):</b> a round needs at least 60% correct to earn points; better accuracy multiplies the answer points (×0.85 at 80%, ×0.7 at 70%, ×0.5 at 60%). Practice points are capped at <b>150 a day</b> in total — so take your time and aim for accuracy! <b>Challenge Test</b> prizes are the exception: all 15 correct wins <b>+50 or more</b> with no daily limit — but one mistake means no prize! In the vocabulary quests, <b>Daily 20</b> helps you learn 20 new words a day. Stars and Mistake Books still work after the daily limit. Progress is saved in this browser only.</div>
+  <div class="home-tip">💡 <b>Points rule (all quests):</b> a round needs at least 60% correct to earn points; better accuracy multiplies the answer points (×0.85 at 80%, ×0.7 at 70%, ×0.5 at 60%). Every mission type in each quest pays points for only its <b>first 3 rounds a day</b> (Past Tense: Choose 3, Write 3, Fill In 3, Mistake Review 3; vocabulary quests: Find the Meaning 3, Find the Word 3, Spell It 3, Write It 3, Pick One 3, Sort It 3, Mistake Review 3) — every finished round uses one of that type's 3 (even a round under 60%), so focus and check every answer! After 3 rounds of a type it still gives stars and Mistake Book progress; points start again tomorrow. <b>Challenge Test</b> prizes are different: all 15 correct wins <b>+50 or more</b>, and challenges never use any of the 3 daily scoring rounds — but one mistake means no prize! In the vocabulary quests, <b>Daily 20</b> helps you learn 20 new words a day. Progress is saved in this browser only.</div>
 </main>
 
 <script src="shared/game-data.js"></script>
@@ -188,16 +190,17 @@
     document.getElementById('hubStatStars').textContent = s.totalStars;
     document.getElementById('hubStatCorrect').textContent = s.totalCorrect;
     VQ.renderPetStrip(document.getElementById('hubPetStrip'));
-    document.querySelectorAll('.quest-pic img[data-pet]').forEach(function (img) {
-      const id = img.getAttribute('data-pet');
-      if (D.PET_IMG[id]) img.src = D.PET_IMG[id];
-    });
     const d = E.freshDaily(s);
-    const pct = Math.min(100, Math.round(d.earned / D.DAILY_CAP * 100));
+    const lim = D.DAILY_ROUNDS;
+    const mods = D.MODULE_KEYS.map(function (k) { return { name: D.MODULE_NAMES[k], used: E.moduleRoundsUsed(d, k), total: E.moduleTotalLimit(k) }; });
+    const totalUsed = mods.reduce(function (n, m) { return n + m.used; }, 0);
+    const totalLim = mods.reduce(function (n, m) { return n + m.total; }, 0);
+    const pct = Math.min(100, Math.round(totalUsed / totalLim * 100));
     document.getElementById('hubDaily').innerHTML =
-      '<div class="hd-head"><span>📅 Today\'s points</span><b>' + d.earned + ' / ' + D.DAILY_CAP + '</b></div>' +
+      '<div class="hd-head"><span>📅 Today\'s scoring rounds</span><b>' + totalUsed + ' / ' + totalLim + '</b></div>' +
       '<div class="hd-bar"><span style="width:' + pct + '%"></span></div>' +
-      '<div class="hd-note">' + (d.earned >= D.DAILY_CAP ? 'Daily limit reached — more practice still earns stars, and Challenge Test prizes still count! Practice points start again tomorrow.' : 'Earn up to ' + (D.DAILY_CAP - d.earned) + ' more practice points today. Accuracy pays — and a perfect Challenge Test wins +50 or more at any time!') + '</div>';
+      '<div class="hd-mods">' + mods.map(function (m) { return '<span class="hd-mod' + (m.used >= m.total ? ' done' : '') + '">' + m.name + ' <b>' + m.used + ' / ' + m.total + '</b></span>'; }).join('') + '</div>' +
+      '<div class="hd-note">' + (totalUsed >= totalLim ? 'All scoring rounds of every mission type are used up for today — practice still earns stars, and Challenge Test prizes still count! Points start again tomorrow.' : 'Every mission type in each quest pays points for its first ' + lim + ' rounds a day (e.g. Past Tense: Choose 3, Write 3, Fill In 3, Mistake Review 3). A perfect Challenge Test (+50 or more) never uses these rounds!') + '</div>';
   }
   VQ.init({ onChange: updateHub });
   updateHub();

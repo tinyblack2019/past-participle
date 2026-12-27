@@ -217,12 +217,13 @@
     const C = take(blankable, 4);
     const cBox = shuffle(C.map(x => x.w));
     addPart('C', C.map(entry => ({ type: 'cloze', entry: entry, options: cBox.slice(), box: cBox })));
-    // D
-    const Dp = take(shuffle(WORDS.slice()), 4);
+    // D: choose the correct answer - fused question types: Find the Meaning, Find the Word and Pick One (2 choices)
+    const Dp = take(shuffle(WORDS.filter(x => pickable(x) && x.pos && PICK_SKIP_CATS.indexOf(catMain(x)) === -1 && findWordSpan(x.ex, x.w))), 4);
+    const dTypes = shuffle(['meaning', 'word', 'pick', 'meaning']);
     addPart('D', Dp.map((entry, i) => {
-      const type = i % 2 === 0 ? 'meaning' : 'word';
-      const q = makeQuestion(type, entry, false);
-      return q;
+      const type = dTypes[i];
+      if (type === 'pick') return { type: 'pick', entry: entry, options: buildPickOptions(entry), review: false };
+      return makeQuestion(type, entry, false);
     }));
     return qs;
   }
@@ -361,6 +362,15 @@
         dt.textContent = 'All words learned 🎉';
       }
     }
+    // Per-mission pitch: how many scoring rounds of each mission type were used today (3 a day each)
+    const lim = D.DAILY_ROUNDS;
+    $$('[data-today]').forEach(el => {
+      const t = el.getAttribute('data-today');
+      const used = VQ.ECON.roundsUsed(s, META.key, t);
+      const done = used >= lim;
+      el.textContent = done ? ('Today ' + lim + ' / ' + lim + ' · no more points today') : ('Today\'s scoring rounds: ' + used + ' / ' + lim);
+      el.classList.toggle('done', done);
+    });
     // Challenge tile: the prize the next perfect challenge will win
     const ct = $('#vcChallengeTag');
     if (ct) {
@@ -1016,7 +1026,7 @@
     const isCh = qz.kind === 'challenge';
     const pts = isCh
       ? VQ.settleChallenge({ correct: correct, total: total, stars: stars })
-      : VQ.settleRound({ base: qz.earnedPoints, correct: correct, total: total, stars: stars, maxStreak: qz.maxStreak });
+      : VQ.settleRound({ type: qz.kind, base: qz.earnedPoints, correct: correct, total: total, stars: stars, maxStreak: qz.maxStreak });
     let parts = null;
     if (isCh) {
       const wrongQs = qz.wrong;
@@ -1161,7 +1171,7 @@
     const hb = $('#vcHeroBadge'); if (hb) hb.textContent = META.heroBadge || '';
     const ht = $('#vcHeroTitle'); if (ht) ht.innerHTML = esc(META.title).replace(/ Words$/, '') + '<br><span class="grad-text">Word Quest</span>';
     const hd = $('#vcHeroDesc'); if (hd) hd.textContent = (META.heroDesc || '').replace('{n}', WORDS.length);
-    const hp = $('#vcHeroPet'); if (hp) { hp.src = D.PET_IMG[META.heroPet] || D.PET_IMG.b1; hp.alt = ''; }
+    const hp = $('#vcHeroPet'); if (hp) { hp.src = D.petImg(META.heroPet || 'robot', META.heroPetLevel || 12); hp.alt = ''; }
     const he = $('#vcHeroExample'); if (he) he.textContent = META.heroExample || '';
     const sub = $('#vcHomeSub'); if (sub) sub.textContent = META.homeSub || 'New here? Start with Learn Words!';
     const lt = $('#vcLearnTitle'); if (lt) lt.textContent = '📖 Learn ' + META.shortName + ' Words';
@@ -1211,7 +1221,7 @@
   }
 
   function boot() {
-    VQ.init({ onChange: function () { updateHome(); } });
+    VQ.init({ module: META.key, onChange: function () { updateHome(); } });
     applyMeta();
     bindStatic();
     showScreen('home');

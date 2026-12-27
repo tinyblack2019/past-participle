@@ -21,6 +21,7 @@
   let mallTab = 'pets';
   let modalMeta = null;
   let built = false;
+  let currentModule = null;  // 'sm' | 'fl' on vocabulary pages; null on the hub
   let audioCtx = null;
   let voices = [];
   const IS_IOS = /iP(hone|ad|od)/.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -145,7 +146,15 @@
   function updateChrome() {
     const d = E.freshDaily(saved);
     $$('[data-vq-points]').forEach(el => { el.textContent = saved.points; });
-    $$('[data-vq-daily]').forEach(el => { el.textContent = d.earned + ' / ' + D.DAILY_CAP; });
+    let usedTxt;
+    if (currentModule) {
+      usedTxt = E.moduleRoundsUsed(d, currentModule) + ' / ' + E.moduleTotalLimit(currentModule);
+    } else {
+      const u = D.MODULE_KEYS.reduce((n, k) => n + E.moduleRoundsUsed(d, k), 0);
+      const t = D.MODULE_KEYS.reduce((n, k) => n + E.moduleTotalLimit(k), 0);
+      usedTxt = u + ' / ' + t;
+    }
+    $$('[data-vq-daily]').forEach(el => { el.textContent = usedTxt; });
     const sb = $('#vqSoundToggle');
     if (sb) {
       const on = saved.soundOn;
@@ -224,12 +233,20 @@
   }
   function petAvaHTML(pet, level, cls) {
     const r = D.RARITY[pet.rarity];
-    const crown = level >= 8 ? '<span class="ava-crown" aria-hidden="true">👑</span>' : '';
-    const spark = (level >= 5 && level < 10) ? '<span class="ava-spark" aria-hidden="true">✨</span>' : '';
-    const star = level >= 10 ? '<span class="ava-star" aria-hidden="true">🌟</span>' : '';
-    const img = D.PET_IMG[pet.id];
-    const body = img ? '<img class="pet-img" src="' + img + '" alt="" draggable="false">' : '<span class="pet-emoji" aria-hidden="true">' + pet.emoji + '</span>';
+    const crown = level >= 18 ? '<span class="ava-crown" aria-hidden="true">👑</span>' : '';
+    const spark = (level >= 6 && level < 12) ? '<span class="ava-spark" aria-hidden="true">✨</span>' : '';
+    const star = (level >= 12 && level < 18) ? '<span class="ava-star" aria-hidden="true">🌟</span>' : '';
+    const img = D.petImg(pet.id, level);
+    const body = '<img class="pet-img" src="' + img + '" alt="" draggable="false">';
     return '<span class="pet-ava ' + (cls || '') + ' r' + pet.rarity + '" style="--lv:' + level + ';--rc:' + r.color + ';--rb:' + r.bg + '">' + crown + spark + star + body + '</span>';
+  }
+  /* Portrait card with the level's own image (3:4) + level badge */
+  function petPortraitHTML(pet, level, cls) {
+    const r = D.RARITY[pet.rarity];
+    return '<span class="pet-portrait ' + (cls || '') + '" style="--rc:' + r.color + ';--rb:' + r.bg + '">' +
+      '<img src="' + D.petImg(pet.id, level) + '" alt="' + esc(pet.name) + ' Lv.' + level + '" draggable="false">' +
+      '<span class="pp-lv">Lv.' + level + '</span>' +
+    '</span>';
   }
   function sayTriplet(v) { return [v.name, v.pastNote || ''].join(''); }
   function petSay(pet) { return pet.name; }
@@ -244,15 +261,17 @@
     const need = E.expNeed(prog.level);
     const pct = max ? 100 : Math.min(100, Math.round(prog.exp / need * 100));
     const noFood = D.FOODS.every(f => (saved.food[f.id] || 0) <= 0);
+    const st = D.petStage(pet.id, prog.level);
+    const nextSt = max ? null : D.petStage(pet.id, prog.level + 1);
     el.innerHTML = '<div class="pet-strip" style="--cc:' + cat.color + ';--ct:' + cat.tint + ';--rc:' + rar.color + ';--rb:' + rar.bg + '">' +
       petAvaHTML(pet, prog.level, 'mid') +
       '<div class="pet-strip-info">' +
         '<div class="pet-strip-name">' + esc(pet.name) +
-          '<span class="lv-badge">Lv.' + prog.level + '</span>' +
+          '<span class="lv-badge">Lv.' + prog.level + ' / ' + D.MAX_PET_LEVEL + '</span>' +
+          '<span class="stage-pill">' + esc(st.name) + '</span>' +
           '<span class="cat-pill">' + cat.icon + ' ' + cat.name + '</span>' +
-          '<span class="rar-pill">' + rar.name + ' ' + '★'.repeat(pet.rarity) + '</span>' +
         '</div>' +
-        '<div class="pet-strip-sub">' + (max ? 'Max level! My strongest buddy!' : 'Earn <b>' + (need - prog.exp) + '</b> more XP to reach Lv.' + (prog.level + 1)) +
+        '<div class="pet-strip-sub">' + (max ? 'Max level! My strongest form — ' + esc(st.name) + '!' : 'Next form: Lv.' + (prog.level + 1) + ' · <b>' + esc(nextSt.name) + '</b> — earn <b>' + (need - prog.exp) + '</b> more XP') +
           (noFood && !max ? ' · No food in your bag' : '') + '</div>' +
         '<span class="exp-bar"><span class="exp-fill" style="width:' + pct + '%"></span></span>' +
         '<span class="exp-text">' + (max ? 'Lv.' + D.MAX_PET_LEVEL + ' · Max' : 'XP ' + prog.exp + ' / ' + need) + '</span>' +
@@ -274,14 +293,16 @@
       const max = prog.level >= D.MAX_PET_LEVEL;
       const need = E.expNeed(prog.level);
       const pct = max ? 100 : Math.min(100, Math.round(prog.exp / need * 100));
+      const st = D.petStage(pet.id, prog.level);
       return '<div class="pet-card owned' + (active ? ' is-active' : '') + '" style="' + style + '">' +
         '<button type="button" class="pet-card-main" data-vq-open-pet="' + pet.id + '" aria-label="View ' + esc(pet.name) + '">' +
-          petAvaHTML(pet, prog.level, '') +
+          petPortraitHTML(pet, prog.level, 'card') +
           '<span class="pet-name">' + esc(pet.name) + (active ? '<span class="active-tag">⭐ Buddy</span>' : '') + '</span>' +
           meta +
-          '<span class="lv-badge">Lv.' + prog.level + (max ? ' · Max' : '') + '</span>' +
+          '<span class="lv-badge">Lv.' + prog.level + ' / ' + D.MAX_PET_LEVEL + (max ? ' · Max' : '') + '</span>' +
+          '<span class="stage-pill">' + esc(st.name) + '</span>' +
           '<span class="exp-bar"><span class="exp-fill" style="width:' + pct + '%"></span></span>' +
-          '<span class="exp-text">' + (max ? 'Max level!' : 'XP ' + prog.exp + ' / ' + need) + '</span>' +
+          '<span class="exp-text">' + (max ? 'Max level! Final form!' : 'XP ' + prog.exp + ' / ' + need + ' → next: ' + esc(D.petStage(pet.id, prog.level + 1).name)) + '</span>' +
         '</button>' +
         '<div class="pet-card-foot">' +
           '<button type="button" class="btn btn-primary btn-sm" data-vq-open-pet="' + pet.id + '">🍖 Feed/Level Up</button>' +
@@ -291,9 +312,10 @@
     }
     return '<div class="pet-card locked" style="' + style + '">' +
       '<button type="button" class="pet-card-main" data-vq-open-pet="' + pet.id + '" aria-label="View ' + esc(pet.name) + '">' +
-        petAvaHTML(pet, 1, '') +
+        petPortraitHTML(pet, 1, 'card') +
         '<span class="pet-name">' + esc(pet.name) + '</span>' +
         meta +
+        '<span class="stage-pill">' + D.MAX_PET_LEVEL + ' forms to unlock!</span>' +
         '<span class="price">💎 ' + pet.price + ' points</span>' +
         '<span class="pet-locked-note">Not yet</span>' +
       '</button>' +
@@ -311,7 +333,7 @@
     body.innerHTML =
       '<div class="page-head-row" style="margin-bottom:6px">' +
         '<div><h2 style="font-size:clamp(22px,4vw,30px);font-weight:900">🐾 Pet Park</h2>' +
-        '<p style="color:var(--muted);font-size:14.5px;font-weight:600;margin-top:4px">Feed, level up and pick your buddy! Owned ' + owned.length + ' / ' + D.PETS.length + ' pets. Higher levels look cooler!</p></div>' +
+        '<p style="color:var(--muted);font-size:14.5px;font-weight:600;margin-top:4px">Feed, level up and pick your buddy! Owned ' + owned.length + ' / ' + D.PETS.length + ' pets. Every pet has ' + D.MAX_PET_LEVEL + ' levels — each level evolves into a cooler form!</p></div>' +
         '<button type="button" class="btn btn-primary" data-vq-open-mall="pets">🛍️ Points Shop</button>' +
       '</div>' +
       '<div class="section-head" style="margin-top:4px"><h2>My Pets</h2><p>Tap a pet card to feed it, level it up, or make it your buddy.</p></div>' +
@@ -336,35 +358,43 @@
     const prog = saved.pets[petId];
     const cat = D.CATEGORIES[pet.cat], rar = D.RARITY[pet.rarity];
     const active = saved.activePet === petId;
+    const curLv = owned ? prog.level : 1;
+    const st = D.petStage(pet.id, curLv);
     let html = '<div class="pet-modal" style="--cc:' + cat.color + ';--ct:' + cat.tint + ';--rc:' + rar.color + ';--rb:' + rar.bg + '">';
     if (banner) html += '<div class="lvup-banner">' + banner + '</div>';
-    html += '<div class="pet-hero">' + petAvaHTML(pet, owned ? prog.level : 1, 'big') +
+    html += '<div class="pet-hero">' + petPortraitHTML(pet, curLv, 'big') +
       '<div class="pet-hero-name">' + esc(pet.name) + '</div>' +
+      '<div class="pet-hero-stage">' + (owned ? 'Lv.' + prog.level + ' / ' + D.MAX_PET_LEVEL + ' · ' : 'Starts at Lv.1 · ') + '<b>' + esc(st.name) + '</b></div>' +
       '<div class="pet-meta"><span class="cat-pill">' + cat.icon + ' ' + cat.name + '</span>' +
         '<span class="rar-pill">' + rar.name + ' ' + '★'.repeat(pet.rarity) + '</span>' +
-        (owned ? (active ? '<span class="active-tag">⭐ Buddy</span>' : '<span class="lv-badge">Lv.' + prog.level + '</span>') : '') +
+        (owned && active ? '<span class="active-tag">⭐ Buddy</span>' : '') +
       '</div>';
     if (owned) {
       const max = prog.level >= D.MAX_PET_LEVEL;
       const need = E.expNeed(prog.level);
       const pct = max ? 100 : Math.min(100, Math.round(prog.exp / need * 100));
-      html += '<div class="pet-hero-lv">Lv.' + prog.level + (max ? ' · Max' : '') + '</div>' +
-        '<span class="exp-bar big"><span class="exp-fill" style="width:' + pct + '%"></span></span>' +
+      html += '<span class="exp-bar big"><span class="exp-fill" style="width:' + pct + '%"></span></span>' +
         '<span class="exp-text">' + (max ? 'Max level! So strong!' : 'XP ' + prog.exp + ' / ' + need) + '</span>';
     }
-    html += '<p class="pet-desc">' + esc(pet.desc) + '</p></div>';
+    html += '<p class="pet-desc">' + esc(pet.desc) + '</p>' +
+      '<p class="pet-stage-desc">' + (owned ? '' : 'Lv.1: ') + esc(st.desc) + '</p></div>';
 
     if (!owned) {
       const can = saved.points >= pet.price;
       html += '<div class="pet-sec"><div class="pet-buy-row"><span class="price big">💎 ' + pet.price + ' points</span>' +
         '<button type="button" class="btn btn-primary" data-vq-buy-pet="' + pet.id + '"' + (can ? '' : ' disabled') + '>' +
           (can ? 'Adopt this Pet' : 'Need ' + (pet.price - saved.points) + ' more points') + '</button></div>' +
-        '<div class="pet-hint">Adopt it and it becomes your buddy! You can feed it, level it up, and it will cheer for you on the home page.</div></div>';
+        '<div class="pet-hint">Adopt it and it becomes your buddy! Feed it and level it up through ' + D.MAX_PET_LEVEL + ' forms — every level looks cooler!</div></div>';
     } else {
       if (!active) html += '<div class="pet-actions"><button type="button" class="btn btn-violet" data-vq-set-active="' + pet.id + '">⭐ Set as My Buddy</button></div>';
       const max = prog.level >= D.MAX_PET_LEVEL;
       if (!max) {
-        html += '<div class="pet-sec"><div class="pet-sec-title">🍖 Feed (gain XP — fill the bar to level up!)</div><div class="food-list">';
+        const nextSt = D.petStage(pet.id, prog.level + 1);
+        html += '<div class="pet-sec"><div class="pet-sec-title">🔮 Next form</div>' +
+          '<div class="pet-next"><span class="pet-next-thumb"><img src="' + D.petImg(pet.id, prog.level + 1) + '" alt="" draggable="false"></span>' +
+            '<span class="pet-next-info"><b>Lv.' + (prog.level + 1) + ' · ' + esc(nextSt.name) + '</b><small>' + esc(nextSt.desc) + '</small></span>' +
+          '</div></div>';
+        html += '<div class="pet-sec"><div class="pet-sec-title">🍖 Feed (gain XP — fill the bar to evolve!)</div><div class="food-list">';
         D.FOODS.forEach(f => {
           const have = saved.food[f.id] || 0;
           html += '<div class="food-row"><span class="food-ico">' + f.icon + '</span>' +
@@ -377,13 +407,13 @@
         const can = saved.points >= cost;
         html += '<div class="pet-sec"><div class="pet-sec-title">⬆️ Level Up Now (no XP needed)</div>' +
           '<div class="food-row"><span class="food-ico">⬆️</span>' +
-            '<span class="food-info"><b>Lv.' + prog.level + ' → Lv.' + (prog.level + 1) + '</b><small>Spend points to go up 1 level right away. XP for the new level starts from 0.</small></span>' +
+            '<span class="food-info"><b>Lv.' + prog.level + ' → Lv.' + (prog.level + 1) + ' · ' + esc(nextSt.name) + '</b><small>Spend points to go up 1 level right away. XP for the new level starts from 0.</small></span>' +
             '<button type="button" class="btn btn-violet btn-sm" data-vq-levelup-pet="' + pet.id + '"' + (can ? '' : ' disabled') + '>💎 ' + cost + '</button>' +
           '</div>' +
           (can ? '' : '<div class="pet-hint">You need ' + (cost - saved.points) + ' more points. Play rounds or review mistakes to earn points!</div>') +
         '</div>';
       } else {
-        html += '<div class="pet-sec"><div class="pet-done">🎉 Max level (Lv.' + D.MAX_PET_LEVEL + ')! This pet is your strongest buddy!</div></div>';
+        html += '<div class="pet-sec"><div class="pet-done">🎉 Max level (Lv.' + D.MAX_PET_LEVEL + ')! Final form unlocked — ' + esc(st.name) + ' is your strongest buddy!</div></div>';
       }
     }
     html += '</div>';
@@ -438,14 +468,15 @@
     const cat = D.CATEGORIES[pet.cat], rar = D.RARITY[pet.rarity];
     openModal('<div class="pet-modal" style="--cc:' + cat.color + ';--ct:' + cat.tint + ';--rc:' + rar.color + ';--rb:' + rar.bg + '">' +
       '<div class="newpet-title">🎉 New Buddy!</div>' +
-      '<div class="pet-hero">' + petAvaHTML(pet, 1, 'big') +
+      '<div class="pet-hero">' + petPortraitHTML(pet, 1, 'big') +
         '<div class="pet-hero-name">' + esc(pet.name) + '</div>' +
+        '<div class="pet-hero-stage">Starts at Lv.1 · <b>' + esc(D.petStage(pet.id, 1).name) + '</b></div>' +
         '<div class="pet-meta"><span class="cat-pill">' + cat.icon + ' ' + cat.name + '</span>' +
           '<span class="rar-pill">' + rar.name + ' ' + '★'.repeat(pet.rarity) + '</span>' +
           '<span class="active-tag">⭐ Now your buddy</span></div>' +
         '<p class="pet-desc">' + esc(pet.desc) + '</p>' +
       '</div>' +
-      '<p class="redeem-note" style="text-align:center">Feed it to gain XP and level up — or level it up with points in the shop!</p>' +
+      '<p class="redeem-note" style="text-align:center">Feed it to gain XP and evolve it through ' + D.MAX_PET_LEVEL + ' forms — or level it up with points in the shop!</p>' +
       '<div class="modal-actions">' +
         '<button type="button" class="btn btn-primary" data-vq-open-pets>🐾 See It in Pet Park</button>' +
         '<button type="button" class="btn btn-ghost" data-vq-close-modal>Keep Shopping</button>' +
@@ -462,12 +493,14 @@
     const cat = D.CATEGORIES[pet.cat], rar = D.RARITY[pet.rarity];
     const owned = !!saved.pets[pet.id];
     const can = saved.points >= pet.price;
+    const st = owned ? D.petStage(pet.id, saved.pets[pet.id].level) : D.petStage(pet.id, 1);
     return '<div class="shop-card' + (owned ? ' owned' : '') + '" style="--cc:' + cat.color + ';--ct:' + cat.tint + ';--rc:' + rar.color + ';--rb:' + rar.bg + '">' +
       '<div class="shop-top">' + petAvaHTML(pet, owned ? saved.pets[pet.id].level : 1, 'mini') +
         '<div style="min-width:0"><div class="shop-name">' + esc(pet.name) + '</div>' +
         '<div class="shop-meta"><span class="cat-pill">' + cat.name + '</span><span class="rar-pill">' + rar.name + ' ' + '★'.repeat(pet.rarity) + '</span></div></div>' +
       '</div>' +
       '<div class="shop-desc">' + esc(pet.desc) + '</div>' +
+      '<div class="shop-stage">' + (owned ? 'Lv.' + saved.pets[pet.id].level + ' / ' + D.MAX_PET_LEVEL + ' · ' : 'Lv.1 · ') + esc(st.name) + '</div>' +
       '<div class="shop-foot">' +
         (owned
           ? '<span class="owned-tag">✅ Owned' + (saved.activePet === pet.id ? ' · Buddy' : '') + '</span>' +
@@ -521,7 +554,7 @@
           '<div class="levelup-info"><div class="levelup-name">' + esc(pet.name) +
             '<span class="cat-pill">' + cat.name + '</span><span class="rar-pill">' + rar.name + ' ' + '★'.repeat(pet.rarity) + '</span>' +
             (saved.activePet === id ? '<span class="active-tag">⭐ Buddy</span>' : '') + '</div>' +
-            '<div class="levelup-sub">' + (max ? 'Already max level (Lv.' + D.MAX_PET_LEVEL + ') — so strong!' : 'Now <b>Lv.' + p.level + '</b> → next level <b>Lv.' + (p.level + 1) + '</b>') + '</div></div>' +
+            '<div class="levelup-sub">' + (max ? 'Already max level (Lv.' + D.MAX_PET_LEVEL + ') — ' + esc(D.petStage(pet.id, p.level).name) + '!' : 'Now <b>Lv.' + p.level + '</b> · ' + esc(D.petStage(pet.id, p.level).name) + ' → next <b>Lv.' + (p.level + 1) + '</b> · ' + esc(D.petStage(pet.id, p.level + 1).name)) + '</div></div>' +
           (max ? '<span class="owned-tag">🎉 Max</span>'
                : '<span class="shop-btn-wrap"><button type="button" class="btn btn-violet btn-sm" data-vq-levelup-pet="' + id + '"' + (can ? '' : ' disabled') + '>' + (can ? 'Level Up 💎 ' + cost : 'Not enough') + '</button>' +
                  (can ? '' : '<span class="shop-miss">Need ' + (cost - saved.points) + ' more</span>') + '</span>') +
@@ -592,9 +625,13 @@
     else if (mallTab === 'levelup') content = mallLevelupHTML();
     else if (mallTab === 'toy' || mallTab === 'travel') content = mallRewardsHTML(mallTab);
     else content = mallCouponsHTML();
-    const dailyNote = d.earned >= D.DAILY_CAP
-      ? '<span class="shop-miss" style="font-size:12.5px">Daily limit reached (' + d.earned + ' / ' + D.DAILY_CAP + ') — points start again tomorrow</span>'
-      : '<small>Earned today: <b data-vq-daily>' + d.earned + ' / ' + D.DAILY_CAP + '</b></small>';
+    const lim = D.DAILY_ROUNDS;
+    const mods = D.MODULE_KEYS.map(k => ({ name: D.MODULE_NAMES[k], used: E.moduleRoundsUsed(d, k), total: E.moduleTotalLimit(k) }));
+    const allUsed = mods.every(m => m.used >= m.total);
+    const modsTxt = mods.map(m => m.name + ' <b>' + m.used + ' / ' + m.total + '</b>').join(' · ');
+    const dailyNote = allUsed
+      ? '<span class="shop-miss" style="font-size:12.5px">All ' + lim + ' scoring rounds of every mission type are used up for today — points start again tomorrow</span><small>Scoring rounds today: ' + modsTxt + '</small>'
+      : '<small>Scoring rounds today (each mission type: its first ' + lim + ' rounds a day earn points): ' + modsTxt + '</small>';
     body.innerHTML =
       '<div class="page-head-row" style="margin-bottom:12px">' +
         '<div><h2 style="font-size:clamp(22px,4vw,30px);font-weight:900">🛍️ Points Shop</h2>' +
@@ -821,15 +858,16 @@
     const pet = D.PET_MAP[D.STARTER_PET_ID], cat = D.CATEGORIES[pet.cat], rar = D.RARITY[pet.rarity];
     openModal('<div class="pet-modal" style="--cc:' + cat.color + ';--ct:' + cat.tint + ';--rc:' + rar.color + ';--rb:' + rar.bg + '">' +
       '<div class="newpet-title">🎁 Welcome Gift!</div>' +
-      '<div class="pet-hero">' + petAvaHTML(pet, 1, 'big') +
+      '<div class="pet-hero">' + petPortraitHTML(pet, 1, 'big') +
         '<div class="pet-hero-name">' + esc(pet.name) + '</div>' +
+        '<div class="pet-hero-stage">Starts at Lv.1 · <b>' + esc(D.petStage(pet.id, 1).name) + '</b></div>' +
         '<div class="pet-meta"><span class="cat-pill">' + cat.icon + ' ' + cat.name + '</span>' +
           '<span class="rar-pill">' + rar.name + ' ' + '★'.repeat(pet.rarity) + '</span>' +
           '<span class="active-tag">⭐ Your First Pet</span></div>' +
         '<p class="pet-desc">' + esc(pet.desc) + '</p>' +
       '</div>' +
       '<div class="gift-items"><span>💎 30 Points</span><span>🍪 Energy Cookie ×2</span></div>' +
-      '<p class="redeem-note">Answer questions to earn points: feed your pet, level it up, adopt new buddies — or trade points for real toys and trips!</p>' +
+      '<p class="redeem-note">Answer questions to earn points: feed your pet to evolve it through ' + D.MAX_PET_LEVEL + ' forms, adopt more buddies — or trade points for real toys and trips!</p>' +
       '<div class="modal-actions"><button type="button" class="btn btn-primary" data-vq-close-modal data-vq-autofocus>Awesome — Let\'s Go!</button></div>' +
     '</div>', { type: 'gift' });
   }
@@ -853,7 +891,7 @@
     }
     let note = '';
     if (p.perfect) {
-      note += '<div class="rp-note good">Challenge prizes do not count toward the ' + p.dailyCap + '-point daily practice limit!</div>';
+      note += '<div class="rp-note good">Challenge prizes never use up any mission\'s ' + p.roundsLimit + ' daily scoring rounds!</div>';
       if (p.nextReward > p.reward) note += '<div class="rp-note">Next perfect challenge in a row: <b>+' + p.nextReward + '</b>! Keep the streak going!</div>';
       else note += '<div class="rp-note">Top prize reached! Each perfect challenge now pays <b>+' + p.nextReward + '</b>.</div>';
     } else {
@@ -863,7 +901,7 @@
     return '<div class="result-points challenge">' +
       '<div class="rp-head"><span>💎 Challenge prize</span><b>+' + p.gain + '</b></div>' +
       '<div class="rp-rows">' + rows + '</div>' + note +
-      '<div class="rp-foot">You now have <b>💎 ' + p.balance + '</b> points · Today\'s practice: ' + p.dailyEarned + ' / ' + p.dailyCap + ' (challenge prize not counted)</div>' +
+      '<div class="rp-foot">You now have <b>💎 ' + p.balance + '</b> points · Challenge prizes do not use any mission\'s ' + p.roundsLimit + ' daily scoring rounds</div>' +
     '</div>';
   }
   function pointsBoxHTML(p) {
@@ -876,14 +914,15 @@
     rows += '<div class="rp-row"><span>⭐ Star bonus</span><span>+' + p.starBonus + '</span></div>';
     if (p.perfectBonus) rows += '<div class="rp-row"><span>🎯 Perfect bonus</span><span>+' + p.perfectBonus + '</span></div>';
     if (p.streakBonus) rows += '<div class="rp-row"><span>🔥 Streak bonus</span><span>+' + p.streakBonus + '</span></div>';
-    if (p.capped > 0) rows += '<div class="rp-row warn"><span>Daily limit · ' + p.dailyCap + ' points a day</span><span>−' + p.capped + '</span></div>';
+    const tn = p.roundTypeName || 'this mission';
+    if (p.capped > 0) rows += '<div class="rp-row warn"><span>Daily scoring rounds · only the first ' + p.roundsLimit + ' rounds of each mission type a day earn points</span><span>−' + p.capped + '</span></div>';
     let note = '';
-    if (p.mult === 0) note += '<div class="rp-note bad">Accuracy under 60%: no points this round. Slow down and check each answer!</div>';
-    if (p.capped > 0 || (p.capReached && p.dailyEarnedBefore < p.dailyCap)) note += '<div class="rp-note warn">You have reached today\'s limit of ' + p.dailyCap + ' points. Practice still counts for stars — points start again tomorrow!</div>';
+    if (p.mult === 0) note += '<div class="rp-note bad">Accuracy under 60%: no points this round.' + (p.noRoundsLeft ? '' : ' Careful — this round still uses 1 of today\'s ' + p.roundsLimit + ' scoring rounds for ' + tn + '!') + '</div>';
+    if (p.noRoundsLeft) note += '<div class="rp-note warn">You have already used all ' + p.roundsLimit + ' scoring rounds for ' + tn + ' today. Other missions still earn points — and practice still earns stars and works on your Mistake Book! Points start again tomorrow!</div>';
     return '<div class="result-points">' +
       '<div class="rp-head"><span>💎 Points earned this round</span><b>+' + p.gain + '</b></div>' +
       '<div class="rp-rows">' + rows + '</div>' + note +
-      '<div class="rp-foot">You now have <b>💎 ' + p.balance + '</b> points · Today: ' + p.dailyEarned + ' / ' + p.dailyCap + '</div>' +
+      '<div class="rp-foot">You now have <b>💎 ' + p.balance + '</b> points · Scoring rounds today (' + tn + '): ' + p.roundsAfter + ' / ' + p.roundsLimit + '</div>' +
     '</div>';
   }
   function resultPetHTML(acc, opts) {
@@ -903,6 +942,7 @@
 
   /* ---------------- settle round ---------------- */
   function settleRound(opts) {
+    opts = Object.assign({}, opts, { module: (opts && opts.module) || currentModule || 'past' });
     const p = E.settleRound(saved, opts);
     E.save(saved);
     E.freshDaily(saved);
@@ -993,6 +1033,7 @@
 
   function init(opts) {
     onChange = (opts && opts.onChange) || null;
+    currentModule = (opts && opts.module) || null;
     injectDom();
     bindEvents();
     notify();
@@ -1004,7 +1045,7 @@
     speak: speak, sfx: sfx, toast: toast, launchConfetti: launchConfetti,
     settleRound: settleRound, settleChallenge: settleChallenge, pointsBoxHTML: pointsBoxHTML, resultPetHTML: resultPetHTML,
     CHALLENGE: D.CHALLENGE, challengeReward: E.challengeReward,
-    petAvaHTML: petAvaHTML, activePetInfo: activePetInfo, renderPetStrip: renderPetStrip,
+    petAvaHTML: petAvaHTML, petPortraitHTML: petPortraitHTML, activePetInfo: activePetInfo, renderPetStrip: renderPetStrip,
     openPets: openPets, openMall: openMall, closeOverlay: closeOverlay,
     openModal: openModal, closeModal: closeModal,
     maybeGift: maybeGift, getOverlay: function () { return overlay; }

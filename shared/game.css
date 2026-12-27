@@ -406,17 +406,14 @@
   .rp-foot b{color:#b45309;font-weight:900;font-size:15px}
 
   /* Pet avatar (grows with level; rarity and level add glow and decorations) */
-  .pet-ava{position:relative;display:inline-grid;place-items:center;width:calc(52px + var(--lv,1) * 2.8px);height:calc(52px + var(--lv,1) * 2.8px);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0%,var(--rb,#f1f5f9) 72%);border:3px solid var(--rc,#cbd5e1);box-shadow:0 4px 12px rgba(30,41,59,.12),inset 0 -3px 0 rgba(0,0,0,.05);flex:0 0 auto;vertical-align:middle}
+  .pet-ava{position:relative;display:inline-grid;place-items:center;width:calc(52px + var(--lv,1) * 2.8px);height:calc(52px + var(--lv,1) * 2.8px);border-radius:50%;background:#0f131a;border:3px solid var(--rc,#cbd5e1);box-shadow:0 4px 12px rgba(30,41,59,.18);overflow:visible;flex:0 0 auto;vertical-align:middle}
   .pet-ava .pet-emoji{font-size:calc(28px + var(--lv,1) * 2.1px);line-height:1;filter:drop-shadow(0 2px 2px rgba(0,0,0,.15))}
-  .pet-ava .pet-img{position:absolute;left:50%;top:50%;width:126%;height:126%;max-width:none;transform:translate(-50%,-50%);object-fit:contain;display:block;pointer-events:none;-webkit-user-drag:none;filter:drop-shadow(0 3px 3px rgba(15,23,42,.2))}
-  .pet-ava.big .pet-img{width:121%;height:121%}
-  .pet-ava.mid .pet-img{width:124%;height:124%}
-  .pet-ava.mini .pet-img{width:130%;height:130%}
+  .pet-ava .pet-img{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 10%;border-radius:50%;display:block;pointer-events:none;-webkit-user-drag:none}
   .pet-ava.r3{box-shadow:0 0 0 4px rgba(124,58,237,.14),0 6px 16px rgba(124,58,237,.25)}
   .pet-ava.r4{box-shadow:0 0 0 5px rgba(217,119,6,.2),0 6px 18px rgba(217,119,6,.3)}
-  .pet-ava.big{width:calc(92px + var(--lv,1) * 4px);height:calc(92px + var(--lv,1) * 4px);border-width:4px}
+  .pet-ava.big{width:min(calc(92px + var(--lv,1) * 4px),150px);height:min(calc(92px + var(--lv,1) * 4px),150px);border-width:4px}
   .pet-ava.big .pet-emoji{font-size:calc(52px + var(--lv,1) * 3px)}
-  .pet-ava.mid{width:calc(60px + var(--lv,1) * 3px);height:calc(60px + var(--lv,1) * 3px)}
+  .pet-ava.mid{width:min(calc(60px + var(--lv,1) * 3px),112px);height:min(calc(60px + var(--lv,1) * 3px),112px)}
   .pet-ava.mid .pet-emoji{font-size:calc(34px + var(--lv,1) * 2.2px)}
   .pet-ava.mini{width:50px;height:50px;border-width:2.5px}
   .pet-ava.mini .pet-emoji{font-size:26px}
@@ -426,6 +423,25 @@
   .pet-ava.mini .ava-crown{font-size:14px;top:-7px;right:-6px}
   .pet-ava.mini .ava-spark{font-size:12px;top:-4px;right:-5px}
   .pet-ava.mini .ava-star{font-size:13px;bottom:-5px;left:-5px}
+
+  /* Portrait art (3:4) used for pet cards, modals and gifts: each level has its own picture */
+  .pet-portrait{position:relative;display:inline-block;width:100%;max-width:200px;aspect-ratio:480/617;border-radius:22px;overflow:hidden;border:3px solid var(--rc,#cbd5e1);box-shadow:0 10px 24px rgba(15,23,42,.3);background:#0f131a;flex:0 0 auto}
+  .pet-portrait img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none}
+  .pet-portrait .pp-lv{position:absolute;left:8px;bottom:8px;background:rgba(15,23,42,.74);color:#fff;font-weight:900;font-size:12px;padding:3px 10px;border-radius:999px}
+  .pet-portrait.big{max-width:220px;border-width:4px;border-radius:26px}
+  .pet-portrait.card{max-width:186px}
+  .pet-card.locked .pet-portrait{filter:grayscale(.9) brightness(.72);opacity:.85}
+  .stage-pill{background:#e0f2fe;color:#0369a1;font-size:11.5px;font-weight:900;padding:2px 9px;border-radius:999px;white-space:nowrap}
+  .pet-hero-stage{font-size:14px;font-weight:800;color:var(--ink-soft)}
+  .pet-hero-stage b{color:var(--ink);font-weight:900}
+  .pet-stage-desc{font-size:13.5px;font-weight:700;color:var(--ink-soft);line-height:1.55;margin-top:6px}
+  .pet-next{display:flex;align-items:center;gap:12px;background:#f8fafc;border:1.5px dashed #cbd5e1;border-radius:16px;padding:9px 11px}
+  .pet-next-thumb{flex:0 0 64px;width:64px;aspect-ratio:480/617;border-radius:12px;overflow:hidden;background:#0f131a;border:2px solid var(--rc,#cbd5e1)}
+  .pet-next-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .pet-next-info{display:flex;flex-direction:column;gap:2px;min-width:0;text-align:left}
+  .pet-next-info b{font-size:14.5px;font-weight:900;color:var(--ink)}
+  .pet-next-info small{font-size:12.5px;font-weight:700;color:var(--ink-soft);line-height:1.5}
+  .shop-stage{margin-top:4px;font-size:12.5px;font-weight:800;color:var(--cc,#475569)}
   @keyframes twinkle{0%,100%{transform:scale(1) rotate(0);opacity:.85}50%{transform:scale(1.25) rotate(12deg);opacity:1}}
   @keyframes popIn{0%{transform:scale(.8);opacity:0}70%{transform:scale(1.04)}100%{transform:scale(1);opacity:1}}
 
@@ -448,7 +464,7 @@
   .page-head-row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;width:100%}
 
   /* Pet Park */
-  .pet-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:14px}
+  .pet-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
   .pet-card{background:#fff;border-radius:24px;padding:16px 14px 14px;box-shadow:0 6px 18px rgba(30,41,59,.07);border:2.5px solid #fff;display:flex;flex-direction:column;gap:10px;transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease;position:relative}
   .pet-card.owned:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(30,41,59,.12)}
   .pet-card.is-active{border-color:#fbbf24;background:linear-gradient(180deg,#fffbeb,#fff 62%)}

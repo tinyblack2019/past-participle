@@ -14,7 +14,8 @@ starters-movers/index.html 模块 2：剑少一二级词汇（715 词，28 个�
 flyers/index.html          模块 3：剑少三级词汇（431 词，17 个主题分类）
   └ words.js               词库数据
 shared/
-  ├ game-data.js           共用数据 + 经济系统：16 只 3D 宠物图片、宠物/粮食/心愿数据、存档读写、积分结算规则
+  ├ game-data.js           共用数据 + 经济系统：3 个宠物系列（各 25 级形态）、宠物/粮食/心愿数据、存档读写、积分结算规则
+  ├ pets/                  3 个宠物系列 × 25 级形态图片（WebP 480×617）：robot/ 机器人 Nova（robot-pet-25 原稿）、dino/ 机甲恐龙 Rex（机甲恐龙 原稿）、dragon/ 元素幼龙 Aura（元素幼龙 原稿）
   ├ game.js / game.css     共用界面：积分商城、宠物乐园、家长设置、弹窗、Toast、音效/朗读（主页和词汇页使用）
   └ vocab.js / vocab.css   词汇模块的共用程序（两个词汇页共用同一套代码，只是词库和标题不同）
 .nojekyll                  GitHub Pages 用空文件，别删
@@ -29,7 +30,7 @@ README.md                  本说明
 ### 1. 过去式 & 过去分词（pu4-past-tense）
 - **Learn**：3 张规律卡 + 108 张动词卡（原形 / 过去式 / 过去分词 + 英文释义），可按类型筛选、搜索、点 🔊 听发音。
 - **Choose**（每题 +2）、**Write**（+3）、**Fill In**（句子填空，+3）、**Mistake Book**（错题复习，答对“毕业”）。
-- **Challenge Test（挑战测试）**：15 题试卷（A 写出缺失的动词形式 3 题、B 根据句子写出缺失的词 4 题、C 选正确形式填进句子 4 题、D 四选一 4 题），每题 1 分，满分 15。考试过程中**不显示对错**，全部答完才出成绩单（A/B/C/D 各部分得分）；**15 题全对才得奖**（+50，连续全对每次 +10，最高 +100），错一题 0 分；**挑战奖金不受每日 150 分上限限制**。答错的动词照常进错题本。
+- **Challenge Test（挑战测试）**：15 题试卷（A 写出缺失的动词形式 3 题、B 根据句子写出缺失的词 4 题、C 选正确形式填进句子 4 题、D 四选一 4 题），每题 1 分，满分 15。考试过程中**不显示对错**，全部答完才出成绩单（A/B/C/D 各部分得分）；**15 题全对才得奖**（+50，连续全对每次 +10，最高 +100），错一题 0 分；**挑战奖金不受“每项每天前 3 轮才计分”的限制，也不占用这 3 轮名额**。答错的动词照常进错题本。
 - 规则不变，只是积分结算换成了下面的新规则，并显示“今日积分”。
 
 ### 2. Starters & Movers Words（剑少一二级，715 词）
@@ -45,11 +46,11 @@ README.md                  本说明
 - **Spell It**：读英文释义和挖空例句，可点 🔊 听单词发音，带首字母 + 字母数 + 遮罩提示，拼写英文单词（每题 +3；只抽拼写简单的单词，不含空格、斜杠等）。
 - **Write It**（参考 `Siyue2026` 知识清单/能力手册的 “Look and read. Choose the correct words and write them on the line.”）：看英文释义 + 6 个词的 Word box（1 个正确 + 5 个同主题干扰词），从词框里选词并拼写出来（每题 +2），带完整反馈、朗读和错题本。
 - **Pick One**（参考能力手册的 “Read and circle the correct words.”）：读挖空例句，从两个单词里点选正确的那个（每题 +2）。干扰词优先取**不同主题、同词性**的词（例如 story / fries、giraffe / motorbike），保证句子里只有一个词说得通；疑问词、介词、代词、限定词、连词、情态动词、数字等功能词不参与出题，避免 “How / Where do you go to school?” 这类两个都对的歧义。
-- **Sort It**（参考能力手册的 “Sort the words.” / “Write the words in the correct box.”）：8 个单词 + 4 个主题框（如 Animals / Toys / Home / Places & Directions，每个主题 2 个词）。先点一个单词，再点它的主题框：放对 +2，放错不扣分但这个单词不再得分，并记入错题本；8 个单词全部放完后按正确率结算（规则同普通练习，受每日 150 分上限约束）。
+- **Sort It**（参考能力手册的 “Sort the words.” / “Write the words in the correct box.”）：8 个单词 + 4 个主题框（如 Animals / Toys / Home / Places & Directions，每个主题 2 个词）。先点一个单词，再点它的主题框：放对 +2，放错不扣分但这个单词不再得分，并记入错题本；8 个单词全部放完后按正确率结算，算作本模块当天 3 次计分机会之一（规则同普通练习）。
 - 答题反馈统一显示单词卡片：单词 + 音标 + 词性 + 英文释义 + 高亮例句；答错再给出 “Remember: …” 提示。
 - **Mistake Book**：本模块做错的词自动收录，复习答对就移除；清空需二次确认。
 - **Daily 20（每天学 20 个新单词）**：从**还没标记为已学会**的词里每天抽 20 个（同一天刷新/重开不变，存于 `saved.vocabDaily`，第二天自动换一批）。一张一张卡片学：点卡片听发音，点 **“✓ I know it! Next →”** 这个词就在总词汇表里自动标成 **✓ Learned**（和单词卡上的按钮是同一份 `vocabLearned` 数据）；点 **“🤔 Still learning →”** 则不算学会，之后还会再出现。中途退出会记住进度，回来接着学；学完显示总结，可一键 “Practise the skipped” 重学跳过的词。Daily 20 本身不发积分（避免刷卡片）。
-- **Challenge Test（挑战测试，仿照课前测的 15 分试卷）**：A. 看英文释义 + 词框写出缺失的单词 3 题；B. 看英文释义 + 挖空原句 + 词框写出缺失的单词或短语 4 题；C. 用词框里的词填空 4 题（词框 4 个词，每词只用一次）；D. 选择正确答案 4 题。每题 1 分（Score x / 15），**答题过程中只给中性高亮、不显示对错**，全部答完才出成绩单和各部分得分；**15 题全对才得奖**（+50，连续全对 +60、+70…最高 +100），错一题 0 分；**挑战奖金不计入每日 150 分上限**。答错的词照常进本模块错题本。
+- **Challenge Test（挑战测试，仿照课前测的 15 分试卷）**：A. 看英文释义 + 词框写出缺失的单词 3 题；B. 看英文释义 + 挖空原句 + 词框写出缺失的单词或短语 4 题；C. 用词框里的词填空 4 题（词框 4 个词，每词只用一次）；D. 选择正确答案 4 题——**融合多种题型**：Find the Meaning（看词选义，4 选 1）、Find the Word（看义+例句选词，4 选 1）和 Pick One（看句选词，2 选 1）随机混合。每题 1 分（Score x / 15），**答题过程中只给中性高亮、不显示对错**，全部答完才出成绩单和各部分得分；**15 题全对才得奖**（+50，连续全对 +60、+70…最高 +100），错一题 0 分；**挑战奖金不受“每项每天前 3 轮才计分”的限制，也不占用这 3 轮名额**。答错的词照常进本模块错题本。
 
 ### 3. Flyers Words（剑少三级，431 词）
 - 来源：`剑少三级词汇手册.pdf`（Flyers Thematic Vocabulary List）。
@@ -67,7 +68,19 @@ README.md                  本说明
 
 - 所有页面读写**同一个浏览器本地存档**（`localStorage` 键名 `pu4-past-tense-v1`），所以在任何模块赚的积分、养的宠物、换的心愿券、改过的家长确认码，在其他模块和主页都通用。之前的旧存档会自动兼容（旧数据不会丢）。
 - 主页和词汇页里，点顶栏的 💎 积分或 Pet Park / Points Shop 卡片会打开全屏的 **Pet Park / Points Shop**；右上角 **⚙️ Parent Settings** 可以设置积分（Set Points）和修改家长确认码（Change Parent PIN）。
-- 宠物系统与之前一致：16 只 3D 宠物、4 大类别（Mecha Warriors / Ultra Heroes / Transformers / Ancient Beasts）、Lv.1–10、喂食（Energy Cookie +20 XP / Power Meal +60 XP / Mystic Fruit +150 XP）、积分直接升级（40–200 分）、当前伙伴（Buddy）。
+- **宠物系统（已改版：仅保留机器人系列，并新增两个男孩喜欢的系列）**：现在是 **3 个宠物系列，每个系列 1 只宠物、25 个等级、每一级都有独立形象图**（480×617 竖版 WebP，存放在 `shared/pets/<系列>/lv01.webp … lv25.webp`，由 `VQ_DATA.petImg(系列, 等级)` 引用，按脚本自身路径解析，file:// 和 GitHub Pages 都能用）：
+  | 系列 | 宠物 | 解锁 | 25 级形态 |
+  | --- | --- | --- | --- |
+  | Robot Series（机器人系列） | Nova | 初始赠送（免费） | 用 `robot-pet-25/src/lv01–lv25.jpg` 原图（幼体 Baby Bot → … → 创世 Genesis）压缩成 WebP |
+  | Mecha Dino Series（机甲恐龙系列） | Rex | 300 积分 | 用 `机甲恐龙/lv01–lv25.jpg` 25 张原图：Baby Rex（爬行幼体）→ 站立/装甲 → 喷气翼 → 火焰核心 → 龙翼/星光翼 → 黄金创世 Genesis Rex |
+  | Elemental Dragon Series（元素幼龙系列） | Aura | 600 积分 | 用 `元素幼龙/lv01–lv25.jpg` 25 张原图：Egg Hatch（破壳）→ 白色幼龙 → 火焰 → 紫色闪电 → 冰霜 → 光/双元素 → 星空 → 黄金创世 Genesis Dragon |
+  - 等级上限 `MAX_PET_LEVEL = 25`；升级所需 XP：`expNeed(level) = 30 + (level-1)×10`（Lv.1→2 需 30，Lv.24→25 需 260，从 Lv.1 升满共 3480 XP）；积分直接升级的费用等于当前等级所需 XP。
+  - 喂食与之前一致：Energy Cookie +20 XP（15 分）/ Power Meal +60 XP（40 分）/ Mystic Fruit +150 XP（90 分）；一次喂食可能连升多级。
+  - 每级有英文形态名和一句描述（`PET_STAGES`），宠物卡、首页伙伴条、宠物弹窗、商城都会显示 “Lv.x / 25 · 形态名” 以及 “下一形态” 预览（弹窗里带下一级缩略图）。升级时弹窗里的立绘立即换成新等级的图片。
+  - 伙伴条头像改为用当前等级图片圆形裁切；宠物卡 / 弹窗 / 欢迎礼物 / 新伙伴弹窗用 3:4 竖版立绘。猫头鹰/狐狸等旧宠物与旧表情图标已移除。
+  - **旧存档自动迁移**：旧版 16 只宠物（m1–m4、u1–u4、t1–t4、b1–b4）会合并成机器人 Nova，等级取旧宠物里最高的那一只（沿用数字，最高 25），经验沿用该宠物；积分、星星、错题本、心愿券、粮食等全部保留。新存档里只会出现 robot / dino / dragon 三个 id。
+  - 主页三张任务卡**不再使用宠物图片**，改用居中的大图标（📖 过去式 / 🔤 剑少一二级 / 🚀 剑少三级）+ 卡片配色；剑少一二级首页吉祥物用 Rex Lv.12（机甲恐龙），剑少三级首页用 Aura Lv.12（元素幼龙）。
+  - 想换图：直接替换 `shared/pets/<robot|dino|dragon>/lvNN.webp`（建议同样 480×617 或同比例竖图）；`robot-pet-25/`、`机甲恐龙/`、`元素幼龙/` 是原始素材文件夹（共 200MB+），不用推到 GitHub。
 
 ## 三、防刷分规则（重点，本次新增）
 
@@ -86,24 +99,30 @@ README.md                  本说明
    - 例：10 题全对 → 答对分拿满，再得星星奖励（每星 +3）、全对奖励 +5、连对 ≥5 再 +5；10 题对 8 题 → 答对分只拿 85%。
    - 结算页（Points earned this round）会明确写出 `Correct answers · accuracy 80% × 0.85`，低于 60% 会显示红字提示 “Accuracy under 60%: no points this round. Slow down and check each answer!”
 
-2. **每日积分上限 150 分**（三个模块共用）
-   - 每天（按设备本地日期）通过练习最多获得 150 积分，大约相当于 3–4 轮高质量练习；达到上限后再练习，答对题分/星星奖励会被 “Daily limit · 150 points a day” 一行扣掉（本轮 **+0**），并提示 “You have reached today's limit of 150 points. Practice still counts for stars — points start again tomorrow!”
-   - 上限只限制“积分”：**星星、错题本、错题复习毕业**照常有效；错题复习同样受 60% 门槛和 150 分/日上限约束，所以反复刷简单复习也拿不到额外积分。
-   - 主页、各模块首页和商城都显示 `Today's points x / 150` 和进度条；第二天自动清零。
-   - 家长用 Parent Settings 手动设置的积分（Set Points）**不计入**每日上限，也不受上限限制。
+2. **每个模块的每个题型每天仅前 3 次可增加积分**（替代原来的每日 150 分上限）
+   - **每个网页（模块）下，每个题型各算各的 3 次**（按本地日历日期，存于 `saved.daily.rounds[模块][题型]`，刷新/换页面保持，第二天自动清零）：
+     - 过去式（pu4-past-tense）：**Choose 3 次、Write 3 次、Fill In 3 次、Mistake Review 3 次**（合计每天最多 12 轮计分）。
+     - Starters & Movers / Flyers：**Find the Meaning 3 次、Find the Word 3 次、Spell It 3 次、Write It 3 次、Pick One 3 次、Sort It 3 次、Mistake Review 3 次**（每个词汇页每天最多 21 轮计分）。
+     - 各题型互不影响：Choose 用完 3 次，同一页的 Write、Fill In 仍是满的 3 次；不同网页（三个模块）也互不影响。
+   - 某个题型第 1–3 轮按正确率正常结算；**同一题型第 4 轮起本轮 +0**：结算页显示 `Daily scoring rounds · only the first 3 rounds of each mission type a day earn points  −X`，并提示 “You have already used all 3 scoring rounds for Choose today. Other missions still earn points — and practice still earns stars and works on your Mistake Book! Points start again tomorrow!”
+   - **认真答题很重要**：只要答完一轮（包括正确率低于 60% 的轮次）就会用掉该题型 1 次机会——低于 60% 的轮次本来 0 分，机会也照样消耗，结算页会提醒 “Careful — this round still uses 1 of today's 3 scoring rounds for Choose!”。
+   - 某题型机会用完后仍可继续练：**星星、错题本、错题复习毕业**照常有效，只是这个题型不再加积分。
+   - 界面显示：各模块首页每个题型卡片下显示 `Today's scoring rounds: x / 3`（用完变灰 `Today 3 / 3 · no more points today`）；模块首页顶部 `Scoring rounds today x / 12`（过去式）或 `x / 21`（词汇页）；主页显示三项合计 `x / 54` 和三个模块小标签（Past Tense x / 12、Starters & Movers x / 21、Flyers x / 21）；商城顶部也显示三项进度。
+   - 家长用 Parent Settings 手动设置的积分不受该限制，也不算次数。
 
-3. **Challenge Test（挑战测试，全对才有奖、不占每日上限）**
+3. **Challenge Test（挑战测试，全对才有奖、不占每日计分次数）**
    - 每个模块（过去式、Starters & Movers、Flyers）都有一张 15 题、每题 1 分的试卷（形式仿照机构课前测：A 写缺失的词 / B 写缺失的词或短语 / C 用词框填空 / D 选择正确答案）。
    - 答题过程中**不显示对错、不给每题小分**，15 题全部答完才出成绩单（总分 x / 15 + 各部分得分）。
    - **15 题全对**才得挑战奖金：第一次 **+50**，连续全对（perfect streak）每次 +10：+60、+70、+80、+90，最高 **+100**；中间只要错一题就 0 分，并且连续全对记录清零（下次从 +50 重新开始）。
-   - 挑战奖金**不计入每日 150 分上限**（`settleChallenge` 直接加到 `saved.points` 和 `pointsEarned`，不写进 `saved.daily.earned`），所以当天练习分拿满了仍然可以靠全对挑战拿奖。
+   - 挑战奖金**不占用也不受“每个题型每天前 3 次计分”限制**（`settleChallenge` 直接加到 `saved.points` 和 `pointsEarned`，不改 `saved.daily.rounds`），所以当天各题型机会都用完后仍然可以靠全对挑战拿奖。
+   - 题型融合：词汇挑战的 D 部分混合了 Find the Meaning / Find the Word / Pick One（二选一）三种题型；加上 A 词框写词、B 句子写词、C 词框填空，共 6 种题型；过去式挑战 A–D 分别覆盖“写形式、句子写词、句子选形式、四选一”4 种题型。
    - 答对的题照常计入 `totalCorrect / bestStreak`，答错的题照常进错题本，挑战本身不限次数。满分时给 3 星并计入 `totalStars`（挑战不发“星星奖励分”，只有全对奖金）。
    - 想调难度/奖金：改 `shared/game-data.js` 里的 `CHALLENGE = { size:15, basePrize:50, step:10, maxPrize:100 }`；各模块题型数量在各页的 `CH_PARTS`。
 
-**为什么这样定**：正确率低于 60% 一分不得，直接消除“乱点刷题”；60%–89% 的折扣让“认真做对”比“刷题数量”更划算；每日 150 分封顶把每天的收益和练习量控制在合理范围（约 10–15 分钟好质量练习），同时不影响孩子继续为了星星和错题本而练。挑战测试则用“全对才发 +50 以上、不占每日上限”来鼓励孩子认真检查每一题。若想调整强度，改 `shared/game-data.js` 里的 `DAILY_CAP`（每日上限）和 `ACC_TIERS`（正确率档位），以及 `Q_POINTS`（每题基础分：过去式 Choose 2 / Write 3 / Fill In 3；词汇 Find the Meaning 2 / Find the Word 2 / Write It 2 / Pick One 2 / Sort It 2（每个单词）/ Spell It 3）。
+**为什么这样定**：正确率低于 60% 一分不得，直接消除“乱点刷题”；60%–89% 的折扣让“认真做对”比“刷题数量”更划算；“每个题型每天前 3 次计分”让每个练习模式都能拿到积分，但每个模式只计前 3 轮，而且低正确率的轮次也会消耗该题型的一次机会，促使用心答题；机会用完后仍然可以为了星星和错题本继续练。挑战测试则用“全对才发 +50 以上、不占任何题型的 3 次机会”来鼓励孩子认真检查每一题。若想调整强度，改 `shared/game-data.js` 里的 `DAILY_ROUNDS = 3`（每个题型每天计分轮数）、`ROUND_TYPES`（各模块的题型列表）和 `ACC_TIERS`（正确率档位），以及 `Q_POINTS`（每题基础分：过去式 Choose 2 / Write 3 / Fill In 3；词汇 Find the Meaning 2 / Find the Word 2 / Write It 2 / Pick One 2 / Sort It 2（每个单词）/ Spell It 3）。旧存档（`daily.earned` 或旧的 `rounds: { past, sm, fl }` 数字格式）会自动迁移成新的 `daily.rounds[模块][题型]` 格式（当天从 0 开始），积分、宠物等不受影响。
 
 **星星（⭐ Stars）现在有什么用？**
-- 每轮普通练习结束按正确率给 1–3 星（≥90% 3 星、≥70% 2 星、≥50% 1 星），**每颗星在当轮结算时折算成 +3 积分**（算在 150 分/日的练习上限里，低正确率时没有）；累计的 `totalStars` 会显示在主页和各模块首页，是一个荣誉统计。
+- 每轮普通练习结束按正确率给 1–3 星（≥90% 3 星、≥70% 2 星、≥50% 1 星），**每颗星在当轮结算时折算成 +3 积分**（只有在本模块当天的计分轮次里才折算，机会用完或正确率低于 60% 时没有）；累计的 `totalStars` 会显示在主页和各模块首页，是一个荣誉统计。
 - 目前**星星不能消费、也不能解锁东西**（宠物、粮食、升级、心愿都用积分）；挑战测试满分同样给 3 星并计入累计。如果想让星星更有用（例如在积分商城用星星换粮食、或挑战报名需要星星），可以再扩展。
 
 ## 四、家长确认码（Parent PIN）与设置积分

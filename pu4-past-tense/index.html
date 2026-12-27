@@ -122,6 +122,8 @@
   .mode-tag{background:#f1f5f9;color:var(--muted);font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:999px}
   .mode-badge{background:#ef4444;color:#fff;font-size:12px;font-weight:900;border-radius:999px;padding:1px 8px;min-width:22px;text-align:center}
   .mode-card.m-wrong:not(.has-wrong) .mode-badge{display:none}
+  .mode-today{align-self:flex-start;display:inline-flex;align-items:center;margin-top:6px;font-size:11.5px;font-weight:900;color:#0369a1;background:#e0f2fe;border-radius:999px;padding:2px 9px;white-space:nowrap}
+  .mode-today.done{background:#f1f5f9;color:#64748b}
   .mode-go{margin-left:auto;flex:0 0 auto;font-weight:900;color:var(--accent);font-size:14px;background:var(--tint);padding:8px 13px;border-radius:999px;white-space:nowrap}
   .home-tip{margin-top:18px;background:rgba(255,255,255,.75);border:1.5px dashed #cbd5e1;border-radius:18px;padding:12px 16px;font-size:13.5px;color:var(--ink-soft);line-height:1.7;font-weight:600}
   .tip-base{color:var(--base);font-weight:900} .tip-past{color:var(--past);font-weight:900} .tip-pp{color:var(--pp);font-weight:900}
@@ -414,17 +416,14 @@
   .rp-foot b{color:#b45309;font-weight:900;font-size:15px}
 
   /* Pet avatar (grows with level; rarity and level add glow and decorations) */
-  .pet-ava{position:relative;display:inline-grid;place-items:center;width:calc(52px + var(--lv,1) * 2.8px);height:calc(52px + var(--lv,1) * 2.8px);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0%,var(--rb,#f1f5f9) 72%);border:3px solid var(--rc,#cbd5e1);box-shadow:0 4px 12px rgba(30,41,59,.12),inset 0 -3px 0 rgba(0,0,0,.05);flex:0 0 auto;vertical-align:middle}
+  .pet-ava{position:relative;display:inline-grid;place-items:center;width:calc(52px + var(--lv,1) * 2.8px);height:calc(52px + var(--lv,1) * 2.8px);border-radius:50%;background:#0f131a;border:3px solid var(--rc,#cbd5e1);box-shadow:0 4px 12px rgba(30,41,59,.18);overflow:visible;flex:0 0 auto;vertical-align:middle}
   .pet-ava .pet-emoji{font-size:calc(28px + var(--lv,1) * 2.1px);line-height:1;filter:drop-shadow(0 2px 2px rgba(0,0,0,.15))}
-  .pet-ava .pet-img{position:absolute;left:50%;top:50%;width:126%;height:126%;max-width:none;transform:translate(-50%,-50%);object-fit:contain;display:block;pointer-events:none;-webkit-user-drag:none;filter:drop-shadow(0 3px 3px rgba(15,23,42,.2))}
-  .pet-ava.big .pet-img{width:121%;height:121%}
-  .pet-ava.mid .pet-img{width:124%;height:124%}
-  .pet-ava.mini .pet-img{width:130%;height:130%}
+  .pet-ava .pet-img{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 10%;border-radius:50%;display:block;pointer-events:none;-webkit-user-drag:none}
   .pet-ava.r3{box-shadow:0 0 0 4px rgba(124,58,237,.14),0 6px 16px rgba(124,58,237,.25)}
   .pet-ava.r4{box-shadow:0 0 0 5px rgba(217,119,6,.2),0 6px 18px rgba(217,119,6,.3)}
-  .pet-ava.big{width:calc(92px + var(--lv,1) * 4px);height:calc(92px + var(--lv,1) * 4px);border-width:4px}
+  .pet-ava.big{width:min(calc(92px + var(--lv,1) * 4px),150px);height:min(calc(92px + var(--lv,1) * 4px),150px);border-width:4px}
   .pet-ava.big .pet-emoji{font-size:calc(52px + var(--lv,1) * 3px)}
-  .pet-ava.mid{width:calc(60px + var(--lv,1) * 3px);height:calc(60px + var(--lv,1) * 3px)}
+  .pet-ava.mid{width:min(calc(60px + var(--lv,1) * 3px),112px);height:min(calc(60px + var(--lv,1) * 3px),112px)}
   .pet-ava.mid .pet-emoji{font-size:calc(34px + var(--lv,1) * 2.2px)}
   .pet-ava.mini{width:50px;height:50px;border-width:2.5px}
   .pet-ava.mini .pet-emoji{font-size:26px}
@@ -434,6 +433,25 @@
   .pet-ava.mini .ava-crown{font-size:14px;top:-7px;right:-6px}
   .pet-ava.mini .ava-spark{font-size:12px;top:-4px;right:-5px}
   .pet-ava.mini .ava-star{font-size:13px;bottom:-5px;left:-5px}
+
+  /* Portrait art (3:4) for pet cards / modals: each level has its own picture */
+  .pet-portrait{position:relative;display:inline-block;width:100%;max-width:200px;aspect-ratio:480/617;border-radius:22px;overflow:hidden;border:3px solid var(--rc,#cbd5e1);box-shadow:0 10px 24px rgba(15,23,42,.3);background:#0f131a;flex:0 0 auto}
+  .pet-portrait img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none}
+  .pet-portrait .pp-lv{position:absolute;left:8px;bottom:8px;background:rgba(15,23,42,.74);color:#fff;font-weight:900;font-size:12px;padding:3px 10px;border-radius:999px}
+  .pet-portrait.big{max-width:220px;border-width:4px;border-radius:26px}
+  .pet-portrait.card{max-width:186px}
+  .pet-card.locked .pet-portrait{filter:grayscale(.9) brightness(.72);opacity:.85}
+  .stage-pill{background:#e0f2fe;color:#0369a1;font-size:11.5px;font-weight:900;padding:2px 9px;border-radius:999px;white-space:nowrap}
+  .pet-hero-stage{font-size:14px;font-weight:800;color:var(--ink-soft)}
+  .pet-hero-stage b{color:var(--ink);font-weight:900}
+  .pet-stage-desc{font-size:13.5px;font-weight:700;color:var(--ink-soft);line-height:1.55;margin-top:6px}
+  .pet-next{display:flex;align-items:center;gap:12px;background:#f8fafc;border:1.5px dashed #cbd5e1;border-radius:16px;padding:9px 11px}
+  .pet-next-thumb{flex:0 0 64px;width:64px;aspect-ratio:480/617;border-radius:12px;overflow:hidden;background:#0f131a;border:2px solid var(--rc,#cbd5e1)}
+  .pet-next-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .pet-next-info{display:flex;flex-direction:column;gap:2px;min-width:0;text-align:left}
+  .pet-next-info b{font-size:14.5px;font-weight:900;color:var(--ink)}
+  .pet-next-info small{font-size:12.5px;font-weight:700;color:var(--ink-soft);line-height:1.5}
+  .shop-stage{margin-top:4px;font-size:12.5px;font-weight:800;color:var(--cc,#475569)}
   @keyframes twinkle{0%,100%{transform:scale(1) rotate(0);opacity:.85}50%{transform:scale(1.25) rotate(12deg);opacity:1}}
   @keyframes popIn{0%{transform:scale(.8);opacity:0}70%{transform:scale(1.04)}100%{transform:scale(1);opacity:1}}
 
@@ -456,7 +474,7 @@
   .page-head-row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;width:100%}
 
   /* Pet Park */
-  .pet-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:14px}
+  .pet-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
   .pet-card{background:#fff;border-radius:24px;padding:16px 14px 14px;box-shadow:0 6px 18px rgba(30,41,59,.07);border:2.5px solid #fff;display:flex;flex-direction:column;gap:10px;transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease;position:relative}
   .pet-card.owned:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(30,41,59,.12)}
   .pet-card.is-active{border-color:#fbbf24;background:linear-gradient(180deg,#fffbeb,#fff 62%)}
@@ -624,7 +642,7 @@
     .pet-strip{padding:12px 12px 12px 14px;gap:10px;border-radius:22px}
     .pet-strip-actions{width:100%}
     .pet-strip-actions .btn{flex:1}
-    .pet-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+    .pet-grid{grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px}
     .pet-card{padding:13px 10px 10px;border-radius:20px}
     .pet-name{font-size:16px}
     .pet-card-foot{flex-direction:column;gap:6px}
@@ -683,7 +701,7 @@
           <span class="stat-chip">⭐ Stars <b id="statStars">0</b></span>
           <span class="stat-chip">✅ Correct <b id="statCorrect">0</b></span>
           <span class="stat-chip">🔥 Best Streak <b id="statBest">0</b></span>
-          <span class="stat-chip">📅 Today's points <b id="statToday">0 / 150</b></span>
+          <span class="stat-chip">📅 Scoring rounds today <b id="statToday">0 / 12</b></span>
         </div>
       </div>
       <div class="hero-side">
@@ -719,6 +737,7 @@
         <span class="mode-info">
           <span class="mode-name">Choose <span class="mode-tag">10 questions</span></span>
           <span class="mode-desc">See the base verb and pick the right past or past participle from 4 choices.</span>
+          <span class="mode-today" data-today="choice"></span>
         </span>
         <span class="mode-go">Start</span>
       </button>
@@ -727,6 +746,7 @@
         <span class="mode-info">
           <span class="mode-name">Write <span class="mode-tag">10 questions</span></span>
           <span class="mode-desc">Type the past or past participle yourself. You get a first-letter hint!</span>
+          <span class="mode-today" data-today="typing"></span>
         </span>
         <span class="mode-go">Start</span>
       </button>
@@ -735,6 +755,7 @@
         <span class="mode-info">
           <span class="mode-name">Fill In <span class="mode-tag">10 questions</span></span>
           <span class="mode-desc">Read the sentence and choose the right form: past tense or past participle?</span>
+          <span class="mode-today" data-today="sentence"></span>
         </span>
         <span class="mode-go">Start</span>
       </button>
@@ -742,7 +763,7 @@
         <span class="mode-icon" aria-hidden="true">🏆</span>
         <span class="mode-info">
           <span class="mode-name">Challenge Test <span class="mode-tag" id="challengeTag">15 questions · +50</span></span>
-          <span class="mode-desc">A 15-point test paper: write the missing form, finish the sentences, fill in the blanks and choose the answer. ALL 15 correct wins +50 or more! One mistake = no prize — and challenge prizes do not use up the 150-point daily limit!</span>
+          <span class="mode-desc">A 15-point test paper: write the missing form, finish the sentences, fill in the blanks and choose the answer. ALL 15 correct wins +50 or more! One mistake = no prize — and challenge prizes do not use up any mission's 3 daily scoring rounds!</span>
         </span>
         <span class="mode-go">Challenge</span>
       </button>
@@ -767,12 +788,13 @@
         <span class="mode-info">
           <span class="mode-name">Mistake Book <span class="mode-badge" id="wrongCount">0</span></span>
           <span class="mode-desc">Every verb you miss lands here. Answer it right in review to graduate it!</span>
+          <span class="mode-today" data-today="review"></span>
         </span>
         <span class="mode-go">Review</span>
       </button>
     </div>
 
-    <div class="home-tip">💡 <b>Tip:</b> Points are for accurate work: a round needs at least 60% correct to earn points, better accuracy pays more (×0.85 at 80%, ×0.7 at 70%, ×0.5 at 60%), and practice points stop at 150 a day. Choose +2, Write and Fill In +3. Spend points on pets and wishes! <b>Challenge Test</b> (15 questions like a test paper): all 15 correct wins +50 or more, no daily limit — but one mistake and there is no prize! Missed verbs go to the Mistake Book — answer them right in review to graduate. Color code: <span class="tip-base">green = base form</span>, <span class="tip-past">orange = past</span>, <span class="tip-pp">purple = past participle</span>.</div>
+    <div class="home-tip">💡 <b>Tip:</b> Points are for accurate work: a round needs at least 60% correct to earn points, better accuracy pays more (×0.85 at 80%, ×0.7 at 70%, ×0.5 at 60%), and each mission type pays points for only its <b>first 3 rounds a day</b> (Choose 3, Write 3, Fill In 3, Mistake Review 3 — a round under 60% still uses one of that type's 3, so focus and check every answer!). Choose +2, Write and Fill In +3. Spend points on pets and wishes! <b>Challenge Test</b> (15 questions like a test paper): all 15 correct wins +50 or more, never uses any of the 3 daily scoring rounds — but one mistake and there is no prize! Missed verbs go to the Mistake Book — answer them right in review to graduate. Color code: <span class="tip-base">green = base form</span>, <span class="tip-past">orange = past</span>, <span class="tip-pp">purple = past participle</span>.</div>
   </section>
 
   <!-- ==================== Learn ==================== -->
@@ -1155,7 +1177,8 @@
 
   /* Shared pet / shop data + economy come from ../shared/game-data.js */
   const VQD = window.VQ_DATA, VQE = window.VQ_ECON;
-  const PET_IMG = VQD.PET_IMG, CAT_ORDER = VQD.CAT_ORDER, CATEGORIES = VQD.CATEGORIES, RARITY = VQD.RARITY;
+  const petImg = VQD.petImg, petStage = VQD.petStage;
+  const CAT_ORDER = VQD.CAT_ORDER, CATEGORIES = VQD.CATEGORIES, RARITY = VQD.RARITY;
   const PETS = VQD.PETS, STARTER_PET_ID = VQD.STARTER_PET_ID, FOODS = VQD.FOODS, REWARDS = VQD.REWARDS;
   const Q_POINTS = VQD.Q_POINTS, MAX_PET_LEVEL = VQD.MAX_PET_LEVEL;
 
@@ -1411,7 +1434,15 @@
     $('#statCorrect').textContent = s.totalCorrect;
     $('#statBest').textContent = s.bestStreak;
     const daily = VQE.freshDaily(s);
-    const td = $('#statToday'); if (td) td.textContent = daily.earned + ' / ' + VQD.DAILY_CAP;
+    const td = $('#statToday'); if (td) td.textContent = VQE.moduleRoundsUsed(daily, 'past') + ' / ' + VQE.moduleTotalLimit('past');
+    const lim = VQD.DAILY_ROUNDS;
+    $$('[data-today]').forEach(el => {
+      const t = el.getAttribute('data-today');
+      const used = VQE.roundsUsed(s, 'past', t);
+      const done = used >= lim;
+      el.textContent = done ? ('Today ' + lim + ' / ' + lim + ' · no more points today') : ('Today\'s scoring rounds: ' + used + ' / ' + lim);
+      el.classList.toggle('done', done);
+    });
     const n = Object.keys(s.wrong).filter(k => VERB_MAP[k]).length;
     $('#wrongCount').textContent = n;
     $('#wrongCard').classList.toggle('has-wrong', n > 0);
@@ -2076,7 +2107,7 @@
     // Normal rounds: accuracy-weighted points + shared daily limit. Challenge: all-or-nothing prize, no daily limit.
     const pts = isCh
       ? VQE.settleChallenge(state.saved, { correct: correct, total: total, stars: stars })
-      : VQE.settleRound(state.saved, { base: qz.earnedPoints, correct: correct, total: total, stars: stars, maxStreak: qz.maxStreak });
+      : VQE.settleRound(state.saved, { module: 'past', type: qz.kind, base: qz.earnedPoints, correct: correct, total: total, stars: stars, maxStreak: qz.maxStreak });
     let parts = null;
     if (isCh) {
       const wrongQs = qz.wrong;
@@ -2362,7 +2393,7 @@
   }
 
   /* ---------- Pet basics ---------- */
-  function expNeed(level) { return 40 + (level - 1) * 20; }        // Lv.1→2: 40 … Lv.9→10: 200
+  function expNeed(level) { return 30 + (level - 1) * 10; }        // Lv.1→2: 30 … Lv.24→25: 260 (25 levels)
   function levelCost(level) { return expNeed(level); }            // cost to go up 1 level right away
 
   function activePetInfo() {
@@ -2373,15 +2404,20 @@
 
   function petAvaHTML(pet, level, cls) {
     const r = RARITY[pet.rarity];
-    const crown = level >= 8 ? '<span class="ava-crown" aria-hidden="true">👑</span>' : '';
-    const spark = (level >= 5 && level < 10) ? '<span class="ava-spark" aria-hidden="true">✨</span>' : '';
-    const star = level >= 10 ? '<span class="ava-star" aria-hidden="true">🌟</span>' : '';
-    const img = PET_IMG[pet.id];
-    const body = img
-      ? '<img class="pet-img" src="' + img + '" alt="" draggable="false">'
-      : '<span class="pet-emoji" aria-hidden="true">' + pet.emoji + '</span>';
+    const crown = level >= 18 ? '<span class="ava-crown" aria-hidden="true">👑</span>' : '';
+    const spark = (level >= 6 && level < 12) ? '<span class="ava-spark" aria-hidden="true">✨</span>' : '';
+    const star = (level >= 12 && level < 18) ? '<span class="ava-star" aria-hidden="true">🌟</span>' : '';
+    const body = '<img class="pet-img" src="' + petImg(pet.id, level) + '" alt="" draggable="false">';
     return '<span class="pet-ava ' + (cls || '') + ' r' + pet.rarity + '" style="--lv:' + level + ';--rc:' + r.color + ';--rb:' + r.bg + '">' +
       crown + spark + star + body + '</span>';
+  }
+  /* Portrait card with the level's own image (3:4) + level badge */
+  function petPortraitHTML(pet, level, cls) {
+    const r = RARITY[pet.rarity];
+    return '<span class="pet-portrait ' + (cls || '') + '" style="--rc:' + r.color + ';--rb:' + r.bg + '">' +
+      '<img src="' + petImg(pet.id, level) + '" alt="' + esc(pet.name) + ' Lv.' + level + '" draggable="false">' +
+      '<span class="pp-lv">Lv.' + level + '</span>' +
+    '</span>';
   }
 
   /* ---------- Home: my buddy ---------- */
@@ -2395,15 +2431,17 @@
     const need = expNeed(prog.level);
     const pct = max ? 100 : Math.min(100, Math.round(prog.exp / need * 100));
     const noFood = FOODS.every(f => (state.saved.food[f.id] || 0) <= 0);
+    const st = petStage(pet.id, prog.level);
+    const nextSt = max ? null : petStage(pet.id, prog.level + 1);
     box.innerHTML = '<div class="pet-strip" style="--cc:' + cat.color + ';--ct:' + cat.tint + ';--rc:' + rar.color + ';--rb:' + rar.bg + '">' +
       petAvaHTML(pet, prog.level, 'mid') +
       '<div class="pet-strip-info">' +
         '<div class="pet-strip-name">' + esc(pet.name) +
-          '<span class="lv-badge">Lv.' + prog.level + '</span>' +
+          '<span class="lv-badge">Lv.' + prog.level + ' / ' + MAX_PET_LEVEL + '</span>' +
+          '<span class="stage-pill">' + esc(st.name) + '</span>' +
           '<span class="cat-pill">' + cat.icon + ' ' + cat.name + '</span>' +
-          '<span class="rar-pill">' + rar.name + ' ' + '★'.repeat(pet.rarity) + '</span>' +
         '</div>' +
-        '<div class="pet-strip-sub">' + (max ? 'Max level! My strongest buddy!' : 'Earn <b>' + (need - prog.exp) + '</b> more XP to reach Lv.' + (prog.level + 1)) +
+        '<div class="pet-strip-sub">' + (max ? 'Max level! My strongest form — ' + esc(st.name) + '!' : 'Next form: Lv.' + (prog.level + 1) + ' · <b>' + esc(nextSt.name) + '</b> — earn <b>' + (need - prog.exp) + '</b> more XP') +
           (noFood && !max ? ' · No food in your bag' : '') + '</div>' +
         '<span class="exp-bar"><span class="exp-fill" style="width:' + pct + '%"></span></span>' +
         '<span class="exp-text">' + (max ? 'Lv.' + MAX_PET_LEVEL + ' · Max' : 'XP ' + prog.exp + ' / ' + need) + '</span>' +
@@ -2436,14 +2474,16 @@
       const max = prog.level >= MAX_PET_LEVEL;
       const need = expNeed(prog.level);
       const pct = max ? 100 : Math.min(100, Math.round(prog.exp / need * 100));
+      const st = petStage(pet.id, prog.level);
       return '<div class="pet-card owned' + (active ? ' is-active' : '') + '" style="' + style + '">' +
         '<button type="button" class="pet-card-main" data-open-pet="' + pet.id + '" aria-label="View ' + esc(pet.name) + '">' +
-          petAvaHTML(pet, prog.level, '') +
+          petPortraitHTML(pet, prog.level, 'card') +
           '<span class="pet-name">' + esc(pet.name) + (active ? '<span class="active-tag">⭐ Buddy</span>' : '') + '</span>' +
           meta +
-          '<span class="lv-badge">Lv.' + prog.level + (max ? ' · Max' : '') + '</span>' +
+          '<span class="lv-badge">Lv.' + prog.level + ' / ' + MAX_PET_LEVEL + (max ? ' · Max' : '') + '</span>' +
+          '<span class="stage-pill">' + esc(st.name) + '</span>' +
           '<span class="exp-bar"><span class="exp-fill" style="width:' + pct + '%"></span></span>' +
-          '<span class="exp-text">' + (max ? 'Max level!' : 'XP ' + prog.exp + ' / ' + need) + '</span>' +
+          '<span class="exp-text">' + (max ? 'Max level! Final form!' : 'XP ' + prog.exp + ' / ' + need + ' → next: ' + esc(petStage(pet.id, prog.level + 1).name)) + '</span>' +
         '</button>' +
         '<div class="pet-card-foot">' +
           '<button type="button" class="btn btn-primary btn-sm" data-open-pet="' + pet.id + '">🍖 Feed/Level Up</button>' +
@@ -2453,9 +2493,10 @@
     }
     return '<div class="pet-card locked" style="' + style + '">' +
       '<button type="button" class="pet-card-main" data-open-pet="' + pet.id + '" aria-label="View ' + esc(pet.name) + '">' +
-        petAvaHTML(pet, 1, '') +
+        petPortraitHTML(pet, 1, 'card') +
         '<span class="pet-name">' + esc(pet.name) + '</span>' +
         meta +
+        '<span class="stage-pill">' + MAX_PET_LEVEL + ' forms to unlock!</span>' +
         '<span class="price">💎 ' + pet.price + ' points</span>' +
         '<span class="pet-locked-note">Not yet</span>' +
       '</button>' +
@@ -2469,7 +2510,7 @@
     const owned = Object.keys(state.saved.pets).filter(id => PET_MAP[id]);
     const locked = PETS.filter(p => !state.saved.pets[p.id]);
     const sum = $('#petSummary');
-    if (sum) sum.textContent = 'Owned ' + owned.length + ' / ' + PETS.length + ' pets';
+    if (sum) sum.textContent = 'Owned ' + owned.length + ' / ' + PETS.length + ' pets · ' + MAX_PET_LEVEL + ' levels each';
     owned.sort((a, b) => ((b === state.saved.activePet) - (a === state.saved.activePet)) || (state.saved.pets[b].level - state.saved.pets[a].level));
     const grid = $('#ownedPets');
     if (grid) {
@@ -2505,37 +2546,45 @@
     const prog = state.saved.pets[petId];
     const cat = CATEGORIES[pet.cat], rar = RARITY[pet.rarity];
     const active = state.saved.activePet === petId;
+    const curLv = owned ? prog.level : 1;
+    const st = petStage(pet.id, curLv);
     let html = '<div class="pet-modal" style="--cc:' + cat.color + ';--ct:' + cat.tint + ';--rc:' + rar.color + ';--rb:' + rar.bg + '">';
     if (banner) html += '<div class="lvup-banner">' + banner + '</div>';
-    html += '<div class="pet-hero">' + petAvaHTML(pet, owned ? prog.level : 1, 'big') +
+    html += '<div class="pet-hero">' + petPortraitHTML(pet, curLv, 'big') +
       '<div class="pet-hero-name">' + esc(pet.name) + '</div>' +
+      '<div class="pet-hero-stage">' + (owned ? 'Lv.' + prog.level + ' / ' + MAX_PET_LEVEL + ' · ' : 'Starts at Lv.1 · ') + '<b>' + esc(st.name) + '</b></div>' +
       '<div class="pet-meta"><span class="cat-pill">' + cat.icon + ' ' + cat.name + '</span>' +
         '<span class="rar-pill">' + rar.name + ' ' + '★'.repeat(pet.rarity) + '</span>' +
-        (owned ? (active ? '<span class="active-tag">⭐ Buddy</span>' : '<span class="lv-badge">Lv.' + prog.level + '</span>') : '') +
+        (owned && active ? '<span class="active-tag">⭐ Buddy</span>' : '') +
       '</div>';
     if (owned) {
       const max = prog.level >= MAX_PET_LEVEL;
       const need = expNeed(prog.level);
       const pct = max ? 100 : Math.min(100, Math.round(prog.exp / need * 100));
-      html += '<div class="pet-hero-lv">Lv.' + prog.level + (max ? ' · Max' : '') + '</div>' +
-        '<span class="exp-bar big"><span class="exp-fill" style="width:' + pct + '%"></span></span>' +
+      html += '<span class="exp-bar big"><span class="exp-fill" style="width:' + pct + '%"></span></span>' +
         '<span class="exp-text">' + (max ? 'Max level! So strong!' : 'XP ' + prog.exp + ' / ' + need) + '</span>';
     }
-    html += '<p class="pet-desc">' + esc(pet.desc) + '</p></div>';
+    html += '<p class="pet-desc">' + esc(pet.desc) + '</p>' +
+      '<p class="pet-stage-desc">' + (owned ? '' : 'Lv.1: ') + esc(st.desc) + '</p></div>';
 
     if (!owned) {
       const can = state.saved.points >= pet.price;
       html += '<div class="pet-sec"><div class="pet-buy-row"><span class="price big">💎 ' + pet.price + ' points</span>' +
         '<button type="button" class="btn btn-primary" data-buy-pet="' + pet.id + '"' + (can ? '' : ' disabled') + '>' +
           (can ? 'Adopt this Pet' : 'Need ' + (pet.price - state.saved.points) + ' more points') + '</button></div>' +
-        '<div class="pet-hint">Adopt it and it becomes your buddy! You can feed it, level it up, and it will cheer for you on the home page.</div></div>';
+        '<div class="pet-hint">Adopt it and it becomes your buddy! Feed it and level it up through ' + MAX_PET_LEVEL + ' forms — every level looks cooler!</div></div>';
     } else {
       if (!active) {
         html += '<div class="pet-actions"><button type="button" class="btn btn-violet" data-set-active="' + pet.id + '">⭐ Set as My Buddy</button></div>';
       }
       const max = prog.level >= MAX_PET_LEVEL;
       if (!max) {
-        html += '<div class="pet-sec"><div class="pet-sec-title">🍖 Feed (gain XP — fill the bar to level up!)</div><div class="food-list">';
+        const nextSt = petStage(pet.id, prog.level + 1);
+        html += '<div class="pet-sec"><div class="pet-sec-title">🔮 Next form</div>' +
+          '<div class="pet-next"><span class="pet-next-thumb"><img src="' + petImg(pet.id, prog.level + 1) + '" alt="" draggable="false"></span>' +
+            '<span class="pet-next-info"><b>Lv.' + (prog.level + 1) + ' · ' + esc(nextSt.name) + '</b><small>' + esc(nextSt.desc) + '</small></span>' +
+          '</div></div>';
+        html += '<div class="pet-sec"><div class="pet-sec-title">🍖 Feed (gain XP — fill the bar to evolve!)</div><div class="food-list">';
         FOODS.forEach(f => {
           const have = state.saved.food[f.id] || 0;
           html += '<div class="food-row"><span class="food-ico">' + f.icon + '</span>' +
@@ -2548,13 +2597,13 @@
         const can = state.saved.points >= cost;
         html += '<div class="pet-sec"><div class="pet-sec-title">⬆️ Level Up Now (no XP needed)</div>' +
           '<div class="food-row"><span class="food-ico">⬆️</span>' +
-            '<span class="food-info"><b>Lv.' + prog.level + ' → Lv.' + (prog.level + 1) + '</b><small>Spend points to go up 1 level right away. XP for the new level starts from 0.</small></span>' +
+            '<span class="food-info"><b>Lv.' + prog.level + ' → Lv.' + (prog.level + 1) + ' · ' + esc(nextSt.name) + '</b><small>Spend points to go up 1 level right away. XP for the new level starts from 0.</small></span>' +
             '<button type="button" class="btn btn-violet btn-sm" data-levelup-pet="' + pet.id + '"' + (can ? '' : ' disabled') + '>💎 ' + cost + '</button>' +
           '</div>' +
           (can ? '' : '<div class="pet-hint">You need ' + (cost - state.saved.points) + ' more points. Play rounds or review mistakes to earn points!</div>') +
         '</div>';
       } else {
-        html += '<div class="pet-sec"><div class="pet-done">🎉 Max level (Lv.' + MAX_PET_LEVEL + ')! This pet is your strongest buddy!</div></div>';
+        html += '<div class="pet-sec"><div class="pet-done">🎉 Max level (Lv.' + MAX_PET_LEVEL + ')! Final form unlocked — ' + esc(st.name) + ' is your strongest buddy!</div></div>';
       }
     }
     html += '</div>';
@@ -2616,14 +2665,15 @@
     const cat = CATEGORIES[pet.cat], rar = RARITY[pet.rarity];
     openModal('<div class="pet-modal" style="--cc:' + cat.color + ';--ct:' + cat.tint + ';--rc:' + rar.color + ';--rb:' + rar.bg + '">' +
       '<div class="newpet-title">🎉 New Buddy!</div>' +
-      '<div class="pet-hero">' + petAvaHTML(pet, 1, 'big') +
+      '<div class="pet-hero">' + petPortraitHTML(pet, 1, 'big') +
         '<div class="pet-hero-name">' + esc(pet.name) + '</div>' +
+        '<div class="pet-hero-stage">Starts at Lv.1 · <b>' + esc(petStage(pet.id, 1).name) + '</b></div>' +
         '<div class="pet-meta"><span class="cat-pill">' + cat.icon + ' ' + cat.name + '</span>' +
           '<span class="rar-pill">' + rar.name + ' ' + '★'.repeat(pet.rarity) + '</span>' +
           '<span class="active-tag">⭐ Now your buddy</span></div>' +
         '<p class="pet-desc">' + esc(pet.desc) + '</p>' +
       '</div>' +
-      '<p class="redeem-note" style="text-align:center">Feed it to gain XP and level up — or level it up with points in the shop!</p>' +
+      '<p class="redeem-note" style="text-align:center">Feed it to gain XP and evolve it through ' + MAX_PET_LEVEL + ' forms — or level it up with points in the shop!</p>' +
       '<div class="modal-actions">' +
         '<button type="button" class="btn btn-primary" data-go="go-pets">🐾 See It in Pet Park</button>' +
         '<button type="button" class="btn btn-ghost" data-close-modal>Keep Shopping</button>' +
@@ -2646,12 +2696,14 @@
     const cat = CATEGORIES[pet.cat], rar = RARITY[pet.rarity];
     const owned = !!state.saved.pets[pet.id];
     const can = state.saved.points >= pet.price;
+    const st = owned ? petStage(pet.id, state.saved.pets[pet.id].level) : petStage(pet.id, 1);
     return '<div class="shop-card' + (owned ? ' owned' : '') + '" style="--cc:' + cat.color + ';--ct:' + cat.tint + ';--rc:' + rar.color + ';--rb:' + rar.bg + '">' +
       '<div class="shop-top">' + petAvaHTML(pet, owned ? state.saved.pets[pet.id].level : 1, 'mini') +
         '<div style="min-width:0"><div class="shop-name">' + esc(pet.name) + '</div>' +
         '<div class="shop-meta"><span class="cat-pill">' + cat.name + '</span><span class="rar-pill">' + rar.name + ' ' + '★'.repeat(pet.rarity) + '</span></div></div>' +
       '</div>' +
       '<div class="shop-desc">' + esc(pet.desc) + '</div>' +
+      '<div class="shop-stage">' + (owned ? 'Lv.' + state.saved.pets[pet.id].level + ' / ' + MAX_PET_LEVEL + ' · ' : 'Lv.1 · ') + esc(st.name) + '</div>' +
       '<div class="shop-foot">' +
         (owned
           ? '<span class="owned-tag">✅ Owned' + (state.saved.activePet === pet.id ? ' · Buddy' : '') + '</span>' +
@@ -2708,7 +2760,7 @@
           '<div class="levelup-info"><div class="levelup-name">' + esc(pet.name) +
             '<span class="cat-pill">' + cat.name + '</span><span class="rar-pill">' + rar.name + ' ' + '★'.repeat(pet.rarity) + '</span>' +
             (state.saved.activePet === id ? '<span class="active-tag">⭐ Buddy</span>' : '') + '</div>' +
-            '<div class="levelup-sub">' + (max ? 'Already max level (Lv.' + MAX_PET_LEVEL + ') — so strong!' : 'Now <b>Lv.' + p.level + '</b> → next level <b>Lv.' + (p.level + 1) + '</b>') + '</div></div>' +
+            '<div class="levelup-sub">' + (max ? 'Already max level (Lv.' + MAX_PET_LEVEL + ') — ' + esc(petStage(pet.id, p.level).name) + '!' : 'Now <b>Lv.' + p.level + '</b> · ' + esc(petStage(pet.id, p.level).name) + ' → next <b>Lv.' + (p.level + 1) + '</b> · ' + esc(petStage(pet.id, p.level + 1).name)) + '</div></div>' +
           (max ? '<span class="owned-tag">🎉 Max</span>'
                : '<span class="shop-btn-wrap"><button type="button" class="btn btn-violet btn-sm" data-levelup-pet="' + id + '"' + (can ? '' : ' disabled') + '>' + (can ? 'Level Up 💎 ' + cost : 'Not enough') + '</button>' +
                  (can ? '' : '<span class="shop-miss">Need ' + (cost - state.saved.points) + ' more</span>') + '</span>') +
@@ -3053,7 +3105,7 @@
     }
     let note = '';
     if (p.perfect) {
-      note += '<div class="rp-note good">Challenge prizes do not count toward the ' + p.dailyCap + '-point daily practice limit!</div>';
+      note += '<div class="rp-note good">Challenge prizes never use up any mission\'s ' + p.roundsLimit + ' daily scoring rounds!</div>';
       if (p.nextReward > p.reward) note += '<div class="rp-note">Next perfect challenge in a row: <b>+' + p.nextReward + '</b>! Keep the streak going!</div>';
       else note += '<div class="rp-note">Top prize reached! Each perfect challenge now pays <b>+' + p.nextReward + '</b>.</div>';
     } else {
@@ -3063,7 +3115,7 @@
     return '<div class="result-points challenge">' +
       '<div class="rp-head"><span>💎 Challenge prize</span><b>+' + p.gain + '</b></div>' +
       '<div class="rp-rows">' + rows + '</div>' + note +
-      '<div class="rp-foot">You now have <b>💎 ' + p.balance + '</b> points · Today\'s practice: ' + p.dailyEarned + ' / ' + p.dailyCap + ' (challenge prize not counted)</div>' +
+      '<div class="rp-foot">You now have <b>💎 ' + p.balance + '</b> points · Challenge prizes do not use any mission\'s ' + p.roundsLimit + ' daily scoring rounds</div>' +
     '</div>';
   }
 
@@ -3077,14 +3129,15 @@
     rows += '<div class="rp-row"><span>⭐ Star bonus</span><span>+' + p.starBonus + '</span></div>';
     if (p.perfectBonus) rows += '<div class="rp-row"><span>🎯 Perfect bonus</span><span>+' + p.perfectBonus + '</span></div>';
     if (p.streakBonus) rows += '<div class="rp-row"><span>🔥 Streak bonus</span><span>+' + p.streakBonus + '</span></div>';
-    if (p.capped > 0) rows += '<div class="rp-row warn"><span>Daily limit · ' + p.dailyCap + ' points a day</span><span>−' + p.capped + '</span></div>';
+    const tn = p.roundTypeName || 'this mission';
+    if (p.capped > 0) rows += '<div class="rp-row warn"><span>Daily scoring rounds · only the first ' + p.roundsLimit + ' rounds of each mission type a day earn points</span><span>−' + p.capped + '</span></div>';
     let note = '';
-    if (p.mult === 0) note += '<div class="rp-note bad">Accuracy under 60%: no points this round. Slow down and check each answer!</div>';
-    if (p.capped > 0 || (p.capReached && p.dailyEarnedBefore < p.dailyCap)) note += '<div class="rp-note warn">You have reached today\'s limit of ' + p.dailyCap + ' points. Practice still counts for stars — points start again tomorrow!</div>';
+    if (p.mult === 0) note += '<div class="rp-note bad">Accuracy under 60%: no points this round.' + (p.noRoundsLeft ? '' : ' Careful — this round still uses 1 of today\'s ' + p.roundsLimit + ' scoring rounds for ' + tn + '!') + '</div>';
+    if (p.noRoundsLeft) note += '<div class="rp-note warn">You have already used all ' + p.roundsLimit + ' scoring rounds for ' + tn + ' today. Other missions still earn points — and practice still earns stars and works on your Mistake Book! Points start again tomorrow!</div>';
     return '<div class="result-points">' +
       '<div class="rp-head"><span>💎 Points earned this round</span><b>+' + p.gain + '</b></div>' +
       '<div class="rp-rows">' + rows + '</div>' + note +
-      '<div class="rp-foot">You now have <b>💎 ' + p.balance + '</b> points · Today: ' + p.dailyEarned + ' / ' + p.dailyCap + '</div>' +
+      '<div class="rp-foot">You now have <b>💎 ' + p.balance + '</b> points · Scoring rounds today (' + tn + '): ' + p.roundsAfter + ' / ' + p.roundsLimit + '</div>' +
     '</div>';
   }
 
@@ -3106,15 +3159,16 @@
     const pet = PET_MAP[STARTER_PET_ID], cat = CATEGORIES[pet.cat], rar = RARITY[pet.rarity];
     openModal('<div class="pet-modal" style="--cc:' + cat.color + ';--ct:' + cat.tint + ';--rc:' + rar.color + ';--rb:' + rar.bg + '">' +
       '<div class="newpet-title">🎁 Welcome Gift!</div>' +
-      '<div class="pet-hero">' + petAvaHTML(pet, 1, 'big') +
+      '<div class="pet-hero">' + petPortraitHTML(pet, 1, 'big') +
         '<div class="pet-hero-name">' + esc(pet.name) + '</div>' +
+        '<div class="pet-hero-stage">Starts at Lv.1 · <b>' + esc(petStage(pet.id, 1).name) + '</b></div>' +
         '<div class="pet-meta"><span class="cat-pill">' + cat.icon + ' ' + cat.name + '</span>' +
           '<span class="rar-pill">' + rar.name + ' ' + '★'.repeat(pet.rarity) + '</span>' +
           '<span class="active-tag">⭐ Your First Pet</span></div>' +
         '<p class="pet-desc">' + esc(pet.desc) + '</p>' +
       '</div>' +
       '<div class="gift-items"><span>💎 30 Points</span><span>🍪 Energy Cookie ×2</span></div>' +
-      '<p class="redeem-note">Answer questions to earn points: feed your pet, level it up, adopt new buddies — or trade points for real toys and trips!</p>' +
+      '<p class="redeem-note">Answer questions to earn points: feed your pet to evolve it through ' + MAX_PET_LEVEL + ' forms, adopt more buddies — or trade points for real toys and trips!</p>' +
       '<div class="modal-actions"><button type="button" class="btn btn-primary" data-close-modal data-autofocus>Awesome — Let\'s Go!</button></div>' +
     '</div>', { type:'gift' });
   }
